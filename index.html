@@ -20,27 +20,54 @@
   #hud .warn{color:#ff8a5e;font-weight:600}
   #devhud{position:fixed;top:10px;right:10px;background:rgba(16,12,8,.78);border:1px solid rgba(232,217,184,.18);
     border-radius:10px;padding:6px 10px;color:#9fe89f;font-size:11px;line-height:1.5;pointer-events:none;z-index:10;display:none;text-align:right}
-  /* 工具栏（两行：指令行+编组行） */
-  #toolbar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;z-index:10;
-    background:rgba(20,14,9,.72);border:1px solid rgba(232,217,184,.14);border-radius:16px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,217,160,.06);max-width:min(96vw,860px)} /* v5.74 UI 美化：底座面板化
-    background:rgba(16,12,8,.82);border:1px solid rgba(232,217,184,.18);border-radius:14px;padding:8px;max-width:96vw;width:max-content;flex-wrap:wrap;justify-content:center}
-  .btn{min-width:52px;min-height:44px;padding:6px 8px;border-radius:10px;border:1px solid rgba(232,217,184,.22);
-    background:linear-gradient(180deg,#2e2216,#221812);color:#e8d9b8;font-size:13px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation;
-    box-shadow:inset 0 1px 0 rgba(255,217,160,.09),0 2px 6px rgba(0,0,0,.3);transition:border-color .15s,box-shadow .15s} /* v5.74 UI 美化：渐变底+顶部内高光+柔和投影 */
-  .btn small{font-size:10px;font-weight:400;opacity:.75}
-  @media(hover:hover){.btn:hover{border-color:rgba(255,180,94,.45);box-shadow:inset 0 1px 0 rgba(255,217,160,.12),0 3px 10px rgba(0,0,0,.35)}}
-  .btn.active{background:linear-gradient(180deg,#6b4a1e,#5a3d16);border-color:#ffb45e;color:#ffd9a0;box-shadow:0 0 0 2px rgba(255,180,94,.35),inset 0 1px 0 rgba(255,217,160,.15)}
-  .btn:active{transform:scale(.96)}
-  .btn.primary{background:linear-gradient(180deg,rgba(255,180,94,.3),rgba(200,138,58,.16));border-color:rgba(255,180,94,.55);color:#ffd9a0}
-  /* v5.74 统一面板设计系统：卡片/分段标题/徽章（战神「所有列表美化」） */
-  .card{background:linear-gradient(180deg,rgba(46,34,22,.92),rgba(30,22,14,.92));border:1px solid rgba(232,217,184,.16);border-radius:12px;padding:10px;box-shadow:inset 0 1px 0 rgba(255,217,160,.07),0 3px 10px rgba(0,0,0,.28)}
-  .card.done{border-color:rgba(143,194,85,.4);background:linear-gradient(180deg,rgba(46,58,34,.55),rgba(30,40,22,.55))}
-  .sec-title{display:flex;align-items:center;gap:6px;font-size:12px;color:#c9a86a;font-weight:700;letter-spacing:1px;margin:10px 0 6px}
-  .sec-title::before{content:"";width:3px;height:11px;background:linear-gradient(180deg,#ffb45e,#c88a3a);border-radius:2px}
-  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;background:rgba(255,180,94,.1);border:1px solid rgba(255,180,94,.22);color:#ffd9a0}
-  .badge.dim{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:#8a7a62}
-  .progress{height:4px;background:#0d0906;border-radius:2px;overflow:hidden;flex:1;min-width:36px}
-  .progress i{display:block;height:100%;background:linear-gradient(90deg,#8fc255,#ffd9a0);border-radius:2px}
+  /* ===== v5.75 蚁穴琥珀 UI（全量重设计）===== */
+  #toolbar{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:7px;z-index:10;
+    max-width:min(96vw,920px);padding:10px 14px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(36,25,15,.9),rgba(20,14,8,.92));
+    border:1px solid rgba(255,217,160,.18);border-top-color:rgba(255,217,160,.3);
+    box-shadow:0 10px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,224,170,.1),inset 0 -10px 20px rgba(0,0,0,.32)}
+  #toolbar .tsep{width:1.5px;background:linear-gradient(180deg,transparent,rgba(255,180,94,.45),transparent);align-self:stretch;margin:4px 3px}
+  #toolbar .tsep.h{flex-basis:100%;height:1px;width:auto;background:linear-gradient(90deg,transparent,rgba(255,180,94,.45),transparent);margin:2px 6px}
+  .btn{min-width:54px;min-height:47px;padding:5px 7px;border-radius:11px;
+    border:1px solid #4a3822;border-top-color:#66503a;border-bottom-color:#2e2214;
+    background:linear-gradient(180deg,#372919 0%,#2b1f13 60%,#241a10 100%);
+    color:#e8d9b8;font-size:17px;font-weight:600;line-height:1.15;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    cursor:pointer;touch-action:manipulation;
+    box-shadow:inset 0 1px 0 rgba(255,224,170,.16),inset 0 -3px 6px rgba(0,0,0,.32),0 2px 6px rgba(0,0,0,.42);
+    transition:transform .1s ease,border-color .15s,box-shadow .15s,filter .15s}
+  .btn small{font-size:9.5px;font-weight:600;letter-spacing:.3px;color:#cbb896;opacity:.95;white-space:nowrap}
+  @media(hover:hover){.btn:hover{border-color:#8a6a42;filter:brightness(1.12)}}
+  .btn:active{transform:translateY(1px) scale(.97);box-shadow:inset 0 2px 6px rgba(0,0,0,.4)}
+  .btn.active{border-color:#ffca7a;border-top-color:#ffe0a8;
+    background:linear-gradient(180deg,#7a5524 0%,#5f4018 100%);
+    color:#ffe2ae;box-shadow:0 0 14px rgba(255,180,94,.42),inset 0 1px 0 rgba(255,230,180,.28),inset 0 -2px 5px rgba(120,70,10,.4)}
+  .btn.primary{border-color:#ffca7a;background:linear-gradient(180deg,#8a5f28,#6b4720);color:#ffe2ae;font-size:15px;
+    box-shadow:0 0 12px rgba(255,180,94,.3),inset 0 1px 0 rgba(255,230,180,.22)}
+  .btn.primary small{color:#ffe2ae}
+  .btn:disabled{opacity:.38;filter:grayscale(.5);cursor:default}
+  .btn.gb{min-width:46px;min-height:40px;font-size:13.5px}
+  #speedbox .btn{min-width:44px}
+  /* 面板卡片体系 */
+  .card{position:relative;border-radius:13px;padding:11px 12px;
+    background:linear-gradient(180deg,rgba(52,38,24,.85),rgba(34,24,14,.88));
+    border:1px solid rgba(255,217,160,.22);border-top-color:rgba(255,217,160,.34);
+    box-shadow:inset 0 1px 0 rgba(255,224,170,.08),0 3px 12px rgba(0,0,0,.32)}
+  .card.done{border-color:rgba(143,194,85,.5);background:linear-gradient(180deg,rgba(44,60,30,.6),rgba(28,38,20,.65))}
+  .sec-title{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#e8b878;font-weight:700;letter-spacing:1.5px;margin:12px 0 7px}
+  .sec-title::before{content:"";width:4px;height:12px;background:linear-gradient(180deg,#ffca7a,#a86820);border-radius:2px;box-shadow:0 0 6px rgba(255,180,94,.4)}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;
+    background:linear-gradient(180deg,rgba(255,180,94,.16),rgba(255,180,94,.07));border:1px solid rgba(255,180,94,.3);color:#ffd9a0}
+  .badge.dim{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);color:#9a8a70;font-weight:400}
+  .progress{height:5px;background:#0d0906;border-radius:3px;overflow:hidden;flex:1;min-width:36px;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,#7fe07f,#ffd9a0);border-radius:3px;box-shadow:0 0 6px rgba(143,224,127,.35)}
+  /* 实验室属性大卡（属性色主题） */
+  .elcard{width:106px;min-height:100px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 6px;cursor:pointer;
+    background:linear-gradient(180deg,rgba(52,38,24,.85),rgba(30,22,14,.88));border:1.5px solid rgba(232,217,184,.15);color:#e8d9b8;font-size:14px;font-weight:700;
+    box-shadow:inset 0 1px 0 rgba(255,224,170,.1),0 2px 8px rgba(0,0,0,.3);transition:all .15s}
+  .elcard .elb{width:24px;height:24px}
+  .elcard small{font-size:10px;font-weight:400;opacity:.75;line-height:1.45;text-align:center;color:#cbb896}
+  .elcard.sel{border-color:var(--ec);transform:translateY(-2px);box-shadow:0 0 14px rgba(255,180,94,.4),inset 0 0 10px rgba(255,255,255,.05)}
   .btn.gb{min-width:44px}
   #speedbox .btn{min-width:44px}
   /* 列队面板（v1.15 原作式：看队内构成 + 拖拽调兵） */
@@ -127,18 +154,18 @@
   <button class="btn" id="btn-squad">📋<small>列队</small></button>
   <button class="btn" id="btn-jelly">🍯<small>升级</small></button>
   <button class="btn" id="btn-view">⇄<small>去地表</small></button>
-  <span style="flex-basis:100%;height:1px;background:rgba(232,217,184,.18);margin:1px 4px"></span>
+  <span class="tsep h"></span>
   <button class="btn gb gsel active" data-g="0">1队</button>
   <button class="btn gb gsel" data-g="1">2队</button>
   <button class="btn gb gsel" data-g="2">3队</button>
   <button class="btn gb gsel" data-g="3">4队</button>
   <button class="btn" id="btn-rule" style="min-width:90px">规则：采集</button>
-  <span style="width:1.5px;background:rgba(232,217,184,.22);align-self:stretch;margin:4px 2px"></span>
+  <span class="tsep"></span>
   <button class="btn" data-speed="0">⏸</button>
   <button class="btn active" data-speed="1">1×</button>
   <button class="btn" data-speed="2">2×</button>
   <button class="btn" data-speed="4">4×</button>
-  <span style="width:1.5px;background:rgba(232,217,184,.22);align-self:stretch;margin:4px 2px"></span>
+  <span class="tsep"></span>
   <button class="btn" id="btn-mute" style="min-width:44px">🔊</button>
   <button class="btn" id="btn-campaign-ingame" style="min-width:44px">📖</button>
   <button class="btn" id="btn-saveexit" style="min-width:44px" title="保存并退出到主菜单">💾</button>
@@ -178,7 +205,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.74（UI 美化+第三章·蚁冢+牧场方案 C+成就图鉴）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.75（蚁穴琥珀 UI+第三章·蚁冢+牧场方案 C+成就图鉴）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -244,7 +271,7 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.74"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.74 全游戏 UI 美化（统一面板设计系统） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.73 章节深度审查修复（ch1 死档/ch3 白蚁坐标+难度/入口文案） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.72 外审修复（图鉴按钮接线+蜜露滴散布收敛） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.71 战役第三章「蚁冢」（白蚁冢+白蚁挖地道啃建筑+双条件胜利） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.70 牧场方案 C 混搭美术+3 牧场上限+间距 20 格（战神拍板） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.68 蚜虫牧场完整玩法（繁殖封顶 8/放牧确认/开局教学/GM 清牧场）
+const GAME_VERSION="v5.75"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.75 蚁穴琥珀 UI 全量重设计 // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.74 全游戏 UI 美化（统一面板设计系统） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.73 章节深度审查修复（ch1 死档/ch3 白蚁坐标+难度/入口文案） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.72 外审修复（图鉴按钮接线+蜜露滴散布收敛） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.71 战役第三章「蚁冢」（白蚁冢+白蚁挖地道啃建筑+双条件胜利） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.70 牧场方案 C 混搭美术+3 牧场上限+间距 20 格（战神拍板） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.68 蚜虫牧场完整玩法（繁殖封顶 8/放牧确认/开局教学/GM 清牧场）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -1475,14 +1502,15 @@ function renderLabPanel(){ // 机器界面（M1：金+目标格选单+已染表+
     lab.phase==="armed"?"已备好：<b style='color:#ffd9a0'>"+(LAB_EL_CN[lab.el]||"")+"</b>（点下方派出，300s 起算于入井）":
     labPaused()?"<span style='color:#ff6a4e'>⚠ 停工——今日无蚁入井，派出任意一只进井即恢复</span>":"空闲";
   let h="<div class='card' style='margin-bottom:10px'><span class='sec-title'>状态</span>"+st+"</div>";
-  h+="<div class='sec-title'>① 选属性</div><div style='display:flex;flex-wrap:wrap;gap:6px'>";
+  h+="<div class='sec-title'>① 选属性</div><div style='display:flex;flex-wrap:wrap;gap:8px'>";
   const ELD={metal:"ATK+30%｜对天敌+20%",wood:"血量+40%｜脱战回血",water:"移速+35%｜载量+1",fire:"灼烧 3s×4 伤/s",earth:"受伤-25%｜免疫击退"};
-  for(const el in ELD)h+="<button class='btn lb-el"+(labPick.el===el?" active":"")+"' data-el='"+el+"' style='min-height:44px'><span class='elb elb-"+el+"'></span> "+LAB_EL_CN[el]+" <small>"+ELD[el]+"</small></button>"; // v5.58 徽章③+v5.74 选中态类化
+  const ELC={metal:"#e8c86a",wood:"#8fc255",water:"#6aa8e8",fire:"#ff7a5e",earth:"#c9a06a"}; // v5.75 属性主题色
+  for(const el in ELD)h+=`<button class='elcard lb-el${labPick.el===el?" sel":""}' data-el='${el}' style='--ec:${ELC[el]}'><span class='elb elb-${el}'></span><b>${LAB_EL_CN[el]}</b><small>${ELD[el].split("｜")[0]}<br>${ELD[el].split("｜")[1]||""}</small></button>`;
   h+="</div>";
   h+="<div class='sec-title'>② 选目标育婴格 <span style='font-weight:400;letter-spacing:0;opacity:.7'>(已染格需先拆建换属性)</span></div><div style='display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow:auto'>";
   for(const n of nurseries){
     const occ=broods.some(bb=>bb.ti===n.ti)?"🥚":(n.bound?SQ_CN[n.bound]:"空");
-    h+="<button class='btn lb-ti"+(labPick.ti===n.ti?" active":"")+"' data-ti='"+n.ti+"' style='min-width:62px;min-height:44px'>"+(n.ti%GW)+","+(n.ti/GW|0)+"<small>"+occ+(n.element?"·"+LAB_EL_CN[n.element]:"")+"</small></button>";
+    h+="<button class='btn lb-ti"+(labPick.ti===n.ti?" active":"")+"' data-ti='"+n.ti+"' style='min-width:66px;min-height:46px;font-size:14px'>"+(n.ti%GW)+","+(n.ti/GW|0)+"<small>"+occ+(n.element?"·"+LAB_EL_CN[n.element]:"")+"</small></button>";
   }
   h+="</div><div style='margin:10px 0;display:flex;gap:8px;flex-wrap:wrap'><button class='btn primary' id='lb-go' style='min-width:180px;min-height:44px'>🔬 派出实验蚁</button> <button class='btn' id='lb-pick' style='min-height:44px'>"+(labSelAnt?"✅ 已指定："+CASTE_CN[labSelAnt.caste]+"（重选）":"🗺 从地图指定执行蚁")+"</button></div>";
   const dyed=nurseries.filter(n=>n.element);
@@ -3117,21 +3145,28 @@ function renderJelly(){
     const row=document.createElement("div");
     row.className="card"; // v5.74 统一卡片
     const lv=jellyLevels[cs]||1;
-    // v1.25 等级行（原作式 1→2→3 成长线）
-    let html=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-      <span style="font-size:13.5px;color:#ffb45e;font-weight:700">${CASTE_CN[cs]}</span>
-      <span class="badge">Lv.${lv}${"●".repeat(lv)}${"○".repeat(3-lv)}</span>`;
+    const CICON={worker:"🐜",soldier:"🪖",ranged:"🧪",tank:"🛡",medic:"🌿",jawjumper:"🦗",boomer:"💥",swarmling:"🐝"};
+    const CCOL={worker:"#e8b45e",soldier:"#e86a5e",ranged:"#6aa8e8",tank:"#9a8ab8",medic:"#8fc255",jawjumper:"#e8d05e",boomer:"#ff9a5e",swarmling:"#7fd9c8"}; // v5.75 兵种主题色
+    let html=`<div style="display:flex;align-items:center;gap:11px">
+      <div style="width:42px;height:42px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;
+        background:linear-gradient(180deg,rgba(255,217,160,.15),rgba(0,0,0,.28));border:1.5px solid ${CCOL[cs]};box-shadow:0 0 10px ${CCOL[cs]}44">${CICON[cs]}</div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <b style="font-size:14.5px;color:${CCOL[cs]}">${CASTE_CN[cs]}</b>
+          <span class="badge">Lv.${lv}</span>
+          <span style="display:inline-flex;gap:3px;align-items:center">${[1,2,3].map(k=>`<i style="width:17px;height:7px;border-radius:2px;${k<=lv?"background:linear-gradient(90deg,#7fe07f,#ffd9a0);box-shadow:0 0 5px rgba(143,224,127,.4)":"background:#0d0906;border:1px solid rgba(232,217,184,.15)"}"></i>`).join("")}</span>
+        </div>`;
     if(lv<3){
       const lc=CONFIG.LV_COST[lv+1];
-      html+=`<button class="btn" data-lv="${cs}" ${jelly<lc?"disabled":""} style="min-width:150px;min-height:34px;padding:4px 10px;font-size:12px">
-        升到 Lv.${lv+1}（${lc} 🍯）——全属性 +${Math.round(CONFIG.LV_GAIN*100)}%${lv+1===3?"＋分支强化":""}</button>`;
-    }else html+=`<span style="font-size:11px;color:#7fe07f">已满级（分支强化生效中）</span>`;
-    html+=`</div><div style="display:flex;gap:8px;flex-wrap:wrap">`;
+      html+=`<button class="btn" data-lv="${cs}" ${jelly<lc?"disabled":""} style="margin-top:7px;width:100%;min-height:34px;padding:4px 10px;font-size:13px">
+        ⬆ 升到 Lv.${lv+1} · 全属性 +${Math.round(CONFIG.LV_GAIN*100)}%<span class="badge" style="margin-left:6px">${lc} 🍯</span>${lv+1===3?"<small style=margin-left:6px>＋分支强化</small>":""}</button>`;
+    }else html+=`<div style="margin-top:6px;font-size:11px;color:#7fe07f">已满级——分支强化生效中</div>`;
+    html+=`</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">`;
     const cost=CONFIG.JELLY_COST[cs];
     for(const b of JELLY_BRANCHES[cs]){
       const chosen=jellyUpgrades[cs]===b.id, locked=jellyUpgrades[cs]&&jellyUpgrades[cs]!==b.id;
-      html+=`<button class="btn" data-jc="${cs}" data-jb="${b.id}" ${chosen||locked||jelly<cost?"disabled":""} style="flex:1;min-width:180px;min-height:52px;text-align:left;${chosen?"border-color:#7fe07f;color:#a8f0b8;":locked?"opacity:.35;":""}">
-        <b style="font-size:13px">${b.cn}${chosen?" ✓已选":locked?"（已锁）":""}</b><br><small style="opacity:.75">${b.fx}</small></button>`;
+      html+=`<button class="btn" data-jc="${cs}" data-jb="${b.id}" ${chosen||locked||jelly<cost?"disabled":""} style="flex:1;min-width:190px;min-height:58px;text-align:left;font-size:12px;align-items:flex-start;${chosen?"border-color:#7fe07f;background:linear-gradient(180deg,rgba(70,110,45,.42),rgba(40,66,25,.45));color:#c8f0b8;box-shadow:0 0 10px rgba(127,224,127,.28);":locked?"opacity:.3;":""}">
+        <b style="font-size:13px">${b.cn}${chosen?" ✓":locked?"（已锁）":""}</b><small style="opacity:.82;white-space:normal;text-align:left">${b.fx}</small>${chosen||locked?"":'<span class="badge" style="margin-top:2px">'+cost+' 🍯</span>'}</button>`;
     }
     row.innerHTML=html+"</div>";
     list.appendChild(row);
