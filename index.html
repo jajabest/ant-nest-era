@@ -210,7 +210,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.75（蚁穴琥珀 UI+第三章·蚁冢+牧场方案 C+成就图鉴）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.76（实验室琥珀科研舱+地下氛围美化+蚁穴琥珀 UI）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -276,7 +276,7 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.75"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.75 蚁穴琥珀 UI 全量重设计 // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.74 全游戏 UI 美化（统一面板设计系统） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.73 章节深度审查修复（ch1 死档/ch3 白蚁坐标+难度/入口文案） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.72 外审修复（图鉴按钮接线+蜜露滴散布收敛） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.71 战役第三章「蚁冢」（白蚁冢+白蚁挖地道啃建筑+双条件胜利） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.70 牧场方案 C 混搭美术+3 牧场上限+间距 20 格（战神拍板） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.68 蚜虫牧场完整玩法（繁殖封顶 8/放牧确认/开局教学/GM 清牧场）
+const GAME_VERSION="v5.76"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.76 实验室琥珀科研舱美术+地下氛围美化 // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.75 蚁穴琥珀 UI 全量重设计 // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.74 全游戏 UI 美化（统一面板设计系统） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.73 章节深度审查修复（ch1 死档/ch3 白蚁坐标+难度/入口文案） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.72 外审修复（图鉴按钮接线+蜜露滴散布收敛） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.71 战役第三章「蚁冢」（白蚁冢+白蚁挖地道啃建筑+双条件胜利） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.70 牧场方案 C 混搭美术+3 牧场上限+间距 20 格（战神拍板） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处）；v5.68 蚜虫牧场完整玩法（繁殖封顶 8/放牧确认/开局教学/GM 清牧场）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -1529,16 +1529,185 @@ function renderLabPanel(){ // 机器界面（M1：金+目标格选单+已染表+
     toast("🗺 点击地图上任意我方有籍蚂蚁=指定它执行实验");
   });
 }
-function bakeAllL(){ // 实验室烘焙：暗岩腔+实验台+井口（参照 bakeAllN 模式——任务单 v3 §1 假名 bakeAllE 修正）
-  bgLC.fillStyle="#120e14";bgLC.fillRect(0,0,bgL.width,bgL.height);
-  for(let y=0;y<LH;y++)for(let x=0;x<LW;x++)if(x===0||y===0||x===LW-1||y===LH-1){bgLC.fillStyle="#241c28";bgLC.fillRect(x*CONFIG.TILE,y*CONFIG.TILE,CONFIG.TILE,CONFIG.TILE);}
-  const mx=(LW/2-2)*CONFIG.TILE,my=3*CONFIG.TILE;
-  bgLC.fillStyle="#3a2f45";bgLC.fillRect(mx,my,4*CONFIG.TILE,2*CONFIG.TILE);
-  bgLC.fillStyle="#6aa8e8";bgLC.fillRect(mx+8,my+8,4*CONFIG.TILE-16,6);
-  bgLC.fillStyle="#a8c8e8";bgLC.font="bold 14px sans-serif";bgLC.textAlign="center";bgLC.fillText("🔬 岩床实验室",LW/2*CONFIG.TILE,my+2*CONFIG.TILE+18);
-  bgLC.fillStyle="rgba(255,180,94,.55)";bgLC.beginPath();bgLC.ellipse(LW/2*CONFIG.TILE,(LH-2)*CONFIG.TILE,CONFIG.TILE,CONFIG.TILE*0.55,0,0,7);bgLC.fill();
-  bgLC.fillStyle="#ffd9a0";bgLC.font="10px sans-serif";bgLC.fillText("↑ 井口（进出）",LW/2*CONFIG.TILE,(LH-2)*CONFIG.TILE+22);
+function labFinal(c,W,H,o){ // v5.76 接入（技美「琥珀科研舱」三阶段定稿，参数化：o={rnd,elActive,progress,maintained,skipShaft}）
+  o=o||{};
+  W=900;H=640;
+  const S0=Math.min(c.canvas.width/900,c.canvas.height/640);
+  c.save();c.scale(S0,S0);
+  const rnd=o.rnd||mulberry32(777);
+  c.fillStyle="#171220";c.fillRect(0,0,W,H);
+  const bands=[[0,0.22,"#1b1626"],[0.22,0.5,"#181324"],[0.5,0.78,"#151020"],[0.78,1,"#120e1a"]];
+  for(const [a,b,col] of bands){c.fillStyle=col;c.fillRect(0,H*a,W,H*(b-a));}
+  for(let i=0;i<W*H/380;i++){
+    c.fillStyle=rnd()>0.5?"rgba(80,66,110,.13)":"rgba(8,6,12,.3)";
+    c.beginPath();c.ellipse(rnd()*W,rnd()*H,4+rnd()*14,3+rnd()*9,rnd()*TAU,0,TAU);c.fill();
+  }
+  for(let i=0;i<W*H/650;i++){c.fillStyle=rnd()>0.5?"rgba(130,110,170,.09)":"rgba(0,0,0,.18)";c.fillRect(rnd()*W,rnd()*H,1.6,1.6);}
+  c.strokeStyle="rgba(100,86,140,.13)";c.lineWidth=1.1;
+  for(let i=0;i<8;i++){
+    const y=H*0.22+i*H*0.1+rnd()*14;
+    c.beginPath();c.moveTo(0,y);c.bezierCurveTo(W*0.3,y+(rnd()-0.5)*22,W*0.65,y+(rnd()-0.5)*26,W,y+(rnd()-0.5)*16);c.stroke();
+  }
+  for(let i=0;i<3;i++){
+    const cx=40+rnd()*(W-80),cy=H*0.18+rnd()*H*0.62;
+    const cg=c.createRadialGradient(cx,cy,0,cx,cy,20);
+    cg.addColorStop(0,"rgba(150,130,220,.2)");cg.addColorStop(1,"rgba(150,130,220,0)");
+    c.fillStyle=cg;c.beginPath();c.arc(cx,cy,20,0,TAU);c.fill();
+    for(let k=0;k<4;k++){
+      const a=k/4*TAU+rnd()*0.6,d=2+rnd()*4;
+      c.fillStyle="rgba(170,150,235,.75)";
+      c.beginPath();c.moveTo(cx+Math.cos(a)*d,cy+Math.sin(a)*d-4);
+      c.lineTo(cx+Math.cos(a)*d+2.4,cy+Math.sin(a)*d);
+      c.lineTo(cx+Math.cos(a)*d,cy+Math.sin(a)*d+4);c.closePath();c.fill();
+    }
+    c.fillStyle="rgba(230,220,255,.9)";c.beginPath();c.arc(cx,cy,1.6,0,TAU);c.fill();
+  }
+  c.fillStyle="#241c30";c.fillRect(0,0,W,26);c.fillRect(0,H-26,W,26);c.fillRect(0,0,26,H);c.fillRect(W-26,0,26,H);
+  c.fillStyle="rgba(0,0,0,.42)";c.fillRect(26,26,W-52,4);c.fillRect(26,26,4,H-52);
+  c.fillStyle="rgba(150,130,190,.1)";c.fillRect(0,24,W,3);c.fillRect(24,0,3,H);
+  c.fillStyle="rgba(8,6,14,.7)";
+  c.beginPath();c.ellipse(90,86,52,30,0.2,0,TAU);c.fill();
+  c.beginPath();c.ellipse(W-80,110,44,26,-0.15,0,TAU);c.fill();
+  c.strokeStyle="rgba(150,130,190,.2)";c.lineWidth=2;
+  c.beginPath();c.ellipse(90,86,52,30,0.2,0,TAU);c.stroke();
+  c.beginPath();c.ellipse(W-80,110,44,26,-0.15,0,TAU);c.stroke();
+  const glow=c.createRadialGradient(W/2,H*0.46,20,W/2,H*0.46,W*0.48);
+  glow.addColorStop(0,"rgba(255,190,110,.15)");glow.addColorStop(0.6,"rgba(255,180,100,.06)");glow.addColorStop(1,"rgba(255,180,100,0)");
+  c.fillStyle=glow;c.fillRect(0,0,W,H);
+  c.strokeStyle="#3a3040";c.lineWidth=2.6;
+  c.beginPath();c.moveTo(W/2,26);c.lineTo(W/2,H*0.3);c.stroke();
+  c.fillStyle="#e8c86a";c.beginPath();c.arc(W/2,H*0.31,10,0,TAU);c.fill();
+  c.fillStyle="rgba(255,235,180,.95)";c.beginPath();c.arc(W/2,H*0.31,4.8,0,TAU);c.fill();
+  const lampG=c.createRadialGradient(W/2,H*0.31,0,W/2,H*0.31,100);
+  lampG.addColorStop(0,"rgba(255,215,135,.34)");lampG.addColorStop(1,"rgba(255,215,135,0)");
+  c.fillStyle=lampG;c.beginPath();c.arc(W/2,H*0.31,100,0,TAU);c.fill();
+  const dw=270,dh=96,dx=W/2-dw/2,dy=H*0.42;
+  for(const [wTop,wBot,al] of [[16,26,0.05],[10,16,0.09]]){
+    const cone=c.createLinearGradient(0,H*0.33,0,dy+dh);
+    cone.addColorStop(0,`rgba(255,210,130,${al+0.03})`);cone.addColorStop(1,`rgba(255,210,130,${al*0.4})`);
+    c.fillStyle=cone;
+    c.beginPath();c.moveTo(W/2-wTop,H*0.32);c.lineTo(W/2+wTop,H*0.32);
+    c.lineTo(dx+dw/2+wBot,dy+dh);c.lineTo(dx+dw/2-wBot,dy+dh);c.closePath();c.fill();
+  }
+  c.fillStyle="rgba(0,0,0,.45)";c.beginPath();c.ellipse(W/2,dy+dh+9,dw*0.58,16,0,0,TAU);c.fill();
+  c.fillStyle="#3a3348";c.beginPath();c.roundRect?c.roundRect(dx,dy,dw,dh,14):c.rect(dx,dy,dw,dh);c.fill();
+  c.fillStyle="#2c2638";c.beginPath();c.roundRect?c.roundRect(dx+7,dy+7,dw-14,dh-14,10):c.rect(dx+7,dy+7,dw-14,dh-14);c.fill();
+  c.fillStyle="#c9862e";c.beginPath();c.roundRect?c.roundRect(dx+14,dy+14,dw-28,dh-28,8):c.rect(dx+14,dy+14,dw-28,dh-28);c.fill();
+  const pg=c.createLinearGradient(0,dy+10,0,dy+dh);
+  pg.addColorStop(0,"rgba(255,224,140,.5)");pg.addColorStop(1,"rgba(180,120,40,.28)");
+  c.fillStyle=pg;c.beginPath();c.roundRect?c.roundRect(dx+14,dy+14,dw-28,dh-28,8):c.rect(dx+14,dy+14,dw-28,dh-28);c.fill();
+  c.strokeStyle="rgba(255,225,155,.7)";c.lineWidth=1.8;
+  c.beginPath();c.roundRect?c.roundRect(dx+14,dy+14,dw-28,dh-28,8):c.rect(dx+14,dy+14,dw-28,dh-28);c.stroke();
+  const EL=[["#e8c86a","金","metal"],["#8fc255","木","wood"],["#6aa8e8","水","water"],["#ff7a5e","火","fire"],["#c9a06a","土","earth"]];
+  EL.forEach(([col,cn,key],i)=>{
+    const active=o.elActive===key;
+    const ex=dx+dw/2-110+i*55,ey=dy+dh/2;
+    if(active){
+      const ag=c.createRadialGradient(ex,ey,0,ex,ey,24);
+      ag.addColorStop(0,"rgba(255,210,110,.4)");ag.addColorStop(1,"rgba(255,210,110,0)");
+      c.fillStyle=ag;c.beginPath();c.arc(ex,ey,24,0,TAU);c.fill();
+    }
+    c.fillStyle="rgba(20,14,8,.55)";c.beginPath();c.arc(ex,ey,14,0,TAU);c.fill();
+    c.globalAlpha=active?1:0.4;
+    c.fillStyle=col;c.beginPath();c.arc(ex,ey,9.5,0,TAU);c.fill();
+    c.fillStyle="rgba(255,255,255,"+(active?".45":".2")+")";c.beginPath();c.arc(ex-2.6,ey-2.6,3.2,0,TAU);c.fill();
+    c.globalAlpha=1;
+    c.fillStyle=active?"#fff0d0":"rgba(255,230,190,.6)";c.font=(active?"bold ":"")+"10px sans-serif";c.textAlign="center";c.fillText(cn,ex,ey+28);
+  });
+  const ax=dx+26,ay=dy-13;
+  c.fillStyle="#c98a3e";c.beginPath();c.ellipse(ax,ay,7,4.6,0,0,TAU);c.fill();
+  c.fillStyle="#a8722e";c.beginPath();c.ellipse(ax+8,ay,3.4,3,0,0,TAU);c.fill();
+  c.fillStyle="#8a5c28";c.beginPath();c.ellipse(ax+12,ay,2.4,2,0,0,TAU);c.fill();
+  c.strokeStyle="#6a4820";c.lineWidth=1.2;
+  for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(ax+i*3,ay-3);c.lineTo(ax+i*4,ay-6.5);c.stroke();c.beginPath();c.moveTo(ax+i*3,ay+3);c.lineTo(ax+i*4,ay+6.5);c.stroke();}
+  if(o.progress!=null){
+    const pct=Math.max(0,Math.min(1,o.progress));
+    c.strokeStyle="rgba(255,255,255,.16)";c.lineWidth=5.5;c.beginPath();c.arc(pr,py2,17,0,TAU);c.stroke();
+    c.strokeStyle="#ffc95e";c.lineWidth=5.5;c.beginPath();c.arc(pr,py2,17,-Math.PI/2,-Math.PI/2+TAU*pct);c.stroke();
+    c.fillStyle="#ffd9a0";c.font="bold 10.5px sans-serif";c.textAlign="center";c.fillText(Math.round(pct*100)+"%",pr,py2+4);
+    c.fillStyle="rgba(255,217,160,.8)";c.font="10.5px sans-serif";c.fillText("染色中 "+Math.ceil((1-pct)*CONFIG.LAB_GRANT_T)+"s",pr,py2+36);
+  }
+  for(const side of [-1,1]){
+    const rx=W/2+side*(dw/2+62),ry=H*0.44;
+    c.fillStyle="rgba(0,0,0,.3)";c.beginPath();c.ellipse(rx,ry+26,40,7,0,0,TAU);c.fill();
+    c.fillStyle="#2c2638";c.fillRect(rx-36,ry+16,72,6);
+    c.fillStyle="#3a3348";c.fillRect(rx-36,ry+22,72,4);
+    for(let k=0;k<3;k++){
+      const tx=rx-22+k*22;
+      c.fillStyle="rgba(200,190,220,.15)";c.fillRect(tx-5.5,ry-16,11,30);
+      c.strokeStyle="rgba(225,215,245,.32)";c.lineWidth=1;c.strokeRect(tx-5.5,ry-16,11,30);
+      c.fillStyle=["#e8c86a","#8fc255","#6aa8e8"][k];
+      c.globalAlpha=0.78;c.fillRect(tx-4,ry-3,8,15);c.globalAlpha=1;
+      c.fillStyle="rgba(255,255,255,.32)";c.fillRect(tx-3,ry-13,2.2,9);
+      for(let bb=0;bb<3;bb++){c.fillStyle="rgba(255,255,255,.4)";c.beginPath();c.arc(tx+(rnd()-0.5)*4,ry-1-bb*4,0.9,0,TAU);c.fill();}
+    }
+  }
+  c.strokeStyle="#3a3148";c.lineWidth=7.5;
+  c.beginPath();c.moveTo(40,58);c.bezierCurveTo(W*0.3,44,W*0.6,52,W-40,62);c.stroke();
+  c.strokeStyle="#463c56";c.lineWidth=4.2;
+  c.beginPath();c.moveTo(40,64);c.bezierCurveTo(W*0.35,50,W*0.65,58,W-46,72);c.stroke();
+  for(const [px,py2] of [[W*0.3,49],[W*0.55,55],[W*0.78,64]]){
+    c.fillStyle="#544870";c.beginPath();c.roundRect?c.roundRect(px-7,py2-5,14,10,3):c.rect(px-7,py2-5,14,10);c.fill();
+    c.fillStyle="#e8c86a";c.beginPath();c.arc(px,py2,2.4,0,TAU);c.fill();
+  }
+  const flow=[[W*0.24,46.6],[W*0.42,50.4],[W*0.62,54.8]];
+  for(const [fx,fy] of flow){
+    const fg=c.createRadialGradient(fx,fy,0,fx,fy,7);
+    fg.addColorStop(0,"rgba(255,201,94,.85)");fg.addColorStop(1,"rgba(255,201,94,0)");
+    c.fillStyle=fg;c.beginPath();c.arc(fx,fy,7,0,TAU);c.fill();
+    c.fillStyle="#ffd98a";c.beginPath();c.arc(fx,fy,2.2,0,TAU);c.fill();
+  }
+  for(let i=0;i<6;i++){
+    const bx=30+rnd()*(W-60),by=(rnd()>0.5?44:H-58)+rnd()*26-13;
+    const mg=c.createRadialGradient(bx,by,0,bx,by,24);
+    mg.addColorStop(0,"rgba(120,225,175,.18)");mg.addColorStop(1,"rgba(120,225,175,0)");
+    c.fillStyle=mg;c.beginPath();c.arc(bx,by,24,0,TAU);c.fill();
+    for(let k=0;k<8;k++){
+      c.fillStyle=`rgba(140,238,185,${0.35+rnd()*0.42})`;
+      c.beginPath();c.arc(bx+(rnd()-0.5)*30,by+(rnd()-0.5)*18,1+rnd()*1.6,0,TAU);c.fill();
+    }
+  }
+  if(!o.skipShaft){
+  const wx=96,wy=H-118;
+  c.fillStyle="#0c0a10";c.beginPath();c.ellipse(wx,wy,27,17,0,0,TAU);c.fill();
+  c.strokeStyle="rgba(160,140,190,.42)";c.lineWidth=2;c.beginPath();c.ellipse(wx,wy,27,17,0,0,TAU);c.stroke();
+  for(let k=0;k<3;k++){c.fillStyle="rgba(90,80,110,"+(0.35+k*0.15)+")";c.beginPath();c.ellipse(wx,wy+4+k*4,21-k*6,11-k*3,0,0,TAU);c.fill();}
+  c.strokeStyle="#544870";c.lineWidth=2.4;
+  c.beginPath();c.moveTo(wx-31,wy-8);c.lineTo(wx-31,wy-24);c.moveTo(wx+31,wy-8);c.lineTo(wx+31,wy-24);c.stroke();
+  c.beginPath();c.moveTo(wx-31,wy-24);c.lineTo(wx+31,wy-24);c.stroke();
+  c.fillText("井道 ↓",wx,wy-32);
+  } // v5.76b 闭 if(!o.skipShaft)——井道口是 skipShaft 专属
+  c.fillStyle="rgba(20,16,26,.8)";c.beginPath();c.roundRect?c.roundRect(W-176,40,140,34,8):c.rect(W-176,40,140,34);c.fill();
+  c.strokeStyle=(o.maintained?"rgba(143,194,85,.55)":"rgba(255,187,128,.55)");c.lineWidth=1.3;c.beginPath();c.roundRect?c.roundRect(W-176,40,140,34,8):c.rect(W-176,40,140,34);c.stroke();
+  c.fillStyle=o.maintained?"#a9dd78":"#ffbb80";c.font="bold 11px sans-serif";c.textAlign="center";c.fillText(o.maintained?"✓ 今日已维护":"⚠ 今日待维护",W-106,60);
+  c.save();c.globalAlpha=0.07;c.scale(1,-0.6);
+  c.translate(0,-(dy+dh)*2/0.6-dh*0.9);
+  c.fillStyle="#c9862e";c.beginPath();c.roundRect?c.roundRect(dx+40,dy+14,dw-150,dh-40,8):c.rect(dx+40,dy+14,dw-150,dh-40);c.fill();
+  c.restore();
+  c.fillStyle="rgba(10,8,16,.72)";
+  c.beginPath();c.moveTo(0,H-26);c.quadraticCurveTo(W*0.16,H-66,W*0.34,H-40);c.quadraticCurveTo(W*0.44,H-24,W*0.52,H-26);c.lineTo(W*0.52,H);c.lineTo(0,H);c.closePath();c.fill();
+  c.beginPath();c.moveTo(W,H-26);c.quadraticCurveTo(W*0.86,H-58,W*0.72,H-36);c.quadraticCurveTo(W*0.64,H-26,W*0.6,H-26);c.lineTo(W*0.6,H);c.lineTo(W,H);c.closePath();c.fill();
+  c.strokeStyle="rgba(150,130,190,.14)";c.lineWidth=1.4;
+  c.beginPath();c.moveTo(0,H-26);c.quadraticCurveTo(W*0.16,H-66,W*0.34,H-40);c.quadraticCurveTo(W*0.44,H-24,W*0.52,H-26);c.stroke();
+  c.beginPath();c.moveTo(W,H-26);c.quadraticCurveTo(W*0.86,H-58,W*0.72,H-36);c.quadraticCurveTo(W*0.64,H-26,W*0.6,H-26);c.stroke();
+  c.fillStyle="rgba(16,12,20,.75)";c.beginPath();c.roundRect?c.roundRect(W/2-152,32,304,46,10):c.rect(W/2-152,32,304,46);c.fill();
+  c.strokeStyle="rgba(232,200,106,.55)";c.lineWidth=1.5;c.beginPath();c.roundRect?c.roundRect(W/2-152,32,304,46,10):c.rect(W/2-152,32,304,46);c.stroke();
+  c.fillStyle="#ffd9a0";c.font="bold 22px sans-serif";c.textAlign="center";
+  c.fillText("🔬 岩床实验室",W/2,62);
+  c.restore();
 }
+function bakeAllL(){ // v5.76 实验室烘焙：琥珀科研舱（技美三阶段定稿接入——氛围底=labFinal 中性快照；动态三处由 renderLabC 每帧叠加）
+  labFinal(bgLC,bgL.width,bgL.height,{rnd:mulberry32(777),elActive:null,progress:null,maintained:labMaintained,skipShaft:true});
+  // 井道口：画在 labDoor 真实出入点（机制坐标，不随氛围缩放偏移）
+  const sx=labDoor?labDoor.x*CONFIG.TILE:W0()/2, sy=labDoor?labDoor.y*CONFIG.TILE+6:H-60;
+  bgLC.fillStyle="#0c0a10";bgLC.beginPath();bgLC.ellipse(sx,sy,24,15,0,0,7);bgLC.fill();
+  bgLC.strokeStyle="rgba(160,140,190,.42)";bgLC.lineWidth=1.8;bgLC.beginPath();bgLC.ellipse(sx,sy,24,15,0,0,7);bgLC.stroke();
+  for(let k=0;k<3;k++){bgLC.fillStyle="rgba(90,80,110,"+(0.3+k*0.14)+")";bgLC.beginPath();bgLC.ellipse(sx,sy+3+k*3.5,18-k*5,9-k*2.6,0,0,7);bgLC.fill();}
+  bgLC.strokeStyle="#544870";bgLC.lineWidth=2.2;
+  bgLC.beginPath();bgLC.moveTo(sx-28,sy-7);bgLC.lineTo(sx-28,sy-22);bgLC.moveTo(sx+28,sy-7);bgLC.lineTo(sx+28,sy-22);bgLC.moveTo(sx-28,sy-22);bgLC.lineTo(sx+28,sy-22);bgLC.stroke();
+  bgLC.fillStyle="#9a8ab8";bgLC.font="bold 10.5px sans-serif";bgLC.textAlign="center";bgLC.fillText("井道 ↓",sx,sy-29);
+}
+function W0(){return LW*CONFIG.TILE;}
 function renderLabC(c){ // 实验室视图（24×18 一屏无相机；六件套②）
   if(dirtyLab){bakeAllL();dirtyLab=false;}
   c.drawImage(bgL,0,0);
@@ -1550,6 +1719,41 @@ function renderLabC(c){ // 实验室视图（24×18 一屏无相机；六件套�
     c.fillStyle="#ffd9a0";c.font="11px sans-serif";c.textAlign="center";
     c.fillText(LAB_EL_CN[lab.el]+" "+Math.ceil(lab.t)+"s",lab.ant.x*CONFIG.TILE,lab.ant.y*CONFIG.TILE-16);}
   if(lab.phase==="armed"){c.fillStyle="rgba(255,217,160,.75)";c.font="12px sans-serif";c.textAlign="center";c.fillText("实验台已备好："+(LAB_EL_CN[lab.el]||"")+"——等实验蚁入井",LW/2*CONFIG.TILE,my2ArmedY());}
+  drawLabDyn(c); // v5.76 动态联动三处（凹槽高亮/进度环/维护牌）
+}
+function drawLabDyn(c){ // v5.76 实验室动态联动（每帧 ~15 图元）：坐标=labFinal 设计系(900×640)×缩放 S
+  const S=Math.min(bgL.width/900,bgL.height/640);
+  const dw=270,dh=96,dx=450-dw/2,dy=640*0.42;
+  const ELK=["metal","wood","water","fire","earth"],ELC=["#e8c86a","#8fc255","#6aa8e8","#ff7a5e","#c9a06a"];
+  // ① 属性凹槽高亮：当前染色属性叠光晕+提亮
+  if(lab.el&&(lab.phase==="running"||lab.phase==="armed")){
+    const i=ELK.indexOf(lab.el);
+    if(i>=0){
+      const ex=(dx+dw/2-110+i*55)*S,ey=(dy+dh/2)*S;
+      const ag=c.createRadialGradient(ex,ey,0,ex,ey,26*S);
+      ag.addColorStop(0,"rgba(255,210,110,.5)");ag.addColorStop(1,"rgba(255,210,110,0)");
+      c.fillStyle=ag;c.beginPath();c.arc(ex,ey,26*S,0,7);c.fill();
+      c.fillStyle=ELC[i];c.beginPath();c.arc(ex,ey,10*S,0,7);c.fill();
+      c.fillStyle="rgba(255,255,255,.5)";c.beginPath();c.arc(ex-2.6*S,ey-2.6*S,3.4*S,0,7);c.fill();
+    }
+  }
+  // ② 染色进度环：running=剩余时间弧；armed=满环就绪
+  const pr=(450+118)*S,py=(640*0.42-34)*S,r=17*S;
+  const pct=lab.phase==="running"?Math.max(0,Math.min(1,1-lab.t/CONFIG.LAB_GRANT_T)):(lab.phase==="armed"?1:null);
+  if(pct!=null){
+    c.strokeStyle="rgba(255,255,255,.16)";c.lineWidth=5.5*S;c.beginPath();c.arc(pr,py,r,0,7);c.stroke();
+    c.strokeStyle="#ffc95e";c.lineWidth=5.5*S;c.beginPath();c.arc(pr,py,r,-Math.PI/2,-Math.PI/2+6.283*pct);c.stroke();
+    c.fillStyle="#ffd9a0";c.font="bold "+(10.5*S).toFixed(1)+"px sans-serif";c.textAlign="center";
+    c.fillText(Math.round(pct*100)+"%",pr,py+4*S);
+    c.fillStyle="rgba(255,217,160,.85)";c.font=(10.5*S).toFixed(1)+"px sans-serif";
+    c.fillText(lab.phase==="running"?"染色中 "+Math.ceil(lab.t)+"s":"就绪",pr,py+36*S);
+  }
+  // ③ 维护标牌：覆盖静态层（跨昼夜切换 绿/橙）
+  const px=(900-176)*S,py2=40*S,w2=140*S,h2=34*S;
+  c.fillStyle="rgba(20,16,26,.8)";c.fillRect(px,py2,w2,h2);
+  c.strokeStyle=labMaintained?"rgba(143,194,85,.55)":"rgba(255,187,128,.55)";c.lineWidth=1.3*S;c.strokeRect(px,py2,w2,h2);
+  c.fillStyle=labMaintained?"#a9dd78":"#ffbb80";c.font="bold "+(11*S).toFixed(1)+"px sans-serif";c.textAlign="center";
+  c.fillText(labMaintained?"✓ 今日已维护":"⚠ 今日待维护",px+w2/2,py2+h2*0.62);
 }
 function my2ArmedY(){return 6.6*CONFIG.TILE;}
 function onNurseryRemoved(ti){ // 拆格联动：属性消失（唯一 sink）+目标格实验作废+执行蚁送回（v5.53 审查 P1-3：原困死实验室静默损失一蚁）
@@ -3270,13 +3474,40 @@ function bakeTileU(tx,ty){
       c.fillStyle=rng2()>0.5?"rgba(0,0,0,.10)":"rgba(255,230,190,.05)";
       c.fillRect(tx*s+rng2()*s,ty*s+rng2()*s,1.6,1.6);
     }
+    // v5.76 地下美化①：地层细纹+小石子（坐标哈希稳定——同种子同纹理，重烘不抖）
+    const hsh=((tx*73856093)^(ty*19349663))>>>0;
+    if(t===T_SOIL&&(hsh%10)<3){
+      c.fillStyle="rgba(0,0,0,.09)";
+      c.fillRect(tx*s+2+(hsh>>>4)%5,ty*s+s*((hsh>>>6)%2?0.38:0.66),s-6,1.3);
+    }
+    if(t===T_SOIL&&(hsh>>>7)%7===0){
+      c.fillStyle="rgba(255,230,190,.08)";
+      c.beginPath();c.ellipse(tx*s+s*(0.28+(hsh>>>9)%5/12),ty*s+s*(0.5+(hsh>>>12)%4/10),2.4,1.6,(hsh>>>15)%100/16,0,7);c.fill();
+    }
+    // v5.76 地下美化②：岩床带水晶簇（蓝紫微光，5% 稀疏格——「岩床」深度叙事；不可挖语义不变）
+    if(t===T_SOIL&&ty/GH>=CONFIG.STRATA_HARD/64&&(hsh>>>3)%19===0){
+      const cx2=tx*s+s*0.5,cy2=ty*s+s*0.5;
+      const cg=c.createRadialGradient(cx2,cy2,0,cx2,cy2,s*0.5);
+      cg.addColorStop(0,"rgba(150,130,220,.22)");cg.addColorStop(1,"rgba(150,130,220,0)");
+      c.fillStyle=cg;c.beginPath();c.arc(cx2,cy2,s*0.5,0,7);c.fill();
+      for(let k=0;k<3;k++){
+        const a2=(hsh>>>(5+k*4))%100/100*6.28,d2=2+k*1.6;
+        c.fillStyle="rgba(170,150,235,.7)";
+        c.beginPath();c.moveTo(cx2+Math.cos(a2)*d2,cy2+Math.sin(a2)*d2-3);
+        c.lineTo(cx2+Math.cos(a2)*d2+2,cy2+Math.sin(a2)*d2);
+        c.lineTo(cx2+Math.cos(a2)*d2,cy2+Math.sin(a2)*d2+3);c.closePath();c.fill();
+      }
+    }
   }
   if(t===T_ROCK){
     c.fillStyle="rgba(20,20,22,.55)";c.fillRect(tx*s,ty*s,s,s);
     c.fillStyle="rgba(120,120,126,.12)";c.fillRect(tx*s+2,ty*s+2,s-5,s-5);
   }
   if(t===T_AIR||t===T_SHAFT){
-    c.fillStyle="#1c1208";c.fillRect(tx*s,ty*s,s,s);
+    // v5.76 地下美化③：空腔底微渐变（上亮下暗=顶光余晖感）
+    const ag2=c.createLinearGradient(0,ty*s,0,(ty+1)*s);
+    ag2.addColorStop(0,"#241a10");ag2.addColorStop(1,"#170f06");
+    c.fillStyle=ag2;c.fillRect(tx*s,ty*s,s,s);
     c.fillStyle="rgba(255,214,150,.10)";
     const solid=(x,y)=>!isDug(x,y);
     if(solid(tx,ty-1))c.fillRect(tx*s,ty*s,s,2);
@@ -3289,12 +3520,35 @@ function bakeTileU(tx,ty){
     }
   }
   if(tileFood[i]>0&&t===T_SOIL){
+    // v5.76 地下美化④：源堆琥珀光晕（radial 渐变——粮食在望的视觉引导）
+    const fg2=c.createRadialGradient(tx*s+s/2,ty*s+s/2,0,tx*s+s/2,ty*s+s/2,s*0.62);
+    fg2.addColorStop(0,"rgba(255,210,120,.32)");fg2.addColorStop(1,"rgba(255,210,120,0)");
+    c.fillStyle=fg2;c.beginPath();c.arc(tx*s+s/2,ty*s+s/2,s*0.62,0,7);c.fill();
     c.fillStyle="rgba(224,200,110,.25)";
     c.beginPath();c.arc(tx*s+s/2,ty*s+s/2,s*0.3,0,7);c.fill();
   }
 }
 function bakeAllU(){bgUC.clearRect(0,0,bgU.width,bgU.height);
-  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++)bakeTileU(x,y);dirtyMap=false;}
+  for(let y=0;y<GH;y++)for(let x=0;x<GW;x++)bakeTileU(x,y);
+  // v5.76 地下美化⑤：地层分界断面线（色带边界=工时带语义不变，只加断面视觉）
+  bgUC.save();bgUC.strokeStyle="rgba(0,0,0,.22)";bgUC.lineWidth=1.5;
+  for(const yb of [CONFIG.STRATA_TOP,CONFIG.STRATA_MID,CONFIG.STRATA_HARD]){
+    const py=yb/64*GH*CONFIG.TILE;
+    bgUC.beginPath();bgUC.moveTo(0,py);bgUC.lineTo(GW*CONFIG.TILE,py);bgUC.stroke();
+    bgUC.strokeStyle="rgba(255,230,190,.05)";bgUC.beginPath();bgUC.moveTo(0,py+1.5);bgUC.lineTo(GW*CONFIG.TILE,py+1.5);bgUC.stroke();
+    bgUC.strokeStyle="rgba(0,0,0,.22)";
+  }
+  // v5.76 地下美化⑥：蚁后室王室光晕（暖光聚焦出生地）
+  const nx=NEST.x*CONFIG.TILE,ny=NEST.y*CONFIG.TILE;
+  const ng=bgUC.createRadialGradient(nx,ny,0,nx,ny,5*CONFIG.TILE);
+  ng.addColorStop(0,"rgba(255,214,150,.14)");ng.addColorStop(1,"rgba(255,214,150,0)");
+  bgUC.fillStyle=ng;bgUC.fillRect(nx-5*CONFIG.TILE,ny-5*CONFIG.TILE,10*CONFIG.TILE,10*CONFIG.TILE);
+  // v5.76 地下美化⑦：四角暗角（聚焦中心）
+  const W2=GW*CONFIG.TILE,H2=GH*CONFIG.TILE;
+  const vg=bgUC.createRadialGradient(W2/2,H2/2,Math.min(W2,H2)*0.42,W2/2,H2/2,Math.max(W2,H2)*0.72);
+  vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.34)");
+  bgUC.fillStyle=vg;bgUC.fillRect(0,0,W2,H2);
+  bgUC.restore();dirtyMap=false;}
 function bakeTileS(tx,ty){
   const s=CONFIG.TILE,i=sgi(tx,ty),c=bgSC;
   const gOK=CONFIG.ATLAS_SKIN&&ATLAS_READY&&ATLAS_IMG.grass.complete&&ATLAS_IMG.grass.naturalWidth>0; // v5.41 修：解码未完成时 drawImage 画黑帧（半层黑）——未 READY 走回退，decode 回调置 dirty 自动重烘
