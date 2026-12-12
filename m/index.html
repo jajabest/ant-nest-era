@@ -28,6 +28,11 @@
     box-shadow:0 10px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,224,170,.1),inset 0 -10px 20px rgba(0,0,0,.32)}
   #toolbar .tsep{width:1.5px;background:linear-gradient(180deg,transparent,rgba(255,180,94,.45),transparent);align-self:stretch;margin:4px 3px}
   #toolbar .tsep.h{flex-basis:100%;height:1px;width:auto;background:linear-gradient(90deg,transparent,rgba(255,180,94,.45),transparent);margin:2px 6px}
+  /* v5.78 工具条双分类+可收起（战神指令）：#toolbar 原定义不动，只加子行布局——v5.75 教训：替换必须删干净，这里用追加不冲突 */
+  #ttabs{display:flex;gap:7px;flex-basis:100%;justify-content:center}
+  #ttabs .btn{min-width:0;padding:6px 12px}
+  .tbody{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:7px;flex-basis:100%}
+  .tnote{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,217,160,.75);padding:8px 12px}
   .btn{min-width:54px;min-height:47px;padding:5px 7px;border-radius:11px;
     border:1px solid #4a3822;border-top-color:#66503a;border-bottom-color:#2e2214;
     background:linear-gradient(180deg,#372919 0%,#2b1f13 60%,#241a10 100%);
@@ -141,6 +146,12 @@
 <div id="toast"></div>
 <div id="hint"><span id="hint-keys">拖动=移动视角 ｜ 滚轮/双指=缩放 ｜ <span id="hint-view">Tab=切换地表/地下</span> ｜ 空格=暂停 ｜ D=信息素/调试面板</span><span id="hint-tut"></span></div> <!-- v5.43 审查 P2-5：教学改写独立子节点（原 textContent 覆盖整层把键位提示抹掉）；D 文案对齐真实功能 -->
 <div id="toolbar">
+  <div id="ttabs">
+    <button class="btn ttab active" id="ttab-base">🧰<small>基础</small></button>
+    <button class="btn ttab" id="ttab-build">🏰<small>建筑</small></button>
+    <button class="btn" id="tb-fold" title="收起/展开工具条">⌄<small>收起</small></button>
+  </div>
+  <div id="tbody-base" class="tbody">
   <button class="btn" data-tool="pan">🖐<small>平移</small></button>
   <button class="btn active" data-tool="mark">🧭<small>采集标记</small></button>
   <button class="btn" data-tool="dig">⛏️<small>挖掘</small></button>
@@ -174,6 +185,10 @@
   <button class="btn" id="btn-mute" style="min-width:44px">🔊</button>
   <button class="btn" id="btn-campaign-ingame" style="min-width:44px">📖</button>
   <button class="btn" id="btn-saveexit" style="min-width:44px" title="保存并退出到主菜单">💾</button>
+  </div>
+  <div id="tbody-build" class="tbody" style="display:none">
+    <div class="tnote">🏰 建筑工坊（筹备中）——洞口外的防御建筑（挡路/攻击敌蚁）将在此开放</div>
+  </div>
 </div>
 <div id="campaign" class="overlay" style="display:none">
   <div class="panel" style="max-width:560px">
@@ -210,7 +225,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.77（工蚁/实验蚁卡墙修复+食物回满指引）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.78（工具条分类收起——基础/建筑双类）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -277,7 +292,7 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.77"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）｜ v5.77：复查报告 P1 采集/实验蚁卡墙修复+labFinal 潜伏崩点+食物回满指引（J-1/J-2/J-3）
+const GAME_VERSION="v5.78"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）｜ v5.78：工具条双分类+可收起（🧰基础/🏰建筑——建筑系统待战神批准设计案后开放）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -3131,6 +3146,18 @@ document.querySelectorAll("#toolbar .btn[data-tool]").forEach(b=>{
     b.classList.add("active");tool=b.dataset.tool;
   });
 });
+// v5.78 工具条双分类+可收起（战神指令）：🧰基础=现有全部按键；🏰建筑=预留（洞口防御建筑——设计案《防御建筑设计任务单-v1》待战神批准后开放）。所有按键 id/data-tool 原样保留=测试兼容
+const toolbarEl=document.getElementById("toolbar"),tbodies={base:document.getElementById("tbody-base"),build:document.getElementById("tbody-build")};
+function applyTcat(){
+  const folded=toolbarEl.classList.contains("folded");
+  const k=document.getElementById("ttab-build").classList.contains("active")?"build":"base";
+  tbodies.base.style.display=(!folded&&k==="base")?"flex":"none";
+  tbodies.build.style.display=(!folded&&k==="build")?"flex":"none";
+  document.getElementById("tb-fold").innerHTML=folded?'⌃<small>展开</small>':'⌄<small>收起</small>';
+}
+document.getElementById("ttab-base").addEventListener("click",()=>{document.getElementById("ttab-base").classList.add("active");document.getElementById("ttab-build").classList.remove("active");applyTcat();});
+document.getElementById("ttab-build").addEventListener("click",()=>{document.getElementById("ttab-build").classList.add("active");document.getElementById("ttab-base").classList.remove("active");applyTcat();});
+document.getElementById("tb-fold").addEventListener("click",()=>{toolbarEl.classList.toggle("folded");applyTcat();});
 document.querySelectorAll(".gsel").forEach(b=>{
   b.addEventListener("click",()=>{
     document.querySelectorAll(".gsel").forEach(x=>x.classList.remove("active"));
