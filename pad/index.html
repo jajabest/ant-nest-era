@@ -33,6 +33,17 @@
   #ttabs .btn{min-width:0;padding:6px 12px}
   .tbody{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:7px;flex-basis:100%}
   .tnote{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,217,160,.75);padding:8px 12px}
+  /* v5.80 小屏紧凑工具条（战神「折叠手机上图标占位置」——响应式=同一文件只在小屏设备生效，平板/桌面不受影响，单文件契约不破） */
+  @media (max-width:760px){
+    #toolbar{gap:4px;padding:6px 8px;bottom:6px;max-width:98vw}
+    #ttabs{gap:4px}
+    #ttabs .btn{padding:4px 8px}
+    .btn{padding:5px 7px;gap:2px;font-size:13px;border-radius:10px}
+    .btn small{font-size:8px;letter-spacing:0}
+    .tbody{gap:4px}
+    .tnote{font-size:10px;padding:4px 8px}
+    #btn-rule{min-width:70px !important;font-size:12px}
+  }
   .btn{min-width:54px;min-height:47px;padding:5px 7px;border-radius:11px;
     border:1px solid #4a3822;border-top-color:#66503a;border-bottom-color:#2e2214;
     background:linear-gradient(180deg,#372919 0%,#2b1f13 60%,#241a10 100%);
@@ -188,11 +199,13 @@
   </div>
   <div id="tbody-build" class="tbody" style="display:none">
     <div id="bldbtns" style="display:contents">
-      <button class="btn" data-tool="bwall">🧱<small>土垒 8食4🪨</small></button>
-      <button class="btn" data-tool="bpit">🕳<small>陷坑 12食6🪨</small></button>
-      <button class="btn" data-tool="btower">🐜<small>哨塔 40食10🪨</small></button>
+      <button class="btn" id="bt-wall" data-tool="bwall">🧱<small data-base="土垒 8食4🪨">土垒 8食4🪨〔余 60〕</small></button>
+      <button class="btn" id="bt-pit" data-tool="bpit">🕳<small data-base="陷坑 12食6🪨">陷坑 12食6🪨〔余 10〕</small></button>
+      <button class="btn" id="bt-tower" data-tool="btower">🐜<small data-base="哨塔 40食10🪨">哨塔 40食10🪨〔余 4〕</small></button>
+      <button class="btn" id="bt-barrel" data-tool="bbarrel">🍯<small data-base="爆桶 15食8🪨">爆桶 15食8🪨〔余 6〕</small></button>
+      <button class="btn" id="bt-hedge" data-tool="bhedge">🌿<small data-base="荆棘 10食6🪨">荆棘 10食6🪨〔余 20〕</small></button>
     </div>
-    <div class="tnote">🏰 食+石建造 ｜ 拆除返 30% ｜ 石堆每 3 天回满</div>
+    <div class="tnote">🏰 食+石建造 ｜ 🧱🕳🌿 按住拖动连铺（平移用 🖐）｜ 拆除返 30% ｜ 石堆 1 天回满</div>
   </div>
 </div>
 <div id="campaign" class="overlay" style="display:none">
@@ -230,7 +243,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.79（🪨 石头资源+🏰 防御建筑三件套——土垒/陷坑/哨塔）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.80（💥🍯爆桶+🌿荆棘+拖动连铺+回满改每天+小屏紧凑工具条）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -252,8 +265,8 @@
       · 编组：3 队各自规则（采集/战斗/兼顾）；标记与放卵都归入当前队<br>
       · 兵种：工蚁采集 / 兵蚁近战 / 远程蚁（脆、射蚁酸、需掩护）/ 坦克蚁（血厚吸火）/ 疗伤蚁（两级医疗）/ 跳颌蚁（围攻后跳）/ 爆蚁（死亡引爆）/ 群蚁（一卵三只）——后六种花 🍯 解锁：王浆与解锁状态每局重置（新局从工/兵·0🍯 起步）<br>
       · 地层：越浅挖得越快（表土 0.6×），越深越慢（硬土 1.8×）；底部岩床不可挖（深灰色带）——食物源只在可挖带，往哪挖是权衡题<br>
-      · 食物堆：地下源采空后每 3 天自动长回满（王浆节点与地表堆不回补）——先用 ⛏️ 朝源连点挖通一条通道，工蚁才进得去，否则回满了也采不到<br>
-      · 🪨 石头：地表与地下石堆采集（工蚁搬运入账、无上限），跟食物每 3 天回满——防御建筑的建材<br>
+      · 食物堆：地下源采空后每 1 天自动长回满（王浆节点与地表堆不回补）——先用 ⛏️ 朝源连点挖通一条通道，工蚁才进得去，否则回满了也采不到<br>
+      · 🪨 石头：地表与地下石堆采集（工蚁搬运入账、无上限），跟食物每 1 天回满——防御建筑的建材<br>
       · 🏰 建筑：地表 → 工具条「🏰建筑」类放土垒（挡路）/陷坑（困敌）/哨塔（驻 3 兵蚁自动出击）——敌人会绕行或拆墙，留好你的门；拆除返 30%；石堆 3 天回满<br>      · 兵籍绑定：育婴格孵化成虫后绑兵种（格角徽记）；阵亡自动扣 60% 费快速替补（15s），换兵种=拆格重造<br>
       · 🍯王浆升级：紫粉王浆节点可采集（工蚁搬运入账）＋昼夜各+1/灭巢+10/巨兽+2/猎杀天敌+1；兵种 Lv1→3 逐级成长（满级分支强化）＋分支二选一锁死<br>
       · 敌群策略开局随机（经济/侵略/均衡）；波数 3 后巨兽来袭——吞食回血，进食瞬间 ×3 集火<br>
@@ -299,7 +312,7 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.79"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）｜ v5.79：🪨石头资源（地表4+地下5堆/食+石定价/3天回满）+🏰防御建筑三件套（土垒/陷坑/哨塔——拍板 A1-A11 落地）
+const GAME_VERSION="v5.80"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）｜ v5.80：M2 双建筑（爆桶/荆棘）+拖动连铺+余量角标+回满周期改 1 天（战神拍板）+小屏紧凑工具条（折叠手机）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -480,6 +493,11 @@ const CONFIG = {
   PIT_TRAP_T:3.5, PIT_DPS:4, PIT_VULN:1.5,         // 陷坑参数 [PH]
   TOWER_R:6, TOWER_GARRISON:3,                     // 哨塔警戒半径/驻兵数 [PH]
   TITAN_TRAMPLE:300, BLD_REFUND:0.3,               // 巨兽踩蚀耐久/秒（A8 碾墙）｜拆除残值 [PH]
+  // v5.80 M2 两件（设计稿 §4.4/§4.5——食+石定价照 A10 照默认）：
+  BLD_BARREL:{costF:15,costS:8,hp:120,cap:6,t:5},  // 💥 蜜露爆桶（骗）：7 格诱敌集火（坦克嘲讽>桶>普通）；受击毁/引信 20s 到→自爆 60 AoE r2.5 敌我皆伤+对建筑同伤 [PH]
+  BLD_HEDGE:{costF:10,costS:6,hp:240,cap:20,t:3},  // 🌿 荆棘篱（磨）：敌穿行减速 ×0.45+2DPS；我方免疫；chal 天敌不吃 [PH]
+  BARREL_LURE_R:7, BARREL_TTL:20,                  // 爆桶诱饵半径/引信 [PH]
+  HEDGE_SLOW:0.45, HEDGE_DPS:2,                    // 荆棘减速/磨血 [PH]
   U_JELLY_N: 1,                 // 地下王浆节点数 [PH]
   JELLY_NODE_CAP: 80, // 节点储量 80 [PH]（v3.2 还原）——真实口径：地图节点数=U_JELLY_N×层系数（tier0 约 3 个），单节点 80 储量属长线资源非一次性（v5.61 审查 P2-3 注释回填）
   JELLY_NODE_R: 0.5,            // 节点供给率 [PH]
@@ -495,7 +513,7 @@ const CONFIG = {
 
   // 昼夜（[PH] §5 各 4 分钟）
   DAY_LEN: 240, NIGHT_LEN: 240,
-  FOOD_RESET_DAYS: 3,           // v5.65 战神拍板「每过 3 天地下食物堆就会重置一次」：地下源（浅/深）恢复满储量、采完可再挖——v5.29「回补废止」的有限翻案（周期离散事件非滴灌；王浆节点/地表源不动；0=禁用）[PH]
+  FOOD_RESET_DAYS: 1,           // v5.65 战神拍板「每过 3 天地下食物堆就会重置一次」；**v5.80 战神改拍板「一天重置一次」**（3 天太久了）：地下源（浅/深）+石堆恢复满储量、采完可再挖（王浆节点/地表源不动；0=禁用）[PH]
   NIGHT_RETURN_P: 0.25,         // [PH] 夜间地表采集蚁折返概率/s（M2-7 自动收缩）
   // 入口
   HOLE_COST: 30,                // [PH] 新入口造价（竖井整列施工）
@@ -763,8 +781,8 @@ function genStone(){ // v5.79 石头堆（独立种子流 derSeed(baseSeed,5555)
   for(const s of stonePilesS)sTileStone[sgi(s.x,s.y)]=s.cap;
 }
 /* ---------------- v5.79 防御建筑（设计任务单 v1a 拍板落地：土垒/陷坑/哨塔——地表洞口 30 格内的全自动防线） ---------------- */
-const BLD_DEFS={wall:{cfg:"BLD_WALL",name:"土垒"},pit:{cfg:"BLD_PIT",name:"陷坑"},tower:{cfg:"BLD_TOWER",name:"兵蚁哨塔"}};
-const bldBlocked=(x,y)=>{const b=bldAt.get(sgi(x|0,y|0));return !!b&&b.kind!=="pit";}; // B-1/B-2/B-3 实体阻挡（墙/塔）；陷坑可踏入（我方在 tryMoveOver 特判绕行）
+const BLD_DEFS={wall:{cfg:"BLD_WALL",name:"土垒"},pit:{cfg:"BLD_PIT",name:"陷坑"},tower:{cfg:"BLD_TOWER",name:"兵蚁哨塔"},barrel:{cfg:"BLD_BARREL",name:"蜜露爆桶"},hedge:{cfg:"BLD_HEDGE",name:"荆棘篱"}};
+const bldBlocked=(x,y)=>{const b=bldAt.get(sgi(x|0,y|0));return !!b&&b.kind!=="pit"&&b.kind!=="hedge";}; // B-1/B-2/B-3 实体阻挡（墙/塔/爆桶）；陷坑可踏入（触发）、荆棘可穿行（减速磨血）
 const bldCapOK=()=>LEVEL.id==="free"||(!!(LEVEL.caps&&LEVEL.caps.build)); // A5：free+ch2 开放（ch1/ch3 关）
 function placeBuilding(kind,tx,ty){ // 放置校验=设计稿 §5 六条；返回 true=已扣费落地
   if(view!==L_OVER){toast("建筑只能建在地表（⇄ 切到地表）");return false;}
@@ -783,7 +801,7 @@ function placeBuilding(kind,tx,ty){ // 放置校验=设计稿 §5 六条；返�
   buildings.push({ti:sgi(tx,ty),x:tx,y:ty,kind,hp:1,maxhp:C.hp||1,t:C.t,maxT:C.t,uses:C.uses!==undefined?C.uses:-1});
   bldAt.set(sgi(tx,ty),buildings[buildings.length-1]);
   flowClear(); // 拓扑变了——门口流场失效（v5.31④ 语义；B-4）
-  if(!window.__bldToast){window.__bldToast=1;toast("🧱 开工——敌人会被墙挡住或拆墙，记得留好你的门（石堆每 3 天回满）");}
+  if(!window.__bldToast){window.__bldToast=1;toast("🧱 开工——敌人会被墙挡住或拆墙，记得留好你的门（石堆每 1 天回满）");}
   sfx("mark");
   return true;
 }
@@ -792,10 +810,10 @@ function finishBuilding(b){ // 工时到：哨塔生成驻兵（A3 占人口—�
   for(let i=0;i<CONFIG.TOWER_GARRISON;i++){const g=addAnt(b.x+0.5,b.y+0.5,"soldier",0,L_OVER);g.garrison=b.ti;g.rule="combat";}
   toast("🐜 兵蚁哨塔建成——驻兵 3 只（占 3 人口；塔毁驻兵转为自由兵）");
 }
-function damageBuilding(b,dmg){ // 统一受伤（敌啃/巨兽踩蚀）；建造中血量随进度爬升=前摇风险
+function damageBuilding(b,dmg){ // 统一受伤（敌啃/巨兽踩蚀/爆炸）；建造中血量随进度爬升=前摇风险
   if(!b)return;
   b.hp-=dmg;
-  if(b.hp<=0)destroyBuilding(b);
+  if(b.hp<=0){if(b.kind==="barrel")barrelExplode(b);else destroyBuilding(b);} // v5.80 爆桶受击毁=自爆（设计稿 4.4）
 }
 function destroyBuilding(b,quiet){ // 被毁/拆除统一出口：驻兵释放（A3 塔毁兵自由）+流场失效
   const i=buildings.indexOf(b);if(i<0)return;
@@ -803,9 +821,34 @@ function destroyBuilding(b,quiet){ // 被毁/拆除统一出口：驻兵释放�
   for(const a of ants)if(a.garrison===b.ti)delete a.garrison;
   if(!quiet){toast((BLD_DEFS[b.kind]||{}).name+" 被摧毁了！");sfx("clash");}
 }
-function bldTick(dt){ // 建造工时+生长血量（挂 update 主循环）
-  for(const b of buildings){
+function bldTick(dt){ // 建造工时+生长血量+爆桶引信（挂 update 主循环；倒序遍历——barrelExplode 会 splice）
+  for(let i=buildings.length-1;i>=0;i--){
+    const b=buildings[i];
     if(b.t>0){b.t-=dt;b.hp=Math.min(b.maxhp,1+(1-Math.max(0,b.t))/b.maxT*(b.maxhp-1));if(b.t<=0){b.t=0;b.hp=b.maxhp;finishBuilding(b);}}
+    if(b.kind==="barrel"&&(b.fuse=(b.fuse===undefined?CONFIG.BARREL_TTL:b.fuse)-dt)<=0){barrelExplode(b);continue;} // v5.80 引信 20s 到期自爆
+  }
+}
+let paintCell=null;
+function paintAt(wx,wy){ // v5.80 拖动连铺本体（bwall/bpit/bhedge——A11 M2；同格去重；工具切换/抬指重置 paintCell）
+  const tx2=wx/CONFIG.TILE|0,ty2=wy/CONFIG.TILE|0;
+  const cell=tx2+"_"+ty2;
+  if(cell===paintCell)return;
+  paintCell=cell;
+  placeBuilding(tool.slice(1),tx2,ty2);
+  syncBldBtns();
+}
+function barrelExplode(b){ // v5.80 爆桶自爆：受击毁/引信到——复用 delayedBooms 1.5s 爆蚁视觉+结算（敌我皆伤）；建筑同伤由结算处新增行覆盖（爆蚁炸墙一致性顺带成立）
+  if(!buildings.includes(b))return;
+  destroyBuilding(b,true);
+  delayedBooms.push({x:b.x+0.5,y:b.y+0.5,layer:L_OVER,t:1.5});
+  toast("💥 蜜露爆桶炸了——方圆 2.5 格一片狼藉！");
+  sfx("clash");
+}
+function syncBldBtns(){ // v5.80 余量角标（设计稿 §5 承诺：按钮显示剩余配额）
+  for(const k of Object.keys(BLD_DEFS)){
+    const el=document.getElementById("bt-"+k);if(!el)continue;
+    const C=CONFIG[BLD_DEFS[k].cfg],left=C.cap-buildings.filter(b=>b.kind===k).length;
+    const sm=el.querySelector("small");if(sm)sm.textContent=sm.dataset.base+"〔余 "+left+"〕";
   }
 }
 function genEnemyNest(){ // M7 内视图地图：入口厅(顶)→蜿蜒通道→育婴环→蚁后室(底)；种子派生（同 seed 同布局——存档重放一致）
@@ -1209,6 +1252,7 @@ function levelEggTick(dt){ // 被击杀的掠蚁掉蛋 → 我方工蚁路过拾
 function enemyStep(e,dt){
   e.phase+=dt*10;e.atkCd=Math.max(0,e.atkCd-dt);
   if(e.burnT>0){e.burnT-=dt;e.hp-=CONFIG.LAB_EL_BURN_DPS*dt;if(e.hp<=0){onDeath(e,{});return;}} // v5.50 M2 火灼烧 DoT tick（致死走正规 onDeath——chal/掉落结算不漏）
+  if(e.layer===L_OVER){const hb=bldAt.get(sgi(clamp(e.x|0,0,SGW-1),clamp(e.y|0,0,SGH-1)));if(hb&&hb.kind==="hedge"){e.hp-=CONFIG.HEDGE_DPS*dt;if(e.hp<=0){onDeath(e,{});return;}}} // v5.80 荆棘磨血（敌方 only——我方免疫拍板）
   if(e.stunT>0){e.stunT-=dt; // M3-2 眩晕打断：眩晕中停摆（不移动不攻击）
     if((e.trapT||0)>0){e.trapT-=dt;e.hp-=CONFIG.PIT_DPS*dt;if(e.hp<=0){onDeath(e,{});return;}} // v5.79 陷坑 DoT（困在坑里每秒磨血）
     return;}
@@ -1226,7 +1270,14 @@ function enemyStep(e,dt){
       // 沿途接敌：3 格内我方蚂蚁优先（嘲讽坦克在场则强制吸火——M3-2 嘲讽分支）
       const cand=ants.filter(a=>a.layer===L_OVER);
       const a=pickTaunt(cand,e.x,e.y)||nearestOf(cand,e.x,e.y,3);
+      let bl=null,bld9=1e9;
+      if(!a)for(const bb of buildings){if(bb.kind!=="barrel"||bb.t>0)continue;const d9=dist2(bb.x+0.5,bb.y+0.5,e.x,e.y);if(d9<CONFIG.BARREL_LURE_R*CONFIG.BARREL_LURE_R&&d9<bld9){bld9=d9;bl=bb;}} // v5.80 爆桶诱饵（末次复查排序：坦克嘲讽 > 桶 > 普通索敌）
       if(a){tx=a.x;ty=a.y;e.tgtA=a;}
+      else if(bl){ // 诱饵：奔桶+近身啃桶（桶毁=自爆 AoE 收割聚团）
+        const bx9=bl.x+0.5,by9=bl.y+0.5;
+        if(bld9<2.6){e.chewCd=(e.chewCd||0)-dt;if(e.chewCd<=0){e.chewCd=0.9;damageBuilding(bl,e.atk);}return;}
+        tx=bx9;ty=by9;
+      }
       else if((e.blkB||-1)>=0&&bldAt.get(e.blkB)){ // v5.79 C：被建筑挡且无敌在手→转火啃墙（交战优先语义：有蚂蚁目标就不打墙；设计稿 §6 防呆）
         const bb=bldAt.get(e.blkB);
         const bx2=(bb.ti%SGW)+0.5,by2=((bb.ti/SGW)|0)+0.5;
@@ -1339,7 +1390,8 @@ function steerEnemy(e,dt,tx,ty,digging){
   tryMoveE(e,dt,digging);
 }
 function tryMoveE(e,dt,digging){
-  const sp=2*dt;
+  const hb0=bldAt.get(sgi(clamp(e.x|0,0,SGW-1),clamp(e.y|0,0,SGH-1))); // v5.80 荆棘：站篱中减速（我方免疫——只挂敌方移动）
+  const sp=2*dt*((hb0&&hb0.kind==="hedge")?CONFIG.HEDGE_SLOW:1);
   const nx=e.x+Math.cos(e.ang)*sp, ny=e.y+Math.sin(e.ang)*sp;
   const nxi=clamp(nx|0,0,SGW-1),nyi=clamp(ny|0,0,SGH-1);
   const pass=e.layer===L_OVER?(sWalk(nx|0,ny|0)&&!bldBlocked(nx|0,ny|0)):isDug(nx|0,ny|0); // v5.79 B-2：地表加建筑阻挡（墙/塔）
@@ -2269,6 +2321,7 @@ function nearestBug(p){ // v5.67 猎蚜索敌：APHID_HUNT_R 内最近活蚜（�
 }
 function predStep(p,dt){
   if(p.kind==="molecricket"){moleStep(p,dt);return;} // M5 鼹蟋蟀专属行为
+  if(p.layer===L_OVER&&!p.chal){const hb=bldAt.get(sgi(clamp(p.x|0,0,SGW-1),clamp(p.y|0,0,SGH-1)));if(hb&&hb.kind==="hedge"){p.hp-=CONFIG.HEDGE_DPS*dt;if(p.hp<=0){onDeath(p,{});return;}}} // v5.80 荆棘磨血对天敌（chal 无视建筑拍板 A7）
   if(!p.alerted){ // v2.2 天敌首次逼近巢区：感叹号提示（每只一次）
     const hx=(p.layer===L_OVER)?64:NEST.x, hy=(p.layer===L_OVER)?70:NEST.y;
     if(dist2(p.x,p.y,hx,hy)<260){p.alerted=true;pushAlert(p.x,p.y,p.layer,"!","#ff9a4e",2.5);sfx("alarm");}
@@ -3095,7 +3148,7 @@ function toolAt(wx,wy){ // 当前视图层的格坐标执行工具
       else if(tile[ti]===T_SOIL)digReq[ti]=1;
       else if(tile[ti]===T_ROCK)toast("基岩无法挖掘");
       else if(tile[ti]===T_SHAFT)toast("竖井无需挖掘");
-    }else if(tool==="bwall"||tool==="bpit"||tool==="btower"){ // v5.79 防御建筑（地表限定——A5/A9；防落到下方 else 误删标记）
+    }else if(tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge"){ // v5.79/80 防御建筑（地表限定——A5/A9；防落到下方 else 误删标记）
       toast("建筑只能建在地表（⇄ 切到地表再点）");
     }else if(tool==="nursery"){
       if(!isDug(tx,ty)||isShaft(tx,ty)){toast("需在挖空的地面上建造");return;}
@@ -3171,7 +3224,7 @@ function toolAt(wx,wy){ // 当前视图层的格坐标执行工具
       if(nearO>=0){markers.splice(nearO,1);toast(groups[curGroup].name+" 信号已取消");sfx("ui");return;}
       for(let i=markers.length-1;i>=0;i--)if(markers[i].group===curGroup)markers.splice(i,1);
     markers.push({x:tx+0.5,y:ty+0.5,layer:L_OVER,group:curGroup});sfx("mark");toast(groups[curGroup].name+" 采集标记（地表）");
-    }else if(tool==="bwall"||tool==="bpit"||tool==="btower"){ // v5.79 防御建筑放置（校验六条在 placeBuilding）
+    }else if(tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge"){ // v5.79/80 防御建筑放置（校验六条在 placeBuilding）
       placeBuilding(tool.slice(1),tx,ty);
     }else if(tool==="demolish"){
       const bb=bldAt.get(sgi(tx,ty));
@@ -3184,7 +3237,7 @@ function toolAt(wx,wy){ // 当前视图层的格坐标执行工具
       const mi=markers.findIndex(m=>m.layer===L_OVER&&dist2(m.x,m.y,tx+0.5,ty+0.5)<2);
       if(mi>=0){markers.splice(mi,1);toast("标记已移除");}
       else toast("地表可移除标记或拆除建筑");
-    }else if(tool==="dig"||tool==="nursery"||tool==="egg"||tool==="eggs"||tool==="hole"||tool==="granary"||tool==="eggr"||tool==="eggt"||tool==="eggmed"||tool==="eggjaw"||tool==="eggboom"||tool==="eggsw"){ // v5.38 审查 P1-10：白名单补全（原缺粮仓+6 新兵种卵——地表点击静默无响应）
+    }else if(tool==="dig"||tool==="nursery"||tool==="egg"||tool==="eggs"||tool==="hole"||tool==="granary"||tool==="eggr"||tool==="eggt"||tool==="eggmed"||tool==="eggjaw"||tool==="eggboom"||tool==="eggsw"||tool==="bbarrel"||tool==="bhedge"){ // v5.38 审查 P1-10：白名单补全（原缺粮仓+6 新兵种卵——地表点击静默无响应）
       toast("该指令仅地下可用（地表：标记/拆除）");
     }
   }
@@ -3254,7 +3307,10 @@ canvas.addEventListener("pointermove",e=>{
   if(pointers.size===1){
     const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
     if(Math.abs(dx)+Math.abs(dy)>9)dragged=true; // v5.43 审查 P2-6：阈值 3→9（触屏放标记轻滑超 3px 就变平移）
-    if(tool==="pan"||dragged){
+    if((tool==="bwall"||tool==="bpit"||tool==="bhedge")&&dragged&&view===L_OVER&&bldCapOK()){ // v5.80 A11-M2：拖动连铺墙线/坑带/篱墙（替代单指平移——平移用 🖐 或双指）
+      const w2=screenToWorld(e.clientX,e.clientY);
+      paintAt(w2.x,w2.y);
+    }else if(tool==="pan"||dragged){
       if(dragged||tool==="pan"){
         c.x-=dx/c.z;c.y-=dy/c.z;clampCam();
       }
@@ -3740,6 +3796,16 @@ function bakeTileU(tx,ty){
     c.fillStyle="rgba(224,200,110,.25)";
     c.beginPath();c.arc(tx*s+s/2,ty*s+s/2,s*0.3,0,7);c.fill();
   }
+  if(tileStone[i]>0&&t===T_SOIL){
+    // v5.80 战神实抓「地下分不清食物和石头」：石堆专属视觉——冷灰蓝光晕+棱角岩块+🪨 字（与食物琥珀光晕强对比）
+    const sg2=c.createRadialGradient(tx*s+s/2,ty*s+s/2,0,tx*s+s/2,ty*s+s/2,s*0.62);
+    sg2.addColorStop(0,"rgba(170,190,215,.4)");sg2.addColorStop(1,"rgba(170,190,215,0)");
+    c.fillStyle=sg2;c.beginPath();c.arc(tx*s+s/2,ty*s+s/2,s*0.62,0,7);c.fill();
+    c.fillStyle="#8d99a8";c.beginPath();c.moveTo(tx*s+3,ty*s+s-4);c.lineTo(tx*s+s*0.35,ty*s+3);c.lineTo(tx*s+s-4,ty*s+s*0.38);c.lineTo(tx*s+s*0.42,ty*s+s-3);c.closePath();c.fill();
+    c.fillStyle="#b9c4d2";c.beginPath();c.moveTo(tx*s+s*0.38,ty*s+6);c.lineTo(tx*s+s-8,ty*s+s*0.44);c.lineTo(tx*s+s*0.5,ty*s+s-5);c.closePath();c.fill();
+    c.fillStyle="rgba(215,225,240,.95)";c.font="10px sans-serif";c.textAlign="center";
+    c.fillText("🪨",tx*s+s/2,ty*s+s*0.4);
+  }
 }
 function bakeAllU(){bgUC.clearRect(0,0,bgU.width,bgU.height);
   for(let y=0;y<GH;y++)for(let x=0;x<GW;x++)bakeTileU(x,y);
@@ -4091,6 +4157,23 @@ function renderUnder(c){
       if(isJ){c.fillStyle="rgba(217,138,217,.14)";c.beginPath();c.arc(x,y,11,0,7);c.fill();}
     }
   }
+  // v5.80 地下石堆（挖开状态——棱角岩块+冷光晕+🪨 字；与食物圆粒琥珀强对比——战神实抓「分不清」）
+  for(const src of stonePilesU){
+    const i=gi(src.x,src.y);
+    if(tileStone[i]>0&&isDug(src.x,src.y)&&tile[i]!==T_SHAFT){
+      const x=(src.x+0.5)*CONFIG.TILE,y=(src.y+0.5)*CONFIG.TILE;
+      c.fillStyle="rgba(170,190,215,.13)";c.beginPath();c.arc(x,y,13,0,7);c.fill();
+      const r2=mulberry32(i+11);
+      const np=Math.max(2,Math.ceil(tileStone[i]/src.cap*8));
+      for(let k=0;k<np;k++){
+        c.fillStyle=k%2?"#9aa6b4":"#b9c4d2";
+        c.save();c.translate(x+(r2()-.5)*10,y+(r2()-.5)*8);c.rotate(r2()*3);
+        c.fillRect(-2.8,-2.1,5.6,4.2); // 棱角岩块（与食物圆粒形状区分）
+        c.restore();
+      }
+      c.fillStyle="rgba(215,225,240,.95)";c.font="9px sans-serif";c.textAlign="center";c.fillText("🪨",x,y-11);
+    }
+  }
   // 育婴格+幼体
   for(const n of nurseries){
     const x=(n.ti%GW)*CONFIG.TILE,y=((n.ti/GW)|0)*CONFIG.TILE;
@@ -4352,7 +4435,7 @@ function renderOver(c){
     c.fillStyle="#0d0906";c.beginPath();c.ellipse(x,y,9,7,0,0,7);c.fill();
     c.strokeStyle="rgba(140,200,255,.6)";c.lineWidth=2;c.stroke();
   }
-  // v5.79 石堆（地表——灰色碎石；食物源同款遍历源渲染）
+  // v5.79 石堆（地表——灰色碎石+🪨 字 v5.80——与食物琥珀粒强对比）
   for(const s of stonePilesS){
     const i=sgi(s.x,s.y);
     if(sTileStone[i]<=0)continue;
@@ -4363,6 +4446,7 @@ function renderOver(c){
       c.fillStyle=k%2?"#8f8f96":"#6f6f78";
       c.beginPath();c.ellipse(x+(r2()-.5)*12,y+(r2()-.5)*10,3.4,2.6,r2()*3,0,7);c.fill();
     }
+    c.fillStyle="rgba(215,225,240,.95)";c.font="9px sans-serif";c.textAlign="center";c.fillText("🪨",x,y-11);
   }
   // v5.79 防御建筑（土垒/陷坑/哨塔；血条受损才显——drawPredator 同款模式；建造中=进度条+生长动画）
   for(const b of buildings){
@@ -4384,6 +4468,22 @@ function renderOver(c){
       c.strokeStyle="rgba(150,120,80,.9)";c.lineWidth=1;
       for(let k=0;k<3;k++){const a2=k*2.1+0.5;c.beginPath();c.moveTo(Math.cos(a2)*5,Math.sin(a2)*4);c.lineTo(Math.cos(a2)*9,Math.sin(a2)*7);c.stroke();}
       c.fillStyle="rgba(255,217,160,.8)";c.font="8px sans-serif";c.textAlign="center";c.fillText("×"+b.uses,0,-s2*0.32);
+    }else if(b.kind==="barrel"){ // v5.80 蜜露爆桶：琥珀罐+滴漏+引信环
+      c.scale(1,prog<1?0.4+0.6*prog:1);
+      c.fillStyle="#a8722e";c.beginPath();c.ellipse(0,2,s2*0.26,s2*0.3,0,0,7);c.fill();
+      c.fillStyle="#c98a3e";c.fillRect(-s2*0.22,-s2*0.34,s2*0.44,s2*0.14); // 罐口箍
+      c.fillStyle="#e8b45a";c.fillRect(-s2*0.2,0,s2*0.4,s2*0.1); // 中箍
+      c.fillStyle="rgba(255,225,150,.85)";c.beginPath();c.arc(-s2*0.1,-s2*0.36,2,0,7);c.fill(); // 滴漏蜜珠
+      const fr=(b.fuse===undefined?CONFIG.BARREL_TTL:b.fuse)/CONFIG.BARREL_TTL; // 引信环（剩余时间）
+      c.strokeStyle="rgba(255,120,60,.85)";c.lineWidth=1.6;c.beginPath();c.arc(0,0,s2*0.42,-Math.PI/2,-Math.PI/2+6.283*fr);c.stroke();
+    }else if(b.kind==="hedge"){ // v5.80 荆棘篱：低矮棘丛（绿刺三簇）
+      const r10=mulberry32(b.ti+3);
+      for(let k=0;k<3;k++){
+        const hx=(r10()-.5)*s2*0.5,hy=(r10()-.5)*s2*0.4;
+        c.fillStyle="#3f6a2e";c.beginPath();c.ellipse(hx,hy,5.5,4,r10()*3,0,7);c.fill();
+        c.strokeStyle="#5d8f3e";c.lineWidth=1.2;
+        for(let n=0;n<4;n++){const na=n*1.57+r10();c.beginPath();c.moveTo(hx+Math.cos(na)*3,hy+Math.sin(na)*2.4);c.lineTo(hx+Math.cos(na)*7,hy+Math.sin(na)*5.5);c.stroke();}
+      }
     }else{ // tower
       c.scale(1,prog<1?0.4+0.6*prog:1);
       c.fillStyle="#6d5236";c.beginPath();c.ellipse(0,2,s2*0.42,s2*0.3,0,0,7);c.fill();
@@ -4401,7 +4501,7 @@ function renderOver(c){
     }
   }
   // v5.79 建筑放置 ghost（bwall/bpit/btower 激活+地表视图+悬停位——绿=可放/红=不可）
-  if((tool==="bwall"||tool==="bpit"||tool==="btower")&&view===L_OVER&&window.__ptrScr){
+  if((tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge")&&view===L_OVER&&window.__ptrScr){
     const w2=screenToWorld(window.__ptrScr.x,window.__ptrScr.y);
     const gx3=w2.x/CONFIG.TILE|0,gy3=w2.y/CONFIG.TILE|0;
     if(inSur(gx3,gy3)){
@@ -4609,6 +4709,7 @@ function update(dt){
       for(const e2 of [...enemies])if(e2.layer===b.layer&&dist2(e2.x,e2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){e2.hp-=CONFIG.BOOM_DMG;if(e2.hp<=0)onDeath(e2,{});} // v5.31 审查修复③：副本遍历防 splice 跳人
       for(const a2 of [...ants])if(a2.layer===b.layer&&dist2(a2.x,a2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){a2.hp-=CONFIG.BOOM_DMG;a2.lastHitT=simTime;if(a2.hp<=0)onDeath(a2,{});}
       for(const p2 of [...predators])if(p2.alive&&p2.layer===b.layer&&dist2(p2.x,p2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){p2.hp-=CONFIG.BOOM_DMG;if(p2.hp<=0)onDeath(p2,{});}
+      for(const bb of [...buildings])if(dist2(bb.x+0.5,bb.y+0.5,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R)damageBuilding(bb,CONFIG.BOOM_DMG); // v5.80 爆炸对建筑同伤（爆蚁炸墙一致性+爆桶链爆）
     }}
   levelTick(dt); // M5 关卡逻辑（房间清出/掠卵波次/胜负）
   levelEggTick(dt); // M5 被抢卵的拾回
@@ -4752,6 +4853,7 @@ function initGame(seed,key,levelId,tier){ // M7-3：tier=世界层（缺省 0—
   genSurface();
   genStone(); // v5.79 石堆（独立种子流 5555：地表 4+地下 5；ch1 教学关跳过）
   const bb2=document.getElementById("bldbtns");if(bb2)bb2.style.display=bldCapOK()?"contents":"none"; // v5.79 建筑按钮 caps（free+ch2 开；ch1/ch3 隐藏——aphid 同款）
+  syncBldBtns(); // v5.80 余量角标
   eguardT=CONFIG.EGUARD_T;
   enemyQueen=null;eBroods=[];dirtyEnest=true;
   challenge={phase:"idle",offerT:0,batchesLeft:0,batchT:0,total:0,killed:0};
@@ -5494,7 +5596,7 @@ function gmSpawn(c){ // 执行管理台指令（v5.28 扩容：敌蚁=边缘进�
       while(buildings.length)destroyBuilding(buildings[0],true);
       ackToast("📡 管理员清除了全部建筑 ×"+n2);sfx("clash");
     }else if(c.kind==="build"){ // v5.79 投放建筑（v=2 土垒/3 陷坑/4 哨塔——洞口 4-10 格自动找合法落点；仅 caps.build 关可投）
-      const kind={2:"wall",3:"pit",4:"tower"}[c.v];
+      const kind={2:"wall",3:"pit",4:"tower",5:"barrel",6:"hedge"}[c.v];
       if(!kind||!bldCapOK()){ackToast("📡 投放建筑被拒——本关不开放建筑或类型未知");return;}
       const h0=holes[0];let placed2=false;
       for(let t9=0;t9<80&&!placed2;t9++){
