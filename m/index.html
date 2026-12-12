@@ -204,6 +204,7 @@
       <button class="btn" id="bt-tower" data-tool="btower">🐜<small data-base="哨塔 60食15🪨">哨塔 60食15🪨〔余 4〕</small></button>
       <button class="btn" id="bt-barrel" data-tool="bbarrel">🍯<small data-base="爆桶 20食10🪨">爆桶 20食10🪨〔余 6〕</small></button>
       <button class="btn" id="bt-hedge" data-tool="bhedge">🌿<small data-base="荆棘 12食8🪨">荆棘 12食8🪨〔余 20〕</small></button>
+      <button class="btn" id="bt-medtower" data-tool="bmedtower">🏥<small data-base="治疗塔 30食20🪨">治疗塔 30食20🪨〔余 2〕</small></button>
     </div>
     <div class="tnote">🏰 食+石建造 ｜ 🧱🕳🌿 按住拖动连铺（平移用 🖐）｜ 拆除返 30% ｜ 石堆 1 天回满</div>
   </div>
@@ -243,7 +244,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.81（石头每趟搬 1 个+哨塔不占人口+建筑涨价+平板紧凑工具条）｜ v5.82（食物堆蜜果丛+石堆黑曜矿核·堆美化）｜ v5.83（审查修复：建筑存档坐标+地表堆美化+堆缩身+石堆去发光）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.82（食物堆蜜果丛+石堆黑曜矿核·堆美化）｜ v5.83（审查修复：建筑存档坐标+地表堆美化+堆缩身+石堆去发光）｜ v5.84（🏥 治疗塔上线——蚂蚁+建筑回血后勤塔｜延爆跨层误伤修复）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -312,8 +313,8 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.83"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
-// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啈墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝
+const GAME_VERSION="v5.84"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
+// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啈墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线（backlog 战神点名三拍板：蚂蚁+建筑｜30食20石/260/上限2｜强度 4+2 [PH]）+延爆跨层误伤修复+单击余量角标刷新
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -499,6 +500,8 @@ const CONFIG = {
   BLD_HEDGE:{costF:12,costS:8,hp:240,cap:20,t:3},   // 🌿 荆棘篱（磨）：敌穿行减速 ×0.45+2DPS；我方免疫；chal 天敌不吃 [PH]｜涨价 10/6→12/8
   BARREL_LURE_R:7, BARREL_TTL:20,                  // 爆桶诱饵半径/引信 [PH]
   HEDGE_SLOW:0.45, HEDGE_DPS:2,                    // 荆棘减速/磨血 [PH]
+  BLD_MEDTOWER:{costF:30,costS:20,hp:260,cap:2,t:8}, // 🏥 治疗塔（后勤）：建成自动工作——治疗范围内我方蚂蚁+修复受损建筑（v5.84 backlog 战神点名三拍板：蚂蚁+建筑｜30食20石/耐久260/上限2｜强度 4+2 [PH]）
+  MEDTOWER_R:5, MEDTOWER_ANT_HPS:4, MEDTOWER_BLD_HPS:2, // 治疗塔半径/蚂蚁回血 HP/s/建筑修复 HP/s [PH]
   U_JELLY_N: 1,                 // 地下王浆节点数 [PH]
   JELLY_NODE_CAP: 80, // 节点储量 80 [PH]（v3.2 还原）——真实口径：地图节点数=U_JELLY_N×层系数（tier0 约 3 个），单节点 80 储量属长线资源非一次性（v5.61 审查 P2-3 注释回填）
   JELLY_NODE_R: 0.5,            // 节点供给率 [PH]
@@ -782,7 +785,7 @@ function genStone(){ // v5.79 石头堆（独立种子流 derSeed(baseSeed,5555)
   for(const s of stonePilesS)sTileStone[sgi(s.x,s.y)]=s.cap;
 }
 /* ---------------- v5.79 防御建筑（设计任务单 v1a 拍板落地：土垒/陷坑/哨塔——地表洞口 30 格内的全自动防线） ---------------- */
-const BLD_DEFS={wall:{cfg:"BLD_WALL",name:"土垒"},pit:{cfg:"BLD_PIT",name:"陷坑"},tower:{cfg:"BLD_TOWER",name:"兵蚁哨塔"},barrel:{cfg:"BLD_BARREL",name:"蜜露爆桶"},hedge:{cfg:"BLD_HEDGE",name:"荆棘篱"}};
+const BLD_DEFS={wall:{cfg:"BLD_WALL",name:"土垒"},pit:{cfg:"BLD_PIT",name:"陷坑"},tower:{cfg:"BLD_TOWER",name:"兵蚁哨塔"},barrel:{cfg:"BLD_BARREL",name:"蜜露爆桶"},hedge:{cfg:"BLD_HEDGE",name:"荆棘篱"},medtower:{cfg:"BLD_MEDTOWER",name:"治疗塔"}};
 const bldBlocked=(x,y)=>{const b=bldAt.get(sgi(x|0,y|0));return !!b&&b.kind!=="pit"&&b.kind!=="hedge";}; // B-1/B-2/B-3 实体阻挡（墙/塔/爆桶）；陷坑可踏入（触发）、荆棘可穿行（减速磨血）
 const bldCapOK=()=>LEVEL.id==="free"||(!!(LEVEL.caps&&LEVEL.caps.build)); // A5：free+ch2 开放（ch1/ch3 关）
 function placeBuilding(kind,tx,ty){ // 放置校验=设计稿 §5 六条；返回 true=已扣费落地
@@ -804,9 +807,10 @@ function placeBuilding(kind,tx,ty){ // 放置校验=设计稿 §5 六条；返�
   flowClear(); // 拓扑变了——门口流场失效（v5.31④ 语义；B-4）
   if(!window.__bldToast){window.__bldToast=1;toast("🧱 开工——敌人会被墙挡住或拆墙，记得留好你的门（石堆每 1 天回满）");}
   sfx("mark");
+  syncBldBtns(); // v5.84 修：单击放置也刷新余量角标（原只在拖动连铺 paintAt/initGame 刷新——单击路径角标停旧值）
   return true;
 }
-function finishBuilding(b){ // 工时到：哨塔生成驻兵（A3 占人口——真兵蚁绑塔；超容豁免生成但计入 popCount=GM free 空投先例）
+function finishBuilding(b){ // 工时到：哨塔生成驻兵（v5.81 改判不占人口——popCount 排除 garrison；真兵蚁绑塔，塔毁转自由兵）
   if(b.kind!=="tower")return;
   for(let i=0;i<CONFIG.TOWER_GARRISON;i++){const g=addAnt(b.x+0.5,b.y+0.5,"soldier",0,L_OVER);g.garrison=b.ti;g.rule="combat";}
   toast("🐜 兵蚁哨塔建成——驻兵 3 只绕塔巡逻（不占人口；塔毁驻兵转为自由兵）");
@@ -831,6 +835,12 @@ function bldTick(dt){ // 建造工时+生长血量+爆桶引信（挂 update 主
       if(b.t<=0){b.t=0;b.hp=Math.min(b.maxhp,b.hp);if(b.hp<=0){destroyBuilding(b);continue;}finishBuilding(b);}
     }
     if(b.kind==="barrel"&&(b.fuse=(b.fuse===undefined?CONFIG.BARREL_TTL:b.fuse)-dt)<=0){barrelExplode(b);continue;} // v5.80 引信 20s 到期自爆
+    if(b.kind==="medtower"&&b.t<=0){ // 🏥 v5.84 治疗塔（backlog 战神点名落地；建成才工作）：半径内我方地表蚂蚁回血+受损建筑修复（只改 hp 不 splice=无需副本；建造中建筑不修=生长链自管）
+      let hd=false;
+      for(const a2 of ants)if(a2.layer===L_OVER&&a2.hp<a2.maxhp&&dist2(a2.x,a2.y,b.x+0.5,b.y+0.5)<CONFIG.MEDTOWER_R*CONFIG.MEDTOWER_R){a2.hp=Math.min(a2.maxhp,a2.hp+CONFIG.MEDTOWER_ANT_HPS*dt);hd=true;}
+      for(const bb2 of buildings)if(bb2.t<=0&&bb2.hp<bb2.maxhp&&dist2(bb2.x+0.5,bb2.y+0.5,b.x+0.5,b.y+0.5)<CONFIG.MEDTOWER_R*CONFIG.MEDTOWER_R){bb2.hp=Math.min(bb2.maxhp,bb2.hp+CONFIG.MEDTOWER_BLD_HPS*dt);hd=true;}
+      b.healing=hd; // 绘制绿✚角标用
+    }
   }
 }
 let paintCell=null;
@@ -3244,7 +3254,7 @@ function toolAt(wx,wy){ // 当前视图层的格坐标执行工具
       if(nearO>=0){markers.splice(nearO,1);toast(groups[curGroup].name+" 信号已取消");sfx("ui");return;}
       for(let i=markers.length-1;i>=0;i--)if(markers[i].group===curGroup)markers.splice(i,1);
     markers.push({x:tx+0.5,y:ty+0.5,layer:L_OVER,group:curGroup});sfx("mark");toast(groups[curGroup].name+" 采集标记（地表）");
-    }else if(tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge"){ // v5.79/80 防御建筑放置（校验六条在 placeBuilding）
+    }else if(tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge"||tool==="bmedtower"){ // v5.79/80 防御建筑放置（校验六条在 placeBuilding）；v5.84 +治疗塔
       placeBuilding(tool.slice(1),tx,ty);
     }else if(tool==="demolish"){
       const bb=bldAt.get(sgi(tx,ty));
@@ -4595,6 +4605,12 @@ function renderOver(c){
         c.strokeStyle="#5d8f3e";c.lineWidth=1.2;
         for(let n=0;n<4;n++){const na=n*1.57+r10();c.beginPath();c.moveTo(hx+Math.cos(na)*3,hy+Math.sin(na)*2.4);c.lineTo(hx+Math.cos(na)*7,hy+Math.sin(na)*5.5);c.stroke();}
       }
+    }else if(b.kind==="medtower"){ // v5.84 治疗塔：白帐篷+红十字——后勤不参战（被挡敌照啃=全部建筑统一语义）
+      c.scale(1,prog<1?0.4+0.6*prog:1);
+      c.fillStyle="#e8e0cf";c.beginPath();c.ellipse(0,2,s2*0.4,s2*0.28,0,0,7);c.fill();
+      c.fillStyle="#f4efe2";c.beginPath();c.ellipse(0,-2,s2*0.28,s2*0.2,0,0,7);c.fill();
+      c.fillStyle="#d84a3e";c.fillRect(-2.5,-5,5,10);c.fillRect(-5,-2.5,10,5); // 红十字
+      if(b.healing){c.fillStyle="rgba(143,194,85,.95)";c.font="9px sans-serif";c.textAlign="center";c.fillText("✚",0,-s2*0.42);} // 工作中=绿✚
     }else{ // tower
       c.scale(1,prog<1?0.4+0.6*prog:1);
       c.fillStyle="#6d5236";c.beginPath();c.ellipse(0,2,s2*0.42,s2*0.3,0,0,7);c.fill();
@@ -4613,7 +4629,7 @@ function renderOver(c){
     }
   }
   // v5.79 建筑放置 ghost（bwall/bpit/btower 激活+地表视图+悬停位——绿=可放/红=不可）
-  if((tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge")&&view===L_OVER&&window.__ptrScr){
+  if((tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge"||tool==="bmedtower")&&view===L_OVER&&window.__ptrScr){
     const w2=screenToWorld(window.__ptrScr.x,window.__ptrScr.y);
     const gx3=w2.x/CONFIG.TILE|0,gy3=w2.y/CONFIG.TILE|0;
     if(inSur(gx3,gy3)){
@@ -4827,7 +4843,7 @@ function update(dt){
       for(const e2 of [...enemies])if(e2.layer===b.layer&&dist2(e2.x,e2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){e2.hp-=CONFIG.BOOM_DMG;if(e2.hp<=0)onDeath(e2,{});} // v5.31 审查修复③：副本遍历防 splice 跳人
       for(const a2 of [...ants])if(a2.layer===b.layer&&dist2(a2.x,a2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){a2.hp-=CONFIG.BOOM_DMG;a2.lastHitT=simTime;if(a2.hp<=0)onDeath(a2,{});}
       for(const p2 of [...predators])if(p2.alive&&p2.layer===b.layer&&dist2(p2.x,p2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){p2.hp-=CONFIG.BOOM_DMG;if(p2.hp<=0)onDeath(p2,{});}
-      for(const bb of [...buildings])if(dist2(bb.x+0.5,bb.y+0.5,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R)damageBuilding(bb,CONFIG.BOOM_DMG); // v5.80 爆炸对建筑同伤（爆蚁炸墙一致性+爆桶链爆）
+      if(b.layer===L_OVER)for(const bb of [...buildings])if(dist2(bb.x+0.5,bb.y+0.5,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R)damageBuilding(bb,CONFIG.BOOM_DMG); // v5.80 爆炸对建筑同伤（爆蚁炸墙一致性+爆桶链爆）；v5.84 跨层过滤（建筑恒地表——地下爆蚁延爆炸同坐标误伤地表建筑=审查修复）
     }}
   levelTick(dt); // M5 关卡逻辑（房间清出/掠卵波次/胜负）
   levelEggTick(dt); // M5 被抢卵的拾回
