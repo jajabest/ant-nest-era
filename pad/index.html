@@ -210,7 +210,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.76（实验室琥珀科研舱+地下氛围美化+蚁穴琥珀 UI）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.77（工蚁/实验蚁卡墙修复+食物回满指引）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -231,7 +231,8 @@
       · 地表（俯视）：Tab 或 ⇄ 切换；食物更丰富，但有天敌与敌对蚁群<br>
       · 编组：3 队各自规则（采集/战斗/兼顾）；标记与放卵都归入当前队<br>
       · 兵种：工蚁采集 / 兵蚁近战 / 远程蚁（脆、射蚁酸、需掩护）/ 坦克蚁（血厚吸火）/ 疗伤蚁（两级医疗）/ 跳颌蚁（围攻后跳）/ 爆蚁（死亡引爆）/ 群蚁（一卵三只）——后六种花 🍯 解锁：王浆与解锁状态每局重置（新局从工/兵·0🍯 起步）<br>
-      · 地层：越浅挖得越快（表土 0.6×），越深越慢（硬土 1.8×）；底部岩床不可挖（深灰色带）——食物源只在可挖带，往哪挖是权衡题<br>      · 兵籍绑定：育婴格孵化成虫后绑兵种（格角徽记）；阵亡自动扣 60% 费快速替补（15s），换兵种=拆格重造<br>
+      · 地层：越浅挖得越快（表土 0.6×），越深越慢（硬土 1.8×）；底部岩床不可挖（深灰色带）——食物源只在可挖带，往哪挖是权衡题<br>
+      · 食物堆：地下源采空后每 3 天自动长回满（王浆节点与地表堆不回补）——先用 ⛏️ 朝源连点挖通一条通道，工蚁才进得去，否则回满了也采不到<br>      · 兵籍绑定：育婴格孵化成虫后绑兵种（格角徽记）；阵亡自动扣 60% 费快速替补（15s），换兵种=拆格重造<br>
       · 🍯王浆升级：紫粉王浆节点可采集（工蚁搬运入账）＋昼夜各+1/灭巢+10/巨兽+2/猎杀天敌+1；兵种 Lv1→3 逐级成长（满级分支强化）＋分支二选一锁死<br>
       · 敌群策略开局随机（经济/侵略/均衡）；波数 3 后巨兽来袭——吞食回血，进食瞬间 ×3 集火<br>
       · 新入口 30：地下选点打竖井直通地表，多一个口=多一条采集线+一个防守面<br>
@@ -276,7 +277,7 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.76"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
+const GAME_VERSION="v5.77"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）｜ v5.77：复查报告 P1 采集/实验蚁卡墙修复+labFinal 潜伏崩点+食物回满指引（J-1/J-2/J-3）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -1622,6 +1623,7 @@ function labFinal(c,W,H,o){ // v5.76 接入（技美「琥珀科研舱」三阶�
   for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(ax+i*3,ay-3);c.lineTo(ax+i*4,ay-6.5);c.stroke();c.beginPath();c.moveTo(ax+i*3,ay+3);c.lineTo(ax+i*4,ay+6.5);c.stroke();}
   if(o.progress!=null){
     const pct=Math.max(0,Math.min(1,o.progress));
+    const pr=450+118,py2=640*0.42-34; // v5.77 复查 P2：补声明（原引用不存在的外层变量=progress 非 null 即 ReferenceError 崩烘焙；坐标对齐 drawLabDyn 动态进度环设计系 900×640）
     c.strokeStyle="rgba(255,255,255,.16)";c.lineWidth=5.5;c.beginPath();c.arc(pr,py2,17,0,TAU);c.stroke();
     c.strokeStyle="#ffc95e";c.lineWidth=5.5;c.beginPath();c.arc(pr,py2,17,-Math.PI/2,-Math.PI/2+TAU*pct);c.stroke();
     c.fillStyle="#ffd9a0";c.font="bold 10.5px sans-serif";c.textAlign="center";c.fillText(Math.round(pct*100)+"%",pr,py2+4);
@@ -2499,6 +2501,9 @@ function antStepUnder(a,dt){
   }
   if(a.state==="forage"){
     if(a.carry>0){a.state="return";return;}
+    if((a.stuck||0)>2){ // v5.77 复查 P1 方案A：目标不可达顶墙 2s → 放弃本次采集回巢待命（原 stuck 无限增长+永久罚站；玩家补挖连通后自然恢复采集）
+      a.stuck=0;a.ang+=(rng()<0.5?-1:1)*1.2;a.timer=1.5+rng()*2;a.state="idle";return;
+    }
     let mx=null,md=1e9;
     for(const m of markers){if(m.layer===L_UNDER&&m.group===a.group){const d=dist2(a.x,a.y,m.x,m.y);if(d<md){md=d;mx=m;}}}
     if(!mx){a.state="idle";a.timer=0;return;}
@@ -2758,8 +2763,10 @@ function tryMove(a,dt,digging,tx,ty){ // 分层派发：地表蚂蚁走俯视移
     const cur=gi(clamp(a.x|0,0,GW-1),clamp(a.y|0,0,GH-1)), toTi=gi(clamp(tx|0,0,GW-1),clamp(ty|0,0,GH-1));
     const flow=flowField(toTi);
     let best=-1,bd=flow[cur];
-    if(bd<0){ // 蚂蚁所在格与目标不连通（理论不该发生）：走兜底滑移
-      a.stuck+=dt;return false;
+    if(bd<0){ // v5.77 复查 P1 根因修复：目标与蚂蚁所在腔不连通（隔离腔）——原 return false 早退绕过救援=stuck 无限涨永卡死（工蚁采集+实验蚁行军 labgo 均中招，战神实抓）。本帧按卡住计+跳过滑移（探针实证：滑移成功会经首分支把 stuck 清零=腔内打转永不受救援）→ STUCK_RESCUE 传送回巢，从主巢网络重新行军
+      a.stuck+=dt;
+      if(a.stuck>CONFIG.STUCK_RESCUE){a.x=NEST.x+(rng()*4-2);a.y=NEST.y+(rng()*2-1);a.stuck=0;a.state="idle";a.timer=0;rescues++;}
+      return false;
     }
     for(const d of [[1,0],[-1,0],[0,1],[0,-1]]){
       const nx=clamp((a.x|0)+d[0],0,GW-1), ny=clamp((a.y|0)+d[1],0,GH-1);
@@ -2835,6 +2842,19 @@ function findFoodNearS(cx,cy,r){
   }
   return best;
 }
+function foodResetHint(curDayT,resetDay){ // v5.77 J-1 感知层（移交执行包改动1）：HUD 显示食物堆回满状态/倒计时——让玩家知道机制存在与下次回满时点
+  if(!CONFIG.FOOD_RESET_DAYS)return "";
+  if(!isFinite(curDayT))return "";                  // 防御：异常 dayT 不显示
+  const cyc=CONFIG.DAY_LEN+CONFIG.NIGHT_LEN;        // 480s = 1 昼夜
+  const R=CONFIG.FOOD_RESET_DAYS;
+  const day=Math.floor(curDayT/cyc);
+  const filled=(resetDay>0&&day>=resetDay&&day<resetDay+R); // 本周期已回满过（foodResetDay=已触发的天数界标）
+  if(filled)return "🌾 食物堆 已回满";
+  const nextD=(Math.floor(day/R)+1)*R;
+  const min=Math.ceil(Math.max(0,nextD*cyc-curDayT)/60);
+  if(min<=1)return "🌾 食物堆 即将回满";
+  return "🌾 食物堆 "+min+" 分钟后回满";
+}
 function foodResetRefill(){ // v5.65 战神拍板：地下食物堆周期重置——采空/半满的浅源+深源恢复满储量（王浆节点不动、地表源不动）；粒子动态绘制自动回显（renderUnder 按 tileFood 画），无需重烘
   const cap=Math.round(CONFIG.SRC_CAP*tierSrcK(worldTier));
   let n=0;
@@ -2842,7 +2862,8 @@ function foodResetRefill(){ // v5.65 战神拍板：地下食物堆周期重置�
     if(s.kind==="jelly")continue;
     tileFood[gi(s.x,s.y)]=cap;n++;
   }
-  toast("🌾 第 "+(Math.floor(dayT/(CONFIG.DAY_LEN+CONFIG.NIGHT_LEN)))+" 天：地下食物堆已重新长满（每 "+CONFIG.FOOD_RESET_DAYS+" 天重置）");
+  toast("🌾 第 "+(Math.floor(dayT/(CONFIG.DAY_LEN+CONFIG.NIGHT_LEN)))+" 天：地下食物堆已长满——去你挖通的源再采一轮（每 "+CONFIG.FOOD_RESET_DAYS+" 天回满）");
+  toastT=6; // v5.77 J-3（移交执行包改动3）：回满提示延长 6s（toast() 默认 2.4s 一闪而过，玩家来不及记住引导）
   return n;
 }
 function activeRU(){let r=0;for(const s of sources){if(isDug(s.x,s.y)&&s.kind!=="jelly"&&tileFood[gi(s.x,s.y)]>0)r+=s.r;}return r;} // v5.38 审查 P1-11：地下=已挖源流量（原开局显示地表理论值 10.8/s 虚高误导——地下源未挖通也在数）
@@ -4296,7 +4317,7 @@ function updateHUD(dt){
   const cnt=[0,0,0];for(const a of ants)cnt[a.group]++;
   const cyc=CONFIG.DAY_LEN+CONFIG.NIGHT_LEN,ph=dayT%cyc;
   const dayIcon=isNight()?"🌙夜":"☀昼", remain=Math.ceil((isNight()?cyc-ph:CONFIG.DAY_LEN-ph));
-  hud.innerHTML=`${LEVEL.id!=="free"?`<span style="color:#ffd9a0">${LEVEL.name}</span>`:""}${levelObjective()} ｜ ${dayIcon}<b>${remain}s</b> ｜ 食物 <b>${Math.floor(stockShown)}</b><small>/${capNow()}</small> ｜ 人口 <b>${popCount()}</b>/${nurseries.length} ｜ 卵幼 <b>${broods.length}</b> ｜ 🍯王浆 <b>${jelly}</b><br>`+ // v5.38 审查 P2-29：删 +granaries.length*0 死代码
+  hud.innerHTML=`${LEVEL.id!=="free"?`<span style="color:#ffd9a0">${LEVEL.name}</span>`:""}${levelObjective()} ｜ ${dayIcon}<b>${remain}s</b> ｜ 食物 <b>${Math.floor(stockShown)}</b><small>/${capNow()}</small> ｜ 人口 <b>${popCount()}</b>/${nurseries.length} ｜ 卵幼 <b>${broods.length}</b> ｜ 🍯王浆 <b>${jelly}</b> ｜ ${foodResetHint(dayT,foodResetDay)}<br>`+ // v5.38 审查 P2-29：删 +granaries.length*0 死代码｜v5.77 J-1：食物堆回满提示
     `收入 <b>${R.toFixed(2)}</b>/s${view===L_UNDER?"（已挖源）":""} ｜ 击杀 <b>${kills}</b> ｜ 各队 <b>${cnt[0]}</b>/<b>${cnt[1]}</b>/<b>${cnt[2]}</b><br>`+
     `<span style="opacity:.5">${GAME_VERSION}</span> ｜ 用时 <b>${(simTime/60|0)}:${String(simTime%60|0).padStart(2,"0")}</b> ｜ ${worldTier?"🌏世界 "+(worldTier+1)+" ｜ ":""}${view===L_UNDER?"地下":view===L_ENEST?"🔍敌巢内":view===L_LAB?"🔬实验室":"地表"} ｜ 当前 ${groups[curGroup].name}·${({forage:"采集",combat:"战斗",both:"兼顾"})[groups[curGroup].rule]}`+
     `${queenCd>0?` ｜ <span class="warn">产卵冷却 ${queenCd.toFixed(0)}s</span>`:""}`+
