@@ -243,7 +243,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.81（石头每趟搬 1 个+哨塔不占人口+建筑涨价+平板紧凑工具条）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.81（石头每趟搬 1 个+哨塔不占人口+建筑涨价+平板紧凑工具条）｜ v5.82（食物堆蜜果丛+石堆黑曜矿核·堆美化）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -312,7 +312,7 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.81"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）｜ v5.81：石头每趟搬 1 个（战神拍板）+平板工具条紧凑化（断点 760→1200px）
+const GAME_VERSION="v5.82"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）｜ v5.82：堆美化（技美交付 F2 蜜果丛+S6 黑曜矿核接入——renderUnder 挖开态，纯渲染零逻辑改动）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -4125,6 +4125,121 @@ function render(){
   else if(view===L_LAB){renderLabC(c);drawAlerts(c,L_LAB);} // v5.48 岩床实验室视图
   else if(under){renderUnder(c);drawAlerts(c,L_UNDER);}else{renderOver(c);drawAlerts(c,L_OVER);} // v2.2 事件指示器
 }
+/* ---------------- v5.82 堆美化（技美交付「食物堆石堆样式选型」F2 蜜果丛+S6 黑曜矿核·终版——参考实现 /tmp/pile_design.html 搬入适配：mul→mulberry32） ---------------- */
+function drawFoodF2v2(c,x,y,pct,seed){
+  const rnd=mulberry32(seed+31);
+  const n=Math.max(5,Math.round(10*Math.min(1,pct*1.12)));
+  c.fillStyle="rgba(0,0,0,.42)";c.beginPath();c.ellipse(x,y+14,n*2.6+6,7,0,0,TAU);c.fill();
+  for(let i=0;i<4;i++){
+    c.fillStyle=i%2?"rgba(110,140,70,.5)":"rgba(160,120,60,.45)";
+    c.save();c.translate(x+(rnd()-0.5)*52,y+10+rnd()*5);c.rotate((rnd()-0.5)*1.6);
+    c.beginPath();c.ellipse(0,0,5.5,2.2,0,0,TAU);c.fill();c.restore();
+  }
+  for(let i=0;i<3;i++){
+    const a=-1.2+i*1.2;
+    c.save();c.translate(x+Math.cos(a)*14,y-14+Math.sin(a)*6);c.rotate(a+1.5708);
+    c.fillStyle=i===1?"#3e5c26":"#4a6b2e";
+    c.beginPath();c.moveTo(0,-14);
+    for(let k=0;k<=6;k++){const t=k/6,w=(k%2?4.6:2.8)*(1-t*0.5);c.lineTo(Math.sin((k/6-0.5)*2.4)*w,-14+t*22);}
+    for(let k=6;k>=0;k--){const t=k/6,w=(k%2?4.2:2.4)*(1-t*0.5);c.lineTo(Math.sin((k/6-0.5)*2.4)*w+2.4,-14+t*22);}
+    c.closePath();c.fill();
+    c.strokeStyle="rgba(24,38,14,.7)";c.lineWidth=0.9;
+    c.beginPath();c.moveTo(0,-13);c.lineTo(0,8);c.stroke();
+    c.restore();
+  }
+  const ripeness=["#e8924e","#d8824a","#c86a3c"]; // 青→中→熟
+  const layout=[[0,-9,7.2,2],[-11,-3,6.4,1],[10,-4,6.8,0],[-15,5,6,1],[14,4,6.4,0],[-6,7,7,2],[7,9,6.2,1],[0,3,7.6,2]].slice(0,n);
+  layout.forEach(([bx,by,br,ripe],i)=>{
+    const px=x+bx,py=y+by,front=i>=n-3;
+    const g=c.createRadialGradient(px-br*0.34,py-br*0.42,1,px,py,br);
+    g.addColorStop(0,"#f2b476");g.addColorStop(0.5,ripeness[ripe]);g.addColorStop(1,"#9c4e28");
+    c.fillStyle=g;c.beginPath();c.arc(px,py,br,0,TAU);c.fill();
+    for(let k=0;k<3;k++){c.fillStyle="rgba(120,60,30,.3)";c.beginPath();c.arc(px+(rnd()-0.5)*br,py+(rnd()-0.5)*br,br*0.1,0,TAU);c.fill();}
+    c.fillStyle="rgba(255,240,210,.75)";c.beginPath();c.ellipse(px-br*0.36,py-br*0.42,br*0.34,br*0.2,-0.6,0,TAU);c.fill();
+    c.fillStyle="rgba(255,255,240,.6)";c.beginPath();c.arc(px-br*0.12,py-br*0.52,br*0.1,0,TAU);c.fill();
+    c.fillStyle="rgba(90,44,20,.7)";c.beginPath();c.arc(px,py+br*0.82,br*0.16,0,TAU);c.fill();
+    if(front){c.strokeStyle="rgba(255,225,170,.55)";c.lineWidth=1.1;c.beginPath();c.arc(px,py,br,0,TAU);c.stroke();}
+  });
+}
+function drawStoneS6v2(c,x,y,pct,seed){
+  const rnd=mulberry32(seed+32);
+  const sc=Math.min(1,pct*1.12);
+  const R=30*sc;
+  c.fillStyle="rgba(0,0,0,.48)";c.beginPath();c.ellipse(x,y+16,R*1.1+6,9,0,0,TAU);c.fill();
+  const pool=c.createRadialGradient(x,y+12,2,x,y+12,R*1.5);
+  pool.addColorStop(0,"rgba(255,201,94,.2)");pool.addColorStop(1,"rgba(255,201,94,0)");
+  c.fillStyle=pool;c.beginPath();c.ellipse(x,y+12,R*1.5,9,0,0,TAU);c.fill();
+  for(let i=0;i<6;i++){
+    const a=rnd()*TAU,d=(16+rnd()*16)*sc;
+    c.fillStyle=rnd()>0.5?"#4a5464":"#3a3a4e";
+    c.save();c.translate(x+Math.cos(a)*d*1.25,y+8+Math.sin(a)*d*0.45);c.rotate((rnd()-0.5)*1.4);
+    const s2=2.2+rnd()*2.4;
+    c.beginPath();c.moveTo(-s2,-s2*0.7);c.lineTo(s2*0.85,-s2);c.lineTo(s2,s2*0.55);c.lineTo(-s2*0.8,s2*0.5);c.closePath();c.fill();
+    c.restore();
+  }
+  for(let i=0;i<6;i++){
+    c.fillStyle="rgba(255,201,94,.55)";
+    c.beginPath();c.arc(x+(rnd()-0.5)*R*2.6,y+6+(rnd()-0.5)*10,1+rnd()*1.2,0,TAU);c.fill();
+  }
+  const g=c.createRadialGradient(x,-6,4,x,-6,R*2);
+  g.addColorStop(0,"rgba(255,201,94,.26)");g.addColorStop(1,"rgba(255,201,94,0)");
+  c.fillStyle=g;c.beginPath();c.arc(x,-6,R*2,0,TAU);c.fill();
+  const faces=[
+    [[-R*0.92,-R*0.2],[-R*0.24,-R*0.74],[R*0.28,-R*0.6],[-R*0.02,-R*0.1],"#34344c"],
+    [[-R*0.92,-R*0.2],[R*0.28,-R*0.6],[R*0.66,-R*0.24],[R*0.02,-R*0.06],"#26263a"],
+    [[R*0.28,-R*0.6],[R*0.72,-R*0.14],[R*0.6,R*0.3],[R*0.02,-R*0.06],"#1c1c2c"],
+    [[R*0.02,-R*0.06],[R*0.6,R*0.3],[R*0.16,R*0.56],[-R*0.5,R*0.48],"#14141f"],
+    [[-R*0.92,-R*0.2],[-R*0.02,-R*0.1],[-R*0.5,R*0.48],[-R*0.72,R*0.3],"#2c2c42"]
+  ];
+  faces.forEach((f)=>{
+    const pts=f.slice(0,4),col=f[4];
+    c.fillStyle=col;
+    c.beginPath();pts.forEach(([px,py],i)=>i?c.lineTo(px,py):c.moveTo(px,py));c.closePath();c.fill();
+    c.save();c.beginPath();pts.forEach(([px,py],i)=>i?c.lineTo(px,py):c.moveTo(px,py));c.closePath();c.clip();
+    const fg=c.createLinearGradient(pts[0][0],pts[0][1],pts[2][0],pts[2][1]);
+    fg.addColorStop(0,"rgba(255,255,255,.14)");fg.addColorStop(0.4,"rgba(255,255,255,.03)");fg.addColorStop(1,"rgba(0,0,0,.22)");
+    c.fillStyle=fg;c.fillRect(-R*1.4,-R*1.4,R*2.8,R*2.8);
+    c.restore();
+    c.strokeStyle="rgba(8,8,14,.9)";c.lineWidth=1.1;
+    c.beginPath();pts.forEach(([px,py],i)=>i?c.lineTo(px,py):c.moveTo(px,py));c.closePath();c.stroke();
+  });
+  c.fillStyle="rgba(230,235,255,.4)";
+  c.beginPath();c.moveTo(-R*0.6,-R*0.42);c.lineTo(-R*0.3,-R*0.58);c.lineTo(-R*0.12,-R*0.44);c.lineTo(-R*0.4,-R*0.3);c.closePath();c.fill();
+  c.fillStyle="rgba(230,235,255,.22)";
+  c.beginPath();c.moveTo(-R*0.5,-R*0.3);c.lineTo(-R*0.34,-R*0.5);c.lineTo(-R*0.22,-R*0.42);c.lineTo(-R*0.36,-R*0.24);c.closePath();c.fill();
+  const vein=[[-R*0.76,-R*0.14],[-R*0.4,-R*0.3],[R*0.02,-R*0.34],[R*0.4,-R*0.1],[R*0.3,R*0.22],[-R*0.2,R*0.4]];
+  const branch1=[[-R*0.4,-R*0.3],[-R*0.28,R*0.06],[-R*0.5,R*0.3]];
+  const branch2=[[R*0.02,-R*0.34],[R*0.14,R*0.02],[R*0.44,R*0.14]];
+  for(const path of [vein,branch1,branch2]){
+    for(const [w,a1,a2] of [[5,0.18,0.06],[2.4,0.55,0.22],[1.1,0.98,0.8]]){
+      c.strokeStyle=`rgba(255,201,94,${a1})`;c.lineWidth=w*sc;
+      c.beginPath();path.forEach(([px,py],i)=>i?c.quadraticCurveTo((path[i-1][0]+px)/2+(rnd()-0.5)*5,(path[i-1][1]+py)/2+(rnd()-0.5)*5,px,py):c.moveTo(px,py));c.stroke();
+    }
+  }
+  for(const [nx,ny,nr] of [[vein[1][0],vein[1][1],10],[vein[3][0],vein[3][1],12],[branch1[2][0],branch1[2][1],8]]){
+    const ng=c.createRadialGradient(nx,ny,0,nx,ny,nr);
+    ng.addColorStop(0,"rgba(255,228,155,.95)");ng.addColorStop(1,"rgba(255,201,94,0)");
+    c.fillStyle=ng;c.beginPath();c.arc(nx,ny,nr,0,TAU);c.fill();
+  }
+  for(const [cx2,cy2,ch,tilt] of [[-R*0.14,-R*0.6,12,-0.12],[R*0.24,-R*0.48,9,0.14],[-R*0.5,-R*0.34,7,0.3]]){
+    c.save();c.translate(cx2,cy2);c.rotate(tilt);
+    c.fillStyle="#ffdf9a";
+    c.beginPath();c.moveTo(-3.6,4);c.lineTo(-1.2,-ch);c.lineTo(1.4,-ch+2.4);c.lineTo(3.8,3.4);c.closePath();c.fill();
+    c.fillStyle="rgba(255,255,230,.92)";
+    c.beginPath();c.moveTo(-1.2,-ch);c.lineTo(1.4,-ch+2.4);c.lineTo(0.4,-1.5);c.closePath();c.fill();
+    c.strokeStyle="rgba(180,130,40,.8)";c.lineWidth=0.9;
+    c.beginPath();c.moveTo(-3.6,4);c.lineTo(-1.2,-ch);c.lineTo(3.8,3.4);c.stroke();
+    c.restore();
+  }
+  c.strokeStyle="rgba(200,205,235,.6)";c.lineWidth=1.5;
+  c.beginPath();c.moveTo(-R*0.92,-R*0.2);c.lineTo(-R*0.24,-R*0.74);c.lineTo(R*0.28,-R*0.6);c.stroke();
+  for(let i=0;i<7;i++){
+    const dg=c.createRadialGradient(x+(rnd()-0.5)*R*2.4,y-R*0.4+(rnd()-0.5)*R*1.4,0,x+(rnd()-0.5)*R*2.4,y-R*0.4+(rnd()-0.5)*R*1.4,4);
+    dg.addColorStop(0,"rgba(255,225,150,.8)");dg.addColorStop(1,"rgba(255,225,150,0)");
+    const dx2=x+(rnd()-0.5)*R*2.4,dy2=y-R*0.4+(rnd()-0.5)*R*1.4;
+    c.fillStyle=dg;c.beginPath();c.arc(dx2,dy2,4,0,TAU);c.fill();
+  }
+}
 function renderUnder(c){
   if(dirtyMap)bakeAllU();
   c.drawImage(bgU,0,0);
@@ -4161,36 +4276,38 @@ function renderUnder(c){
     c.fillStyle="#e8d9b8";c.font="9px sans-serif";c.textAlign="center";
     c.fillText("+"+CONFIG.GRANARY_CAP,x+CONFIG.TILE/2,y+CONFIG.TILE-4);
   }
-  // 地下食物堆（堆粒数随储量缩放——残量滴灌源一眼可辨"基本采空"；王浆节点紫粉粒 v1.25；v1.27 预索引查表）
+  // 地下食物堆（v5.82 F2 蜜果丛·终版——技美交付接入：果数/成熟度随 pct 缩放；王浆节点紫粉粒 v1.25 不动）
   for(const src of sources){
     const i=gi(src.x,src.y);
     if(tileFood[i]>0&&isDug(src.x,src.y)&&tile[i]!==T_SHAFT){
       const x=(src.x+0.5)*CONFIG.TILE,y=(src.y+0.5)*CONFIG.TILE;
-      const isJ=src.kind==="jelly";
-      const r2=mulberry32(i+7);
-      const np=Math.max(2,Math.ceil(tileFood[i]/((isJ?CONFIG.JELLY_NODE_CAP:CONFIG.SRC_CAP)*tierSrcK(worldTier))*8)); // v5.29 分母带层增幅（储量 ×(1+0.8·层)后满格=8 不漂）
-      for(let k=0;k<np;k++){
-        c.fillStyle=isJ?["#d98ad9","#e8a8e0","#c97ad4"][k%3]:["#d8b45a","#c9a04a","#e0c46e"][k%3];
-        c.beginPath();c.ellipse(x+(r2()-.5)*9,y+(r2()-.5)*7,isJ?3.4:3,2.2,r2()*3,0,7);c.fill();
+      if(!onScreen(src.x,src.y,3))continue; // v5.82 视口剔除（大样图元多）
+      if(src.kind==="jelly"){
+        const r2=mulberry32(i+7);
+        const np=Math.max(2,Math.ceil(tileFood[i]/(CONFIG.JELLY_NODE_CAP*tierSrcK(worldTier))*8));
+        for(let k=0;k<np;k++){
+          c.fillStyle=["#d98ad9","#e8a8e0","#c97ad4"][k%3];
+          c.beginPath();c.ellipse(x+(r2()-.5)*9,y+(r2()-.5)*7,3.4,2.2,r2()*3,0,7);c.fill();
+        }
+        c.fillStyle="rgba(217,138,217,.14)";c.beginPath();c.arc(x,y,11,0,7);c.fill();
+      }else{
+        const pct=Math.min(1,tileFood[i]/(CONFIG.SRC_CAP*tierSrcK(worldTier)));
+        c.save();c.translate(x,y);c.scale(0.7,0.7);
+        drawFoodF2v2(c,0,0,pct,i+31);
+        c.restore();
       }
-      if(isJ){c.fillStyle="rgba(217,138,217,.14)";c.beginPath();c.arc(x,y,11,0,7);c.fill();}
     }
   }
-  // v5.80 地下石堆（挖开状态——棱角岩块+冷光晕+🪨 字；与食物圆粒琥珀强对比——战神实抓「分不清」）
+  // 地下石堆（v5.82 S6 黑曜矿核·终版——技美交付接入：核径/晶簇随 pct 缩放；🪨 字按任务单删除=轮廓自带辨识）
   for(const src of stonePilesU){
     const i=gi(src.x,src.y);
     if(tileStone[i]>0&&isDug(src.x,src.y)&&tile[i]!==T_SHAFT){
+      if(!onScreen(src.x,src.y,3))continue;
       const x=(src.x+0.5)*CONFIG.TILE,y=(src.y+0.5)*CONFIG.TILE;
-      c.fillStyle="rgba(170,190,215,.13)";c.beginPath();c.arc(x,y,13,0,7);c.fill();
-      const r2=mulberry32(i+11);
-      const np=Math.max(2,Math.ceil(tileStone[i]/src.cap*8));
-      for(let k=0;k<np;k++){
-        c.fillStyle=k%2?"#9aa6b4":"#b9c4d2";
-        c.save();c.translate(x+(r2()-.5)*10,y+(r2()-.5)*8);c.rotate(r2()*3);
-        c.fillRect(-2.8,-2.1,5.6,4.2); // 棱角岩块（与食物圆粒形状区分）
-        c.restore();
-      }
-      c.fillStyle="rgba(215,225,240,.95)";c.font="9px sans-serif";c.textAlign="center";c.fillText("🪨",x,y-11);
+      const pct=Math.min(1,tileStone[i]/src.cap);
+      c.save();c.translate(x,y);c.scale(0.7,0.7);
+      drawStoneS6v2(c,0,0,pct,i+32);
+      c.restore();
     }
   }
   // 育婴格+幼体
