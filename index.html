@@ -244,7 +244,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.82（食物堆蜜果丛+石堆黑曜矿核·堆美化）｜ v5.83（审查修复：建筑存档坐标+地表堆美化+堆缩身+石堆去发光）｜ v5.84（🏥 治疗塔上线——蚂蚁+建筑回血后勤塔｜延爆跨层误伤修复）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.83（审查修复：建筑存档坐标+地表堆美化+堆缩身+石堆去发光）｜ v5.84（🏥 治疗塔上线——蚂蚁+建筑回血后勤塔｜延爆跨层误伤修复）｜ v5.85（建筑完工满血修复——「刚造出来就是残血」真凶=ramp 公式括号错）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -313,8 +313,8 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.84"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
-// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啈墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线（backlog 战神点名三拍板：蚂蚁+建筑｜30食20石/260/上限2｜强度 4+2 [PH]）+延爆跨层误伤修复+单击余量角标刷新
+const GAME_VERSION="v5.85"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
+// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线（backlog 战神点名三拍板：蚂蚁+建筑｜30食20石/260/上限2｜强度 4+2 [PH]）+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶，v5.79 起所有建筑完工只到 10~34%）+爆桶引信 fuse 入档
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -830,7 +830,7 @@ function bldTick(dt){ // 建造工时+生长血量+爆桶引信（挂 update 主
   for(let i=buildings.length-1;i>=0;i--){
     const b=buildings[i];
     if(b.t>0){b.t-=dt;
-      const ramp=Math.min(b.maxhp,1+(1-Math.max(0,b.t))/b.maxT*(b.maxhp-1));
+      const ramp=Math.min(b.maxhp,1+(1-Math.max(0,b.t)/b.maxT)*(b.maxhp-1)); // v5.85 修括号错位（v5.79 起真凶）：原 `(1-t)/maxT` =进度错相——完工瞬间只回满到 1+(maxhp-1)/maxT（土垒 25%/哨塔 10%……=战神实抓「刚造出来就是残血」）；改 `(1-t/maxT)` 完工 ramp=maxhp；啃咬语义不变（只抬不压+突发啃穿仍可毁）
       if(ramp>b.hp)b.hp=ramp; // v5.81 战神改拍板修复：生长只抬不压（原每帧覆写=啃咬伤害被抹掉+负血永不销毁——蜘蛛诊断实证）
       if(b.t<=0){b.t=0;b.hp=Math.min(b.maxhp,b.hp);if(b.hp<=0){destroyBuilding(b);continue;}finishBuilding(b);}
     }
@@ -4821,7 +4821,7 @@ function updateHUD(dt){
 let hiveTick=0;
 function update(dt){
   simTime+=dt;dayT+=dt;
-  if(CONFIG.FOOD_RESET_DAYS>0){ // v5.65 战神拍板「每过 3 天地下食物堆重置」：按昼夜周期推导天数，跨过 3 的倍数天边界触发一次
+  if(CONFIG.FOOD_RESET_DAYS>0){ // v5.65 立项/v5.80 改拍板 1 天：按昼夜周期推导天数，跨过 FOOD_RESET_DAYS 的倍数天边界触发一次（R=1 即每天）
     const fd=Math.floor(dayT/(CONFIG.DAY_LEN+CONFIG.NIGHT_LEN));
     if(fd>0&&fd%CONFIG.FOOD_RESET_DAYS===0&&fd!==foodResetDay){foodResetDay=fd;foodResetRefill();}
   }
@@ -5422,7 +5422,7 @@ function saveGame(){
       exp:rleEnc(explored.map(e=>e?1:0)),foodS:rleEnc(Array.from(sTileFood,v=>Math.round(v))),
       stoneU:rleEnc(Array.from(tileStone,v=>Math.round(v))),stoneS:rleEnc(Array.from(sTileStone,v=>Math.round(v))),stone:Math.floor(stone), // v5.79 石头系统入档
       stonePilesU,stonePilesS,
-      buildings:buildings.map(b=>({ti:b.ti,x:b.x,y:b.y,kind:b.kind,hp:Math.round(b.hp),maxhp:b.maxhp,t:b.t,uses:b.uses!==undefined?b.uses:-1})), // v5.83 审查 P1 方案 A：补 x/y（爆桶诱敌/爆炸同伤依赖坐标）筑入档
+      buildings:buildings.map(b=>({ti:b.ti,x:b.x,y:b.y,kind:b.kind,hp:Math.round(b.hp),maxhp:b.maxhp,t:b.t,uses:b.uses!==undefined?b.uses:-1,fuse:b.fuse})), // v5.83 P1 补 x/y（爆桶诱敌/爆炸同伤依赖坐标）；v5.85 补 fuse（爆桶引信读档不再重置回 20s——存档保真）
       dugCount,collected:Math.floor(collected),collectedS:Math.floor(collectedS),rescues,
       titan:titan?{hp:Math.ceil(titan.hp),maxhp:titan.maxhp,x:+titan.x.toFixed(2),y:+titan.y.toFixed(2),lifeT:Math.ceil(titan.lifeT)}:null, // v5.38 审查 P2-16：maxhp 入档
       titanAnnounced,titanTimer:Math.ceil(titanTimer),titanCount,titanLastWave, // v5.14：多频巨兽状态
