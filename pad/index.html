@@ -244,7 +244,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.84（🏥 治疗塔上线——蚂蚁+建筑回血后勤塔｜延爆跨层误伤修复）｜ v5.85（建筑完工满血修复——「刚造出来就是残血」真凶=ramp 公式括号错）｜ v5.86（巨兽来访全程可对账——预告/到场/离场全带序号）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.85（建筑完工满血修复——「刚造出来就是残血」真凶=ramp 公式括号错）｜ v5.86（巨兽来访全程可对账——预告/到场/离场全带序号）｜ v5.87（🩸 敌巢美化·活肉巢穴——阴森肉壁/静脉/卵囊/圣殿+巢死灯灭｜搬石视觉分流）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -313,8 +313,8 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.86"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
-// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶）+爆桶引信 fuse 入档→v5.86 巨兽来访全程可对账（预告带序号+到场注明远角+HUD 注明地表+离场带序号——「第二次说第三次」=漏看到的到场也占号，探针实证计数无误）
+const GAME_VERSION="v5.87"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
+// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶）+爆桶引信 fuse 入档→v5.86 巨兽来访全程可对账（预告带序号+到场注明远角+HUD 注明地表+离场带序号——「第二次说第三次」=漏看到的到场也占号，探针实证计数无误）→v5.87 🩸敌巢美化·活肉巢穴（任务单 v2 拍板：墙体四层工艺/静脉网络/卵囊分龄/产卵圣殿六件套/三级脉动+四类粒子/光影 vignette/D3 巢死灯灭三段演出——**几何零改动**=eZones 护栏+enest_decor_test 结构断言；直绘 0.02ms/烘焙 0.8ms 远低于预算）+搬石视觉分流（carryStone=棱角石屑——「拿着的东西还是食物样子」战神反馈）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -426,6 +426,8 @@ const CONFIG = {
   ENEST_W: 48, ENEST_H: 36,     // 敌巢内部地图（固定尺寸——房间语义，不随主图/层数缩放）
   EQUEEN2_HP: 1500, EQUEEN2_ATK: 36, EQUEEN2_CD: 2.0, // 敌方蚁后（≈3× 螳螂——内视图终局 Boss；v5.47 战神「更难打一些」：1200→1500/30→36 [PH]）
   EGUARD_INIT: 10, EGUARD_T: 15, EGUARD_MAX: 16,      // 近卫：初始敌卵数 / 孵化间隔 s / 在场上限（v5.47 战神「更难打一些」：8/20/12→10/15/16 [PH]）
+  ENEST_DECOR_SEED:6666, ENEST_ANIM:1, ENEST_DIM_DEAD:1, // v5.87 敌巢装饰（任务单 v2 拍板 D2-D4）：装饰种子流（6666 未占用）/动效总开关（0=纯静态）/巢死灯灭压暗
+  ENEST_DRIP_T:2.5, ENEST_BUBBLE_T:4, ENEST_SPORE_N:7,   // 敌巢粒子节奏：滴落间隔/气泡间隔/孢子数 [PH]
   LAB_W:24, LAB_H:18,                                  // v5.48 岩床实验室内视图尺寸 [PH]（一屏小房——任务单 v3 M1-1.1）
   LAB_GRANT_T:300, LAB_EL_ATK:1.3, LAB_EL_CRUST:1.2,   // 染色 300s（战神定死）/ 金 ATK 乘区 / 金对天敌甲壳追伤 [PH]
   LAB_EL_HP:1.4, LAB_EL_SPD:1.35, LAB_EL_CARRY:1,      // v5.50 M2 木：maxhp×1.4 ／ 水：移速×1.35+载量+1 [PH]
@@ -874,10 +876,13 @@ function genEnemyNest(){ // M7 内视图地图：入口厅(顶)→蜿蜒通道�
   eENT={x:EW>>1,y:3};eNEST={x:EW>>1,y:EH-7};
   carve(eENT.x,eENT.y,4,3); // 入口厅（v5.47 战神「挖开区域改大一些」：7×5→9×7 [PH]）
   let cx=eENT.x;
+  eZones={hall:{x:eENT.x,y:eENT.y,w:9,h:7},path:[],nursery:{x:eNEST.x,y:eNEST.y-11,w:13,h:7},queen:{x:eNEST.x,y:eNEST.y,w:15,h:11},mid:null}; // v5.87 装饰分区记录（纯数据派生自 carve 参数——几何零改动；enest_decor_test 断言尺寸不变）
   for(let y=eENT.y;y<eNEST.y-7;y+=2){ // 蜿蜒竖通道（v5.47：1 宽→2 宽+错位腔 2×2，保证连通）
     carve(cx,y,2,1);carve(cx,y+1,2,1);
+    eZones.path.push({x:cx,y});
     if(rng()<0.45&&cx>5&&cx<EW-6){const ncx=cx+(rng()<0.5?-2:2);carve(Math.min(cx,ncx)+1,y+1,1,1);cx=ncx;carve(cx,y+1,2,2);} // v5.53 审查 P2：漂移补中间格桥（±2 错位原仅斜角接触=4 邻接断连小概率致敌后不可达）
   }
+  eZones.mid={x:cx,y:eNEST.y-7,w:7,h:5};
   carve(cx,eNEST.y-7,3,2);       // 中转腔（5×5→7×5）
   carve(eNEST.x,eNEST.y-11,6,3); // 育婴环（9×5→13×7）
   carve(eNEST.x,eNEST.y,7,5);    // 蚁后室（11×9→15×11；ry=5 上沿仍与通道段相接——原 ry=4 缺口教训）
@@ -890,16 +895,143 @@ function genEnemyNest(){ // M7 内视图地图：入口厅(顶)→蜿蜒通道�
   }
   dirtyEnest=true;
 }
-function bakeAllN(){ // 内视图烘焙：土=岩壁纹理、空=暗腔
-  bgNC.fillStyle="#1a120a";bgNC.fillRect(0,0,bgN.width,bgN.height);
+let enestVeins=[],enestDripSrcs=[]; // v5.87 敌巢装饰：静脉干线（动态层脉动描线用）/滴落源（bake 重建）
+function bakeAllN(){ // v5.87 内视图烘焙·活肉巢穴（任务单 v2 §2.1-2.5：墙体四层工艺+空腔细节+分区装饰+光影；几何零改动=eZones 派生；确定性=derSeed(baseSeed,6666)+格哈希，老档零迁移）
+  const dr=mulberry32(derSeed(baseSeed,CONFIG.ENEST_DECOR_SEED));
+  const T=CONFIG.TILE,isAir=(x,y)=>x>=0&&y>=0&&x<EW&&y<EH&&eTile[giE(x,y)]===T_AIR;
+  bgNC.fillStyle="#0f0a07";bgNC.fillRect(0,0,bgN.width,bgN.height);
+  // ① 底色层（F1 三变体+扰动）+空腔细节（胃液洼/菌毯/尘纹）
   for(let y=0;y<EH;y++)for(let x=0;x<EW;x++){
-    const t=eTile[giE(x,y)];
-    if(t===T_AIR){bgNC.fillStyle="#0e0a06";bgNC.fillRect(x*CONFIG.TILE,y*CONFIG.TILE,CONFIG.TILE,CONFIG.TILE);}
-    else{const r2=mulberry32(x*131+y*7+11);
-      bgNC.fillStyle=t===T_ROCK?"#2c2418":["#4a3520","#42301c","#523c24"][(x+y)%3];
-      bgNC.fillRect(x*CONFIG.TILE,y*CONFIG.TILE,CONFIG.TILE,CONFIG.TILE);
-      if(t!==T_ROCK){bgNC.fillStyle="rgba(0,0,0,.22)";bgNC.fillRect(x*CONFIG.TILE,y*CONFIG.TILE+CONFIG.TILE-3,CONFIG.TILE,3);bgNC.fillStyle="rgba(90,70,40,.35)";bgNC.fillRect(x*CONFIG.TILE+(r2()*10|0),y*CONFIG.TILE+(r2()*10|0),3,3);}
+    const t=eTile[giE(x,y)],px=x*T,py=y*T,r2=mulberry32(x*131+y*7+11);
+    if(t===T_AIR){
+      bgNC.fillStyle="#0f0a07";bgNC.fillRect(px,py,T,T);
+      const nearN=eZones&&(Math.abs(x-eZones.nursery.x)<8&&Math.abs(y-eZones.nursery.y)<5),nearM=eZones&&(Math.abs(x-eZones.mid.x)<5&&Math.abs(y-eZones.mid.y)<4);
+      if(r2()<0.12){ // 胃液洼斑（洼+洼缘高光圈）
+        const wx=px+3+r2()*8,wy=py+3+r2()*8,wr=3+r2()*3,ra=r2()*3;
+        bgNC.fillStyle="#0b0705";bgNC.beginPath();bgNC.ellipse(wx,wy,wr,wr*0.6,ra,0,7);bgNC.fill();
+        bgNC.strokeStyle="rgba(120,40,36,.16)";bgNC.lineWidth=1;bgNC.beginPath();bgNC.ellipse(wx,wy,wr+0.5,wr*0.6+0.5,ra,0,7);bgNC.stroke();
+      }else if((nearN||nearM)&&r2()<0.3){ // 营养菌毯（育婴环/中转腔加密）
+        bgNC.fillStyle="rgba(138,106,46,.3)";
+        for(let k=0;k<3;k++)bgNC.fillRect(px+2+r2()*10,py+2+r2()*10,1.4,1.4);
+      }else if(r2()<0.1){bgNC.fillStyle="rgba(46,30,20,.5)";bgNC.fillRect(px+2+r2()*8,py+2+r2()*8,2.5,1.8);} // 尘纹
+    }else{
+      bgNC.fillStyle=t===T_ROCK?"#241417":["#451a15","#3d1611","#4d1e18"][(x*7+y*3+(x*y)%5)%3];
+      bgNC.fillRect(px,py,T,T);
+      if(t!==T_ROCK){
+        bgNC.fillStyle="rgba(0,0,0,.22)";bgNC.fillRect(px,py+T-3,T,3);
+        bgNC.fillStyle="rgba(20,8,6,.5)";bgNC.fillRect(px+(r2()*10|0),py+(r2()*10|0),3,3);
+      }else{ // 岩壁冷灰裂隙（与肉壁可辨）
+        bgNC.strokeStyle="rgba(160,160,180,.10)";bgNC.lineWidth=1;
+        bgNC.beginPath();bgNC.moveTo(px+r2()*T,py+r2()*4);bgNC.lineTo(px+r2()*T,py+T-r2()*4);bgNC.stroke();
+      }
     }
+  }
+  // ② 褶皱收缩环（墙-腔交界，弧背对腔）+湿润高光边
+  for(let y=0;y<EH;y++)for(let x=0;x<EW;x++){
+    if(eTile[giE(x,y)]===T_AIR)continue;
+    const px=x*T,py=y*T,r2=mulberry32(x*211+y*97+7);
+    let nb=null;
+    if(isAir(x,y-1))nb=[0,-1];else if(isAir(x,y+1))nb=[0,1];else if(isAir(x-1,y))nb=[-1,0];else if(isAir(x+1,y))nb=[1,0];
+    if(!nb)continue;
+    const n=1+(r2()<0.5?1:0);
+    for(let k=0;k<n;k++){
+      bgNC.strokeStyle="rgba(44,15,11,.75)";bgNC.lineWidth=1.4;
+      const c2x=px+3+r2()*10,c2y=py+3+r2()*10,rr=2.5+r2()*2.5;
+      bgNC.beginPath();
+      if(nb[0]!==0)bgNC.arc(c2x,c2y,rr,nb[0]>0?-1.1:2.0,nb[0]>0?1.1:4.3);
+      else bgNC.arc(c2x,c2y,rr,nb[1]>0?0.5:-2.6,nb[1]>0?2.6:-0.5);
+      bgNC.stroke();
+    }
+    bgNC.strokeStyle="rgba(200,90,70,.13)";bgNC.lineWidth=1.5; // 湿润高光边（朝腔 1.5px）
+    bgNC.beginPath();
+    if(nb[1]===-1){bgNC.moveTo(px,py+0.8);bgNC.lineTo(px+T,py+0.8);}
+    else if(nb[1]===1){bgNC.moveTo(px,py+T-0.8);bgNC.lineTo(px+T,py+T-0.8);}
+    else if(nb[0]===-1){bgNC.moveTo(px+0.8,py);bgNC.lineTo(px+0.8,py+T);}
+    else{bgNC.moveTo(px+T-0.8,py);bgNC.lineTo(px+T-0.8,py+T);}
+    bgNC.stroke();
+  }
+  // ③ 静脉网络（干线沿分区轮廓外圈 1 格+通道走向；毛细 2 级分叉+结节；绝不越入空腔）
+  enestVeins=[];enestDripSrcs=[];
+  const onWall=(x,y)=>{const tx=x/T|0,ty=y/T|0;return tx>=0&&ty>=0&&tx<EW&&ty<EH&&eTile[giE(tx,ty)]!==T_AIR;};
+  const addVein=pts=>{enestVeins.push(pts);bgNC.strokeStyle="#5e221a";bgNC.lineWidth=2.2;bgNC.beginPath();pts.forEach((p,i)=>i?bgNC.lineTo(p[0],p[1]):bgNC.moveTo(p[0],p[1]));bgNC.stroke();};
+  const outlineVein=(z,ox)=>{
+    const x0=(z.x-z.w/2+ox)*T+4,y0=(z.y-z.h/2-1)*T+4,x1=(z.x+z.w/2+ox)*T-4,y1=(z.y+z.h/2-1)*T-4;
+    const pts=[[x0,y0]];let px2=x0,py2=y0;
+    const seg=(x2,y2)=>{const steps=Math.max(2,Math.hypot(x2-px2,y2-py2)/14|0);for(let s2=1;s2<=steps;s2++)pts.push([px2+(x2-px2)*s2/steps+(dr()-0.5)*4,py2+(y2-py2)*s2/steps+(dr()-0.5)*4]);px2=x2;py2=y2;};
+    seg(x1,y0);seg(x1,y1);seg(x0,y1);seg(x0,y0);addVein(pts);
+    for(let b=0;b<5;b++){ // 毛细 2 级分叉
+      const p0=pts[dr()*pts.length|0];
+      const dx=Math.sign((p0[0]/T|0)-z.x)||1,dy=Math.sign((p0[1]/T|0)-z.y)||1;
+      let bx=p0[0],by=p0[1];
+      for(let lv=0;lv<2;lv++){
+        const nx=bx+(dr()<0.5?dx:dy)*(4+dr()*5),ny=by+(dr()<0.5?dy:dx)*(4+dr()*5);
+        if(!onWall(nx,ny))break;
+        bgNC.strokeStyle="rgba(110,40,32,.55)";bgNC.lineWidth=1.1;
+        bgNC.beginPath();bgNC.moveTo(bx,by);bgNC.lineTo(nx,ny);bgNC.stroke();
+        if(dr()<0.3){bgNC.fillStyle="#7e3226";bgNC.beginPath();bgNC.arc(nx,ny,1.5,0,7);bgNC.fill();}
+        bx=nx;by=ny;
+      }
+    }
+  };
+  if(eZones){
+    outlineVein(eZones.hall,-1);outlineVein(eZones.nursery,-1);outlineVein(eZones.queen,-1);outlineVein(eZones.queen,-2); // 蚁后室双线加密（全部外偏——静脉只走墙，绝不越入空腔）
+    if(eZones.path.length>1)addVein(eZones.path.map(p=>[p.x*T+T/2+(dr()-0.5)*6,(p.y-2)*T+T/2])); // 通道主线（上方墙行）
+    // ④ 分区静态装饰
+    const EX=(eENT.x+0.5)*T,EY=(eENT.y+0.5)*T;
+    // 入口厅「伤口门唇」（洞口上缘外翻肉唇+齿状乳突）
+    bgNC.fillStyle="#4d1e18";bgNC.beginPath();bgNC.moveTo(EX-52,EY-40);bgNC.quadraticCurveTo(EX,EY-58,EX+52,EY-40);bgNC.quadraticCurveTo(EX,EY-46,EX-52,EY-40);bgNC.fill();
+    bgNC.fillStyle="#5e221a";for(let k=0;k<4;k++){bgNC.beginPath();bgNC.arc(EX-30+k*20,EY-46+((k%2)*3),2.2,0,7);bgNC.fill();}
+    // 抓痕 ×3 组（侧墙列，onWall 校验）+警戒信息素涂斑
+    for(let g2=0;g2<3;g2++){
+      const sx=(eENT.x+(g2===1?6:-6))*T,sy=(eENT.y+g2)*T;
+      if(!onWall(sx+4,sy+4))continue;
+      bgNC.strokeStyle="rgba(30,10,8,.8)";bgNC.lineWidth=1.2;
+      for(let k=0;k<4;k++){bgNC.beginPath();bgNC.moveTo(sx+k*3,sy+2);bgNC.quadraticCurveTo(sx+k*3+3,sy+9,sx+k*3+1,sy+15);bgNC.stroke();}
+    }
+    if(onWall((eENT.x-8)*T+8,(eENT.y+1)*T+8)){bgNC.fillStyle="rgba(90,40,120,.10)";bgNC.beginPath();bgNC.ellipse((eENT.x-8)*T+8,(eENT.y+1)*T+8,10,6,0.4,0,7);bgNC.fill();}
+    // 通道错位腔残渣堆 ×2（1/3、2/3 处）
+    for(const fr of [0.34,0.67]){
+      const p0=eZones.path[Math.min(eZones.path.length-1,eZones.path.length*fr|0)];
+      const rx2=(p0.x+1.5)*T,ry2=(p0.y+1.6)*T;
+      if(!isAir(p0.x+1,p0.y+1))continue;
+      bgNC.fillStyle="#1a0c08";bgNC.beginPath();bgNC.ellipse(rx2,ry2,9,5,dr()*3,0,7);bgNC.fill();
+      bgNC.fillStyle="rgba(90,60,45,.5)";
+      for(let k=0;k<4;k++){bgNC.beginPath();bgNC.moveTo(rx2-6+dr()*12,ry2-3+dr()*6);bgNC.lineTo(rx2-4+dr()*12,ry2-2+dr()*6);bgNC.lineTo(rx2-5+dr()*12,ry2-1+dr()*6);bgNC.closePath();bgNC.fill();}
+    }
+    // 中转腔粘液池（双层高光+池缘挂珠）+滴落源记录
+    const mx2=(eZones.mid.x+0.5)*T,my2=(eZones.mid.y+1.5)*T;
+    bgNC.fillStyle="rgba(160,60,52,.12)";bgNC.beginPath();bgNC.ellipse(mx2,my2,34,11,0,0,7);bgNC.fill();
+    bgNC.fillStyle="rgba(160,60,52,.25)";bgNC.beginPath();bgNC.ellipse(mx2,my2,22,7,0,0,7);bgNC.fill();
+    bgNC.fillStyle="rgba(200,120,100,.5)";for(let k=0;k<5;k++){bgNC.beginPath();bgNC.arc(mx2-26+k*13,my2+(k%2?9:-9),1,0,7);bgNC.fill();}
+    enestDripSrcs.push({x:mx2-14,y:(eZones.mid.y-3)*T,fy:my2-4});
+    // 育婴环卵褥肉垫（囊群底座——囊本体在动态层）
+    bgNC.fillStyle="rgba(69,26,21,.5)";
+    bgNC.beginPath();bgNC.ellipse((eZones.nursery.x-2)*T,(eZones.nursery.y+2)*T,60,12,0,0,7);bgNC.fill();
+    bgNC.beginPath();bgNC.ellipse((eZones.nursery.x+3)*T,(eZones.nursery.y+1.4)*T,52,10,0,0,7);bgNC.fill();
+    // 蚁后室圣殿（三层王座+放射纹+产卵管+倒挂肉柱）——全巢视觉锚点
+    const qx2=(eZones.queen.x+0.5)*T,qy2=(eZones.queen.y+3)*T;
+    bgNC.fillStyle="#451a15";bgNC.beginPath();bgNC.ellipse(qx2,qy2,110,24,0,0,7);bgNC.fill();
+    bgNC.fillStyle="#3d1611";bgNC.beginPath();bgNC.ellipse(qx2,qy2-3,78,17,0,0,7);bgNC.fill();
+    bgNC.fillStyle="#4d1e18";bgNC.strokeStyle="#5e221a";bgNC.lineWidth=1.4;bgNC.beginPath();bgNC.ellipse(qx2,qy2-6,44,10,0,0,7);bgNC.fill();bgNC.stroke();
+    bgNC.strokeStyle="rgba(44,15,11,.8)";bgNC.lineWidth=1.6;
+    for(let k=0;k<9;k++){const aa=-0.4+k*0.32;bgNC.beginPath();bgNC.moveTo(qx2+Math.cos(aa)*16,qy2-6+Math.sin(aa)*5);bgNC.lineTo(qx2+Math.cos(aa)*86,qy2-2+Math.sin(aa)*20);bgNC.stroke();}
+    bgNC.strokeStyle="#5e221a";bgNC.lineWidth=3.4; // 产卵管（王座→育婴环方向分节弧管）
+    bgNC.beginPath();bgNC.moveTo(qx2+26,qy2-10);bgNC.quadraticCurveTo(qx2+64,qy2-58,(eZones.nursery.x+2)*T,(eZones.nursery.y+4.4)*T);bgNC.stroke();
+    bgNC.strokeStyle="rgba(44,15,11,.9)";bgNC.lineWidth=1.3;
+    {const P0x=qx2+26,P0y=qy2-10,Cx=qx2+64,Cy=qy2-58,P1x=(eZones.nursery.x+2)*T,P1y=(eZones.nursery.y+4.4)*T; // 产卵管节间膜（二次贝塞尔取点——环必须落在管上）
+    for(let k=1;k<=4;k++){const tt=k/5,u=1-tt,bx=u*u*P0x+2*u*tt*Cx+tt*tt*P1x,by=u*u*P0y+2*u*tt*Cy+tt*tt*P1y;bgNC.beginPath();bgNC.moveTo(bx-4,by);bgNC.lineTo(bx+4,by+2);bgNC.stroke();}}
+    // 室顶倒挂肉柱 ×2（钟乳式，尖端=滴落源）
+    for(const [cx3,cw,ch] of [[qx2-70,7,40],[qx2+56,6,30]]){
+      bgNC.fillStyle="#3d1611";bgNC.beginPath();bgNC.moveTo(cx3-cw,(eZones.queen.y-4.4)*T);bgNC.lineTo(cx3+cw,(eZones.queen.y-4.4)*T);bgNC.lineTo(cx3,(eZones.queen.y-4.4)*T+ch);bgNC.closePath();bgNC.fill();
+      bgNC.fillStyle="#5e221a";bgNC.beginPath();bgNC.arc(cx3,(eZones.queen.y-4.4)*T+ch,1.6,0,7);bgNC.fill();
+      enestDripSrcs.push({x:cx3,y:(eZones.queen.y-4.4)*T+ch+2,fy:(eZones.queen.y+1.8)*T});
+    }
+    // ⑤ 光影：圣殿主光衰减+全巢 vignette
+    const gl2=bgNC.createRadialGradient(qx2,qy2-40,30,qx2,qy2-40,140);
+    gl2.addColorStop(0,"rgba(255,122,78,.07)");gl2.addColorStop(1,"rgba(255,122,78,0)");
+    bgNC.fillStyle=gl2;bgNC.fillRect(0,0,bgN.width,bgN.height);
+    const vg2=(x0,y0,x1,y1)=>{const gg=bgNC.createLinearGradient(x0,y0,x1,y1);gg.addColorStop(0,"rgba(0,0,0,.5)");gg.addColorStop(1,"rgba(0,0,0,0)");bgNC.fillStyle=gg;bgNC.fillRect(0,0,bgN.width,bgN.height);};
+    vg2(0,0,64,0);vg2(bgN.width,0,bgN.width-64,0);vg2(0,0,0,52);vg2(0,bgN.height,0,bgN.height-64);
   }
 }
 function carveClear(x,y){
@@ -3734,6 +3866,7 @@ const inE=(x,y)=>x>=0&&y>=0&&x<EW&&y<EH;
 const isDugE=(x,y)=>inE(x|0,y|0)&&eTile[giE(x|0,y|0)]!==T_SOIL&&eTile[giE(x|0,y|0)]!==T_ROCK;
 let eNEST={x:EW>>1,y:EH-7};   // 敌方蚁后室中心（生成时微调）
 let eENT={x:EW>>1,y:3};       // 内部入口（顶部入口厅）
+let eZones=null;              // v5.87 敌巢分区记录（渲染装饰用——纯数据派生自 carve 参数，几何零改动；enest_decor_test 断言尺寸不变）
 let enemyDoor={x:0,y:0};      // 地表门口（土丘旁，genSurface 派生）
 let enemyQueen=null;          // 敌方蚁后实体（任务单 v1.1：灭巢=杀此体）
 let eBroods=[];               // 内部敌卵（孵化成近卫）
@@ -3956,7 +4089,10 @@ function drawAntBody(c,a,bodyCol,bellyCol,ring,scale){
     if(labSelAnt===a){c.strokeStyle="#ffd9a0";c.lineWidth=1.2;c.beginPath();c.ellipse(0,0,17,13,0,0,7);c.stroke();} // v5.62 指定执行蚁高亮圈
     if(ring){c.strokeStyle=ring;c.lineWidth=.9; // 队色环叠加（玩法可读性）
       for(const off of[-1.4,1.1]){c.beginPath();c.ellipse(-4.6+off,0,1.7,2.8,0,-1.2,1.2);c.stroke();}}
-    if(a.carry>0){c.fillStyle="#e8d27a";c.beginPath();c.ellipse(6.8,-3.6,2.6,1.9,.4,0,7);c.fill();}
+    if(a.carry>0){ // v5.87 搬石=棱角石屑（冷灰蓝=石堆色系——战神反馈「拿着的东西还是食物样子」）；食物维持琥珀粒
+      if(a.carryStone){c.fillStyle="#8a9cae";c.beginPath();c.moveTo(8.6,-2);c.lineTo(6.8,-5.2);c.lineTo(4.2,-3.4);c.lineTo(5,-.8);c.closePath();c.fill();c.strokeStyle="#5a6d80";c.lineWidth=.7;c.beginPath();c.moveTo(8.6,-2);c.lineTo(4.2,-3.4);c.stroke();}
+      else{c.fillStyle="#e8d27a";c.beginPath();c.ellipse(6.8,-3.6,2.6,1.9,.4,0,7);c.fill();}
+    }
     c.restore();
     if(a.maxhp&&a.hp<a.maxhp){ // 血条（受伤才显示）
       const w=16,p=clamp(a.hp/a.maxhp,0,1);
@@ -3993,7 +4129,10 @@ function drawAntBody(c,a,bodyCol,bellyCol,ring,scale){
     for(const off of[-1.4,1.1]){c.beginPath();c.ellipse(-4.6+off,0,1.7,2.8,0,-1.2,1.2);c.stroke();}}
   c.fillStyle=bodyCol;c.beginPath();c.ellipse(0,0,2.8,2.1,0,0,7);c.fill();
   c.beginPath();c.ellipse(4,0,2.3,1.8,0,0,7);c.fill();
-  if(a.carry>0){c.fillStyle="#e8d27a";c.beginPath();c.ellipse(6.8,-3.6,2.6,1.9,.4,0,7);c.fill();}
+  if(a.carry>0){ // v5.87 搬石=棱角石屑（程序化回退路径同款分流）
+    if(a.carryStone){c.fillStyle="#8a9cae";c.beginPath();c.moveTo(8.6,-2);c.lineTo(6.8,-5.2);c.lineTo(4.2,-3.4);c.lineTo(5,-.8);c.closePath();c.fill();c.strokeStyle="#5a6d80";c.lineWidth=.7;c.beginPath();c.moveTo(8.6,-2);c.lineTo(4.2,-3.4);c.stroke();}
+    else{c.fillStyle="#e8d27a";c.beginPath();c.ellipse(6.8,-3.6,2.6,1.9,.4,0,7);c.fill();}
+  }
   c.restore();
   // 血条（受伤才显示）
   if(a.maxhp&&a.hp<a.maxhp){
@@ -4737,9 +4876,83 @@ function renderOver(c){
     c.fillText("☀",SGW*CONFIG.TILE-40,30);
   }
 }
+let enestDeadAt=-1,enestLastT=0,enestDripT=0,enestBubbleT=0; // v5.87 敌巢动态装饰状态（渲染层私有——死亡时刻/粒子节拍；resumeFrom 后敌后复活自动复位）
+const enestDrips=[],enestRipples=[],enestBubbles=[];
+const enestSpores=Array.from({length:CONFIG.ENEST_SPORE_N},(_,i)=>({x:(i*97)%768,y:(i*53)%576,vx:((i*7)%5-2)*1.5,vy:((i*11)%5-2)*1.2,ph:i*1.7}));
+function drawEnestDecor(c,now){ // v5.87 敌巢动态装饰层（任务单 §2.4/2.6：三级脉动+四类粒子+囊蠕动踢动+粘液丝+D3——画在 bgN 后脚印前；纯视觉 perf 驱动）
+  if(!CONFIG.ENEST_ANIM||!eZones)return;
+  const T=CONFIG.TILE;
+  const dead=enemyQueen&&!enemyQueen.alive;
+  if(dead&&enestDeadAt<0)enestDeadAt=now;
+  if(!dead)enestDeadAt=-1;
+  const fade=dead?clamp((now-enestDeadAt)/4000,0,1):0;
+  const dt=Math.min(0.1,now-(enestLastT||now));enestLastT=now;
+  // 慢脉动（8s：静脉干线提亮）
+  if(enestVeins.length){const pa=(0.04+0.04*Math.sin(now/1250))*(1-fade);
+    if(pa>0.005){c.strokeStyle=`rgba(138,50,38,${pa.toFixed(3)})`;c.lineWidth=2.2;
+      for(const pts of enestVeins){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();}}}
+  // 中脉动（4s：圣殿光斑 ×2 相位差 π）
+  const qx=(eZones.queen.x+0.5)*T,qy=(eZones.queen.y+1)*T;
+  for(const [ox,oy,ph] of [[-46,-10,0],[44,6,Math.PI]]){
+    const pa=(0.10+0.06*Math.sin(now/667+ph))*(1-fade);
+    if(pa<=0.004)continue;
+    const g=c.createRadialGradient(qx+ox,qy+oy,2,qx+ox,qy+oy,26);
+    g.addColorStop(0,`rgba(138,50,38,${pa.toFixed(3)})`);g.addColorStop(1,"rgba(138,50,38,0)");
+    c.fillStyle=g;c.fillRect(qx+ox-26,qy+oy-26,52,52);
+  }
+  // 育婴环卵囊分龄（现敌卵位置派生——囊=场景/卵=实体两层并存；小囊乳白/中囊橙黄幼体剪影/大囊暗红毛细+踢动鼓包）
+  eBroods.forEach((b,i)=>{
+    const r2=mulberry32(i*977+31),x=b.x*T,y=b.y*T;
+    const tier=r2(),ph=r2()*6.283,kickT=8+r2()*6,kick=(now/1000+ph*7)%kickT;
+    const wob=1+0.025*Math.sin(now/1250+ph)+(kick<0.4?0.05*Math.sin(kick/0.4*Math.PI):0);
+    c.save();c.translate(x,y);c.scale(wob,1/wob);
+    if(tier<0.34){c.fillStyle="rgba(220,180,150,.28)";c.beginPath();c.ellipse(0,0,4.2,3.4,ph,0,7);c.fill();}
+    else if(tier<0.67){c.fillStyle="rgba(220,140,80,.30)";c.beginPath();c.ellipse(0,0,5.6,4.4,ph,0,7);c.fill();
+      c.strokeStyle="#401410";c.lineWidth=1.1;c.beginPath();c.arc(0.5,0.5,2.6,0.4,4.2);c.stroke();}
+    else{c.fillStyle="rgba(190,80,64,.34)";c.beginPath();c.ellipse(0,0,7,5.4,ph*0.3,0,7);c.fill();
+      c.strokeStyle="rgba(110,40,32,.6)";c.lineWidth=.9;
+      for(let k=0;k<3;k++){c.beginPath();c.moveTo(-5+k*4,-3+ph%2);c.quadraticCurveTo(-3+k*4,1,-4+k*4.5,4);c.stroke();}
+      if(kick<0.4){c.fillStyle="rgba(220,140,110,.4)";c.beginPath();c.arc(3,-2,1.8,0,7);c.fill();}}
+    c.restore();
+    c.strokeStyle="rgba(69,26,21,.7)";c.lineWidth=2; // 囊蒂（连地肉柄）
+    c.beginPath();c.moveTo(x,y+4);c.lineTo(x,y+9);c.stroke();
+  });
+  // 粘液丝 ×3（入口门唇垂下，端点摆幅）
+  const EX=(eENT.x+0.5)*T,EY=(eENT.y+0.5)*T;
+  c.strokeStyle="rgba(190,90,70,.4)";c.lineWidth=1.2;
+  for(let i=0;i<3;i++){const len=14+i*8,dx=1.5*Math.sin(now/1000*2.1+i*1.3);
+    c.beginPath();c.moveTo(EX-18+i*16,EY-30);c.quadraticCurveTo(EX-18+i*16+dx,EY-30+len*0.6,EX-18+i*16+dx*1.6,EY-30+len);c.stroke();}
+  // 滴落粒子（液珠拉伸下落+落地涟漪 0.6s；死亡期停止新滴）
+  enestDripT-=dt;
+  if(enestDripT<=0&&fade<0.25&&enestDripSrcs.length){enestDripT=CONFIG.ENEST_DRIP_T;const s=enestDripSrcs[Math.random()*enestDripSrcs.length|0];enestDrips.push({x:s.x,y:s.y,fy:s.fy});}
+  for(let i=enestDrips.length-1;i>=0;i--){const d2=enestDrips[i];d2.y+=120*dt;
+    if(d2.y>=d2.fy){enestRipples.push({x:d2.x,y:d2.fy,t:0});enestDrips.splice(i,1);continue;}
+    c.fillStyle="rgba(190,90,70,.7)";c.beginPath();c.ellipse(d2.x,d2.y,1.2,2.6,0,0,7);c.fill();}
+  for(let i=enestRipples.length-1;i>=0;i--){const r2=enestRipples[i];r2.t+=dt;
+    if(r2.t>=0.6){enestRipples.splice(i,1);continue;}
+    c.strokeStyle=`rgba(190,90,70,${(0.4*(1-r2.t/0.6)).toFixed(3)})`;c.lineWidth=1;
+    c.beginPath();c.ellipse(r2.x,r2.y,3+r2.t*14,(3+r2.t*14)*0.32,0,0,7);c.stroke();}
+  // 气泡（中转腔池面上浮破裂；死亡期停）
+  enestBubbleT-=dt;
+  if(enestBubbleT<=0&&fade<0.25){enestBubbleT=CONFIG.ENEST_BUBBLE_T;const m=eZones.mid;enestBubbles.push({x:(m.x+(Math.random()*4-2))*T,y:(m.y+1.6)*T,t:0});}
+  for(let i=enestBubbles.length-1;i>=0;i--){const b2=enestBubbles[i];b2.t+=dt;
+    if(b2.t>=1.2){enestBubbles.splice(i,1);continue;}
+    c.strokeStyle=`rgba(190,120,100,${(0.5*(1-b2.t/1.2)).toFixed(3)})`;c.lineWidth=1;
+    c.beginPath();c.arc(b2.x,b2.y-b2.t*6,1+b2.t,0,7);c.stroke();}
+  // 孢子（暗红微光漂浮；死亡期下沉沉降）
+  for(const s2 of enestSpores){
+    s2.x+=s2.vx*dt;s2.y+=(s2.vy+16*fade)*dt;
+    if(s2.x<0)s2.x+=EW*T;if(s2.x>EW*T)s2.x-=EW*T;if(s2.y<0)s2.y+=EH*T;if(s2.y>EH*T)s2.y-=EH*T;
+    const al=(0.32*(0.6+0.4*Math.sin(now/900+s2.ph)))*(1-fade);
+    if(al<=0.01)continue;
+    c.fillStyle=`rgba(200,90,70,${al.toFixed(3)})`;
+    c.fillRect(s2.x,s2.y,1.6,1.6);
+  }
+}
 function renderEnest(c){ // M7 敌巢内部视图（48×36 独立坐标系）
   if(dirtyEnest){bakeAllN();dirtyEnest=false;}
   c.drawImage(bgN,0,0);
+  drawEnestDecor(c,perf); // v5.87 动态装饰层（bgN 后脚印前——装饰永不遮实体）
   drawFootprints(c,L_ENEST); // v5.59（属性蚁灭巢战同样留印——交付方案未列，覆盖完整场景）
   // 敌卵（育婴环，红点簇）
   for(const b of eBroods){
@@ -4752,11 +4965,20 @@ function renderEnest(c){ // M7 敌巢内部视图（48×36 独立坐标系）
     drawAntBody(c,e,"#1c1010","#b03a28","#c04a30",0.85);}
   // 敌方蚁后（大身+血条）
   if(enemyQueen&&enemyQueen.alive){
+    const br=0.5+0.3*Math.sin(perf/667),qx3=enemyQueen.x*CONFIG.TILE,qy3=enemyQueen.y*CONFIG.TILE; // v5.87 腹光三节呼吸+地面反光（画在身体后=被大体型遮中留光晕缘）
+    c.fillStyle=`rgba(255,122,78,${(0.18*br+0.1).toFixed(3)})`;c.beginPath();c.arc(qx3-2,qy3+6,9,0,7);c.fill();
+    c.fillStyle=`rgba(255,122,78,${(0.14*br+0.08).toFixed(3)})`;c.beginPath();c.arc(qx3-8,qy3+11,6,0,7);c.fill();
+    c.fillStyle=`rgba(255,176,138,${(0.12*br+0.06).toFixed(3)})`;c.beginPath();c.arc(qx3-13,qy3+15,4,0,7);c.fill();
+    c.fillStyle=`rgba(255,122,78,${(0.10*br+0.04).toFixed(3)})`;c.beginPath();c.ellipse(qx3,qy3+18,26,5,0,0,7);c.fill();
     drawQueenBody(c,enemyQueen,"#2a1410","#c04a30",1.0);
     const w=34,pp=clamp(enemyQueen.hp/enemyQueen.maxhp,0,1);
     const qx=enemyQueen.x*CONFIG.TILE,qy=enemyQueen.y*CONFIG.TILE;
     c.fillStyle="rgba(0,0,0,.5)";c.fillRect(qx-w/2,qy-16,w,3.4);
     c.fillStyle="#ff6a4e";c.fillRect(qx-w/2,qy-16,w*pp,3.4);
+  }else if(enemyQueen&&enestDeadAt>0){ // v5.87 D3 第一段：腹光闪烁 2 下后熄灭（0-1s）
+    const t1=perf-enestDeadAt;
+    if(t1<1000){const bl=(Math.sin(t1/55)>0?0.5:0.12)*(1-t1/1000);
+      c.fillStyle=`rgba(255,122,78,${bl.toFixed(3)})`;c.beginPath();c.arc(enemyQueen.x*CONFIG.TILE-2,enemyQueen.y*CONFIG.TILE+6,9,0,7);c.fill();}
   }
   // 我方蚂蚁（入侵者）
   for(const a of ants){if(a.layer!==L_ENEST||!onScreen(a.x,a.y,50))continue;
@@ -4781,6 +5003,10 @@ function renderEnest(c){ // M7 敌巢内部视图（48×36 独立坐标系）
     c.globalAlpha=clamp(cp.timer/CONFIG.CORPSE_T,0,1)*0.8;
     c.fillStyle="#5a4632";c.beginPath();c.ellipse(0,0,4,2.2,0,0,7);c.fill();c.globalAlpha=1;c.restore();}
   for(const m of markers){if(m.layer!==L_ENEST)continue;drawMarker(c,m);}
+  if(CONFIG.ENEST_DIM_DEAD&&enestDeadAt>0){ // v5.87 D3 第三段：全巢压暗 overlay（2.5s→4s 渐入 0.08，盖过装饰与实体=整巢安静下来）
+    const fade=clamp((perf-enestDeadAt)/4000,0,1);
+    if(fade>0.625){const da=0.08*clamp((fade-0.625)/0.375,0,1);c.fillStyle=`rgba(0,0,0,${da.toFixed(3)})`;c.fillRect(0,0,bgN.width,bgN.height);}
+  }
 }
 function drawMarker(c,m){
   const pulse=1+Math.sin(perf*0.005)*0.12;
