@@ -244,7 +244,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.83（审查修复：建筑存档坐标+地表堆美化+堆缩身+石堆去发光）｜ v5.84（🏥 治疗塔上线——蚂蚁+建筑回血后勤塔｜延爆跨层误伤修复）｜ v5.85（建筑完工满血修复——「刚造出来就是残血」真凶=ramp 公式括号错）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.84（🏥 治疗塔上线——蚂蚁+建筑回血后勤塔｜延爆跨层误伤修复）｜ v5.85（建筑完工满血修复——「刚造出来就是残血」真凶=ramp 公式括号错）｜ v5.86（巨兽来访全程可对账——预告/到场/离场全带序号）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -313,8 +313,8 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.85"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
-// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线（backlog 战神点名三拍板：蚂蚁+建筑｜30食20石/260/上限2｜强度 4+2 [PH]）+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶，v5.79 起所有建筑完工只到 10~34%）+爆桶引信 fuse 入档
+const GAME_VERSION="v5.86"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
+// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶）+爆桶引信 fuse 入档→v5.86 巨兽来访全程可对账（预告带序号+到场注明远角+HUD 注明地表+离场带序号——「第二次说第三次」=漏看到的到场也占号，探针实证计数无误）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -2205,7 +2205,7 @@ function scheduleTitan(){
   if(titanAnnounced||waveNo<CONFIG.TITAN_WAVE_MIN)return;
   if(waveNo-titanLastWave<CONFIG.TITAN_REWAVE)return; // v5.14：退场后隔 TITAN_REWAVE 波再临（战神「一局可以多出现几次」）
   titanAnnounced=true;titanTimer=CONFIG.TITAN_DELAY;
-  toast("📢 远处传来低鸣……巨兽正在逼近（"+CONFIG.TITAN_DELAY+"s 后抵达地表）");
+  toast("📢 远处传来低鸣……第 "+(titanCount+1)+" 只巨兽正在逼近（"+CONFIG.TITAN_DELAY+"s 后抵达地表）"); // v5.86 预告带序号（战神反馈「第二次出现说第三次」=曾有到场被漏看——编号提前到预告即可全程对账）
 }
 function spawnTitan(){
   dexSee("titan"); // v5.69 图鉴：巨兽
@@ -2220,7 +2220,7 @@ function spawnTitan(){
   titan={kind:"titan",x:edge.x,y:edge.y,ang:0,phase:0,cd:0,atk:CONFIG.TITAN_ATK,hp,maxhp:hp,
     eatT:0,alive:true,lifeT:CONFIG.TITAN_LEAVE,layer:L_OVER,aoeT:0,spawn:{x:edge.x,y:edge.y},mode:"guard",wt:0};
   pushTrack(titan,L_OVER,"🐸","#ff5a4e",1e9); // v5.22：全局追踪标（远角也一眼可见——「根本看不到」根因之一）
-  toast("🐸 巨兽现身（第 "+titanCount+" 次"+(titanCount>1?"，体型更大":"")+"）！追踪标已标记它的位置");
+  toast("🐸 巨兽现身（第 "+titanCount+" 次"+(titanCount>1?"，体型更大":"")+"）！在地表远角——追踪标已标记它的位置"); // v5.86 注明出生位置（对角远角=「根本看不到」老反馈的最后一环）
 }
 function stepTitan(p,dt){
   if(!p.alive)return;
@@ -2228,7 +2228,7 @@ function stepTitan(p,dt){
   p.lifeT-=dt;
   if(p.lifeT<=0){ // 防死局：超时离场
     p.alive=false;titan=null;titanAnnounced=false;titanLastWave=waveNo; // v5.14：退场不锁死——隔 TITAN_REWAVE 波再临
-    toast("巨兽饱食而去（它记住了这里）");return;
+    toast("巨兽饱食而去（第 "+titanCount+" 次来访结束——它记住了这里）");return; // v5.86 离场带序号（来访全程可对账）
   }
   p.phase=(p.phase||0)+dt*6;p.cd=Math.max(0,p.cd-dt);p.aoeT=Math.max(0,p.aoeT-dt);
   if(p.eatT>0){ // 吞食爆发窗：站定，受伤 ×3（TITAN_VULN 在受击结算处）
@@ -4806,7 +4806,7 @@ function updateHUD(dt){
     `<span style="opacity:.5">${GAME_VERSION}</span> ｜ 用时 <b>${(simTime/60|0)}:${String(simTime%60|0).padStart(2,"0")}</b> ｜ ${worldTier?"🌏世界 "+(worldTier+1)+" ｜ ":""}${view===L_UNDER?"地下":view===L_ENEST?"🔍敌巢内":view===L_LAB?"🔬实验室":"地表"} ｜ 当前 ${groups[curGroup].name}·${({forage:"采集",combat:"战斗",both:"兼顾"})[groups[curGroup].rule]}`+
     `${queenCd>0?` ｜ <span class="warn">产卵冷却 ${queenCd.toFixed(0)}s</span>`:""}`+
     `${stock<=0.001?` ｜ <span class="warn">⚠ 断粮</span>`:""}${stock>=capNow()?` ｜ <span class="warn">满仓·建粮仓扩容</span>`:""}`+
-    `${titan&&titan.alive?` ｜ <span class="warn">🐸 巨兽在场${titan.eatT>0?"·进食窗口！":""}</span>`:""}`+
+    `${titan&&titan.alive?` ｜ <span class="warn">🐸 巨兽在地表游荡${titan.eatT>0?"·进食窗口！":""}</span>`:""}`+ // v5.86 注明在地表（地下玩家抬头即知去哪找）
     `${queen&&queen.hp<queen.maxhp*0.5?` ｜ <span class="warn">⚠ 蚁后受击 ${Math.ceil(queen.hp)}/${queen.maxhp}</span>`:""}`+
     `${challenge.phase==="active"||challenge.phase==="done"?` ｜ <span style="color:#ff9a7e">⚔ 挑战：残敌 ${Math.max(0,chalAliveLeft()+challenge.batchesLeft*(CONFIG.CHAL_SOLDIER+CONFIG.CHAL_WORKER+1))}</span>`:""}`; // v5.38 审查 P1-3：挑战残敌并入普通 HUD（原只在 devMode 的 devhud——玩家看不到挑战进度，违反 M7 §1.3）
   if(devMode){
