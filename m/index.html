@@ -1712,6 +1712,7 @@ function killQueen(killer){ // M7 灭后链（任务单 v1.1 §1.2）：全灭+�
     pushAlert(nestB.door.x,nestB.door.y,L_OVER,"⚠","#b08ad0",6);
     return;
   }
+  if(worldTier+1>=CONFIG.WORLD_MAX&&nestB&&nestB.state==="active"){nestB.state="dead";achieve("nestBDown");} // v5.92 B 蚁后陨落=终局霸主+紫晶战利品
   // M7-2 挑战邀请：灭后 10s 弹窗（任务单原话「敌方蚂蚁死后再过一会给我发一个弹窗」）
   if(LEVEL.id==="free"){challenge={phase:"offering",offerT:CONFIG.CHAL_DELAY,batchesLeft:0,batchT:0,total:0,killed:0};}
 }
@@ -1720,7 +1721,7 @@ function activateNestB(){
   nestB.state="active";
   enestPal="B";dirtyEnest=true;
   genEnemyNest(mulberry32(derSeed(baseSeed,CONFIG.NESTB_SEED)));
-  dexSee("nestBQueen");achieve("nestBDown");
+  dexSee("nestBQueen"); // v5.92 修正：终局霸主成就改在蚁后陨落时达成
   enemyNest={x:nestB.door.x,y:nestB.door.y,food:0,hatchT:0,dead:false};
   enemyDoor={x:nestB.door.x,y:nestB.door.y};
   waveTimer=DIFF.wave*STRAT.firstWaveMul; // Q7：首轮波次缓冲
@@ -5202,6 +5203,12 @@ function renderEnest(c){ // M7 敌巢内部视图（48×36 独立坐标系）
     else drawAntBody(c,a,"#221812","#d98e2b",GRING[a.group],sc);
     if(a.caste==="medic"&&a.carryAnt){c.fillStyle="#ffd9a0";c.font="8px sans-serif";c.textAlign="center";c.fillText("抬",a.x*CONFIG.TILE,a.y*CONFIG.TILE+14);}
   }
+  if(nestB&&nestB.state==="dead"){ // v5.92 紫晶战利品：暮紫蚁后陨落处紫晶簇（派生自状态=读档天然还原）
+    const cx=(eNEST.x+0.5)*CONFIG.TILE,cy=(eNEST.y+0.5)*CONFIG.TILE;
+    c.fillStyle="rgba(176,138,232,.9)";
+    for(const [ox,oy,h] of [[-10,4,16],[0,0,22],[10,5,12]]){c.beginPath();c.moveTo(cx+ox-4,cy+oy);c.lineTo(cx+ox,cy+oy-h);c.lineTo(cx+ox+4,cy+oy);c.closePath();c.fill();}
+    c.fillStyle="rgba(232,200,255,.5)";c.beginPath();c.moveTo(cx-1,cy-2);c.lineTo(cx,cy-20);c.lineTo(cx+1,cy-2);c.closePath();c.fill();
+  }
   // 内部入口标识（回到地表的门口）
   c.fillStyle="rgba(140,200,255,.7)";c.beginPath();c.ellipse((eENT.x+0.5)*CONFIG.TILE,(eENT.y+0.5)*CONFIG.TILE,8,5,0,0,7);c.fill();
   c.fillStyle="#a8c8e8";c.font="9px sans-serif";c.textAlign="center";
@@ -6199,6 +6206,11 @@ function gmSpawn(c){ // 执行管理台指令（v5.28 扩容：敌蚁=边缘进�
       for(let i=0;i<n;i++){const aa=addAnt(NEST.x+(rng()*4-2),NEST.y+(rng()*2-1),cs,(rng()*4|0),L_UNDER);aa.free=1;} // v5.42 空投不占人口；v5.69 4 队
       pushAlert(NEST.x,NEST.y,L_UNDER,"🐜","#8fc255",4);sfx("hatch");
       toast("📡 管理员空投增援："+CN[cs]+" ×"+n+"（已在蚁后室）");
+    }else if(c.kind==="nestb"){ // v5.92 强制激活暮紫巢（调试+演出——任务单建议 2）
+      if(worldTier+1<CONFIG.WORLD_MAX||!nestB){ackToast("📡 强制激活被拒——仅限世界 2 自由局");return;}
+      if(nestB.state!=="dormant"){ackToast("📡 暮紫巢已"+(nestB.state==="active"?"激活":"进入终局"));return;}
+      ackToast("📡 管理员强制唤醒暮紫巢！");
+      activateNestB();
     }else if(c.kind==="heal"){ // v5.29 全军满血（v5.49 修：蚁后原先治不到——一并满血）
       let n=0;for(const a of ants){if(a.hp<a.maxhp){a.hp=a.maxhp;n++;}}
       if(queen&&queen.hp<queen.maxhp){queen.hp=queen.maxhp;n++;}
