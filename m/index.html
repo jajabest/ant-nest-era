@@ -244,7 +244,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.85（建筑完工满血修复——「刚造出来就是残血」真凶=ramp 公式括号错）｜ v5.86（巨兽来访全程可对账——预告/到场/离场全带序号）｜ v5.87（🩸 敌巢美化·活肉巢穴——阴森肉壁/静脉/卵囊/圣殿+巢死灯灭｜搬石视觉分流）｜ v5.88（🔬 实验室 v2——五行共鸣/实验课题/突变样本）｜ v5.89（🔬 实验室 v2 第二批——精染/染粮仓/深层样本区）｜ v5.90（🌾 食物/石堆回满 180 秒——解耦昼夜周期）｜ v5.91（审查落地——精染文案修正+旧文案监视清单入 syntax_test）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.85（建筑完工满血修复——「刚造出来就是残血」真凶=ramp 公式括号错）｜ v5.86（巨兽来访全程可对账——预告/到场/离场全带序号）｜ v5.87（🩸 敌巢美化·活肉巢穴——阴森肉壁/静脉/卵囊/圣殿+巢死灯灭｜搬石视觉分流）｜ v5.88（🔬 实验室 v2——五行共鸣/实验课题/突变样本）｜ v5.89（🔬 实验室 v2 第二批——精染/染粮仓/深层样本区）｜ v5.90（🌾 食物/石堆回满 180 秒——解耦昼夜周期）｜ v5.91（审查落地——精染文案修正+旧文案监视清单）｜ v5.92（🌍 世界封顶两界+世界 2 暮紫巢——双巢蛰伏轮回/终局结算）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -313,8 +313,8 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.91"; // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
-// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶）+爆桶引信 fuse 入档→v5.86 巨兽来访全程可对账（预告带序号+到场注明远角+HUD 注明地表+离场带序号——「第二次说第三次」=漏看到的到场也占号，探针实证计数无误）→v5.87 🩸敌巢美化·活肉巢穴（任务单 v2 拍板：墙体四层工艺/静脉网络/卵囊分龄/产卵圣殿六件套/三级脉动+四类粒子/光影 vignette/D3 巢死灯灭三段演出——**几何零改动**=eZones 护栏+enest_decor_test 结构断言；直绘 0.02ms/烘焙 0.8ms 远低于预算）+搬石视觉分流（carryStone=棱角石屑——「拿着的东西还是食物样子」战神反馈）→v5.88 🔬 实验室 v2 首批（任务单 Q1-①拍板：**P1 五行共鸣**（相生邻接+10%封顶2/单向/拆格迁移读档三触发重算/statOf 等六出口乘区/格角共鸣点+面板预览/成就生生不息）+**P4 实验课题**（每昼夜 1 课题/八条检测器全被动观察/🍯2 奖励/面板课题卡+历史）+**P5 突变**（8% 纯正面/独立种子流 9999+mutSeq 防S-L/✦格角+图鉴突变页）；存档白名单扩 ee/ms/q/qh/qd；labv2_test 15 断言实抓 questTick 空指针即修）→v5.89 🔬 实验室 v2 第二批（战神「剩下的所有都做」）：**P3 精染**（已染格+异属性=600s 附加副属性效果减半——labEff2 弱化出口（首版 def*0.5=负增强真 bug labv2_test 实抓即修）/双徽章/「单格 1 属性」拍板扩展已批）+**P2 染粮仓**（木仓容量+40/水仓回满日渗粮+20/染色标记+存读档传送随迁）+**P6 深层样本区**（染满 4 格解锁/面板深层开关/深层染色 +15%=resOf 统一接入/室内深层台视觉——deviation：保 24×18 不动 labFinal 美术，玩法等价已登记）；lab_test 语义适配（精染取代拒重染）+labv2_test 24 断言全过→v5.90 🌾 食物/石堆回满 180 秒（战神拍板「改成180秒」——回满间隔从昼夜周期解耦：FOOD_RESET_DAYS 天数制废止改 FOOD_RESET_SECS 秒制，阈值 foodResetNext 入档+传送随迁+老档 dayT 推导兜底+旧字段弃用；水仓渗粮随回满节奏；全文案 1 天→3 分钟；food_reset_test 重写 14 断言全过——间隔精确 180s 无漂移）→v5.91 审查落地（《实验室专项-v5.89.md》外部审查逐条核实）：①面板旧文案「已染格需先拆建换属性」→「已染格：选不同属性=精染加副属性·600s；已精染格需先拆」（审查问题 1 属实——v5.89 加精染漏改标题文案）；②**旧文案监视清单**入 syntax_test（审查建议 3 制度化——5 条在册：需先拆建换属性/回满日渗粮/1 天回满/3 天回满/每 1 天自动长回满，历史注释行过滤；**顺手修两枚 syntax_test 暗雷**：副标题同步正则首匹配抓错元素+FAIL 不进退出码=自 v5.77 起一直假绿）；③举一反三扫出同款漏网 ×3（染仓 toast ×2/注释 ×1——「回满日渗粮/1 天回满」旧口径）全部修正；④审查 6 组探针复跑全过零报错
+const GAME_VERSION="v5.92"; // 世界封顶两界+世界 2 暮紫巢（双巢蛰伏复用式） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
+// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶）+爆桶引信 fuse 入档→v5.86 巨兽来访全程可对账（预告带序号+到场注明远角+HUD 注明地表+离场带序号——「第二次说第三次」=漏看到的到场也占号，探针实证计数无误）→v5.87 🩸敌巢美化·活肉巢穴（任务单 v2 拍板：墙体四层工艺/静脉网络/卵囊分龄/产卵圣殿六件套/三级脉动+四类粒子/光影 vignette/D3 巢死灯灭三段演出——**几何零改动**=eZones 护栏+enest_decor_test 结构断言；直绘 0.02ms/烘焙 0.8ms 远低于预算）+搬石视觉分流（carryStone=棱角石屑——「拿着的东西还是食物样子」战神反馈）→v5.88 🔬 实验室 v2 首批（任务单 Q1-①拍板：**P1 五行共鸣**（相生邻接+10%封顶2/单向/拆格迁移读档三触发重算/statOf 等六出口乘区/格角共鸣点+面板预览/成就生生不息）+**P4 实验课题**（每昼夜 1 课题/八条检测器全被动观察/🍯2 奖励/面板课题卡+历史）+**P5 突变**（8% 纯正面/独立种子流 9999+mutSeq 防S-L/✦格角+图鉴突变页）；存档白名单扩 ee/ms/q/qh/qd；labv2_test 15 断言实抓 questTick 空指针即修）→v5.89 🔬 实验室 v2 第二批（战神「剩下的所有都做」）：**P3 精染**（已染格+异属性=600s 附加副属性效果减半——labEff2 弱化出口（首版 def*0.5=负增强真 bug labv2_test 实抓即修）/双徽章/「单格 1 属性」拍板扩展已批）+**P2 染粮仓**（木仓容量+40/水仓回满日渗粮+20/染色标记+存读档传送随迁）+**P6 深层样本区**（染满 4 格解锁/面板深层开关/深层染色 +15%=resOf 统一接入/室内深层台视觉——deviation：保 24×18 不动 labFinal 美术，玩法等价已登记）；lab_test 语义适配（精染取代拒重染）+labv2_test 24 断言全过→v5.90 🌾 食物/石堆回满 180 秒（战神拍板「改成180秒」——回满间隔从昼夜周期解耦：FOOD_RESET_DAYS 天数制废止改 FOOD_RESET_SECS 秒制，阈值 foodResetNext 入档+传送随迁+老档 dayT 推导兜底+旧字段弃用；水仓渗粮随回满节奏；全文案 1 天→3 分钟；food_reset_test 重写 14 断言全过——间隔精确 180s 无漂移）→v5.91 审查落地（《实验室专项-v5.89.md》外部审查逐条核实）：①面板旧文案「已染格需先拆建换属性」→「已染格：选不同属性=精染加副属性·600s；已精染格需先拆」（审查问题 1 属实——v5.89 加精染漏改标题文案）；②**旧文案监视清单**入 syntax_test（审查建议 3 制度化——5 条在册：需先拆建换属性/回满日渗粮/1 天回满/3 天回满/每 1 天自动长回满，历史注释行过滤；**顺手修两枚 syntax_test 暗雷**：副标题同步正则首匹配抓错元素+FAIL 不进退出码=自 v5.77 起一直假绿）；③举一反三扫出同款漏网 ×3（染仓 toast ×2/注释 ×1——「回满日渗粮/1 天回满」旧口径）全部修正；④审查 6 组探针复跑全过零报错→v5.92 🌍 世界封顶两界+世界 2 暮紫巢（任务单 v1.1 战神拍板：地下沿用现公式 128×88/地表不动；双巢=巢 A 强化版照旧+巢 B 蛰伏复用式——A 灭→90s 预告→B 实体化（独立种子流 1212+整巢色相偏转紫板）/波次轮回恢复/灭 B 蚁后→挑战→通关结算浮层「👑 蚁巢纪元·终局」+沙盒继续；传送卫兵+GM 拒收+老高维档 clamp；成就终局霸主/一统天下+图鉴终局组）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -524,6 +524,7 @@ const CONFIG = {
 
   // 昼夜（[PH] §5 各 4 分钟）
   DAY_LEN: 240, NIGHT_LEN: 240,
+  WORLD_MAX:2, NESTB_SEED:1212, NESTB_WAKE_T:90,     // v5.92 世界封顶两界+暮紫巢（种子流 1212 已核不冲突）/激活预告 90s [PH]
   FOOD_RESET_SECS: 180,         // v5.90 战神拍板「改成 180 秒」：回满间隔从昼夜周期解耦为固定 180 游戏秒（历史：v5.65 拍 3 天→v5.80 改 1 天=480s≈8 分钟→本版 180s；地下源（浅/深）+石堆恢复满储量，王浆节点/地表源不动；0=禁用）[PH]
   NIGHT_RETURN_P: 0.25,         // [PH] 夜间地表采集蚁折返概率/s（M2-7 自动收缩）
   // 入口
@@ -724,6 +725,19 @@ function genSurface(){
     if(inSur(x,y)&&sTile[sgi(x,y)]===S_GRASS){const d=dist2(x,y,enemyNest.x,enemyNest.y);if(d>4&&d<dd){dd=d;door={x,y};}}
   }
   enemyDoor=door||{x:enemyNest.x+2,y:enemyNest.y+2};
+  if(LEVEL.id==="free"&&worldTier+1>=CONFIG.WORLD_MAX){ // v5.92 世界 2：第二土丘 doorB（独立种子流——不插主流防重排）
+    const br=mulberry32(derSeed(baseSeed,CONFIG.NESTB_SEED));
+    let bd=null;
+    for(let t2=0;t2<220&&!bd;t2++){
+      const bx=2+(br()*(SGW-4)|0),by=2+(br()*(SGH-4)|0);
+      if(sTile[sgi(bx,by)]!==S_GRASS)continue;
+      if(dist2(bx,by,enemyDoor.x,enemyDoor.y)<1600)continue;
+      const h0=holes[0];if(h0&&dist2(bx,by,h0.sx,h0.sy)<900)continue;
+      if(!sWalk(bx-1,by)||!sWalk(bx+1,by)||!sWalk(bx,by-1)||!sWalk(bx,by+1))continue;
+      bd={x:bx,y:by};
+    }
+    nestB={state:"dormant",door:bd||{x:clamp(enemyDoor.x+40,2,SGW-3),y:clamp(enemyDoor.y+20,2,SGH-3)},wakeT:0};
+  }
   // v5.71 白蚁冢（C1 甲拍板）：中远处 32-50 格——特殊敌人实体（静止可围攻靶；resumeFrom 用存档 enemies 覆盖=已毁冢读档后不复活）
   if(LEVEL.id==="ch3"&&!(LEVEL.caps&&LEVEL.caps.termite===false)){
     for(let t10=0;t10<60;t10++){
@@ -873,11 +887,12 @@ function syncBldBtns(){ // v5.80 余量角标（设计稿 §5 承诺：按钮显
     const sm=el.querySelector("small");if(sm)sm.textContent=sm.dataset.base+"〔余 "+left+"〕";
   }
 }
-function genEnemyNest(){ // M7 内视图地图：入口厅(顶)→蜿蜒通道→育婴环→蚁后室(底)；种子派生（同 seed 同布局——存档重放一致）
+function genEnemyNest(rngSrc_){ // M7 内视图地图：入口厅(顶)→蜿蜒通道→育婴环→蚁后室(底)；v5.92 参数化 rng 源（A=主流/B=独立流 1212——局中实体化主流位置不确定）
   dexSee("equeen"); // v5.69 图鉴：敌方蚁后
   eTile.fill(T_SOIL);
   for(let y=0;y<EH;y++)for(let x=0;x<EW;x++)if(x<1||y<1||x>=EW-1||y>=EH-1)eTile[giE(x,y)]=T_ROCK;
   const carve=(cx,cy,rx,ry)=>{for(let y=-ry;y<=ry;y++)for(let x=-rx;x<=rx;x++){const nx=cx+x,ny=cy+y;if(nx>0&&ny>0&&nx<EW-1&&ny<EH-1)eTile[giE(nx,ny)]=T_AIR;}};
+  const rngSrc=rngSrc_||rng; // v5.92 参数化（A 缺省=主流，行为不变）
   eENT={x:EW>>1,y:3};eNEST={x:EW>>1,y:EH-7};
   carve(eENT.x,eENT.y,4,3); // 入口厅（v5.47 战神「挖开区域改大一些」：7×5→9×7 [PH]）
   let cx=eENT.x;
@@ -885,7 +900,7 @@ function genEnemyNest(){ // M7 内视图地图：入口厅(顶)→蜿蜒通道�
   for(let y=eENT.y;y<eNEST.y-7;y+=2){ // 蜿蜒竖通道（v5.47：1 宽→2 宽+错位腔 2×2，保证连通）
     carve(cx,y,2,1);carve(cx,y+1,2,1);
     eZones.path.push({x:cx,y});
-    if(rng()<0.45&&cx>5&&cx<EW-6){const ncx=cx+(rng()<0.5?-2:2);carve(Math.min(cx,ncx)+1,y+1,1,1);cx=ncx;carve(cx,y+1,2,2);} // v5.53 审查 P2：漂移补中间格桥（±2 错位原仅斜角接触=4 邻接断连小概率致敌后不可达）
+    if(rngSrc()<0.45&&cx>5&&cx<EW-6){const ncx=cx+(rngSrc()<0.5?-2:2);carve(Math.min(cx,ncx)+1,y+1,1,1);cx=ncx;carve(cx,y+1,2,2);} // v5.53 审查 P2：漂移补中间格桥（±2 错位原仅斜角接触=4 邻接断连小概率致敌后不可达）
   }
   eZones.mid={x:cx,y:eNEST.y-7,w:7,h:5};
   carve(cx,eNEST.y-7,3,2);       // 中转腔（5×5→7×5）
@@ -896,7 +911,7 @@ function genEnemyNest(){ // M7 内视图地图：入口厅(顶)→蜿蜒通道�
     hp:Math.round(CONFIG.EQUEEN2_HP*qk),maxhp:Math.round(CONFIG.EQUEEN2_HP*qk),atk:CONFIG.EQUEEN2_ATK,cdMax:CONFIG.EQUEEN2_CD};
   eBroods=[];
   for(let i=0;i<CONFIG.EGUARD_INIT;i++){ // 初始敌卵散布育婴环
-    eBroods.push({x:eNEST.x+(rng()*6-3|0)+0.5,y:eNEST.y-11+(rng()*3|0)+0.5,timer:CONFIG.EGUARD_T*(0.5+rng())});
+    eBroods.push({x:eNEST.x+(rngSrc()*6-3|0)+0.5,y:eNEST.y-11+(rngSrc()*3|0)+0.5,timer:CONFIG.EGUARD_T*(0.5+rngSrc())});
   }
   dirtyEnest=true;
 }
@@ -1690,8 +1705,32 @@ function killQueen(killer){ // M7 灭后链（任务单 v1.1 §1.2）：全灭+�
   for(const a of ants)if(a.layer===L_ENEST){a.layer=L_OVER;a.x=enemyDoor.x+0.5;a.y=enemyDoor.y+0.5;a.state="idle";a.timer=0;a.tgt=null;a.detour=null;}
   for(let i=markers.length-1;i>=0;i--)if(markers[i].layer===L_ENEST||(markers[i].layer===L_OVER&&dist2(markers[i].x,markers[i].y,enemyDoor.x+0.5,enemyDoor.y+0.5)<2.25))markers.splice(i,1);
   syncViewBtn();
+  // v5.92 双巢：世界 2 且 B 蛰伏 → A 之死不弹挑战/不传送，改为唤醒暮紫巢（任务单 Q6：90s 预告）
+  if(LEVEL.id==="free"&&worldTier+1>=CONFIG.WORLD_MAX&&nestB&&nestB.state==="dormant"){
+    nestB.state="waking";nestB.wakeT=CONFIG.NESTB_WAKE_T;
+    toast("📢 大地深处传来另一阵低鸣——暮紫巢醒了（"+CONFIG.NESTB_WAKE_T+"s 后激活）");sfx("roar");
+    pushAlert(nestB.door.x,nestB.door.y,L_OVER,"⚠","#b08ad0",6);
+    return;
+  }
   // M7-2 挑战邀请：灭后 10s 弹窗（任务单原话「敌方蚂蚁死后再过一会给我发一个弹窗」）
   if(LEVEL.id==="free"){challenge={phase:"offering",offerT:CONFIG.CHAL_DELAY,batchesLeft:0,batchT:0,total:0,killed:0};}
+}
+// v5.92 双巢：B 实体化（独立种子流 1212+紫色板+指针切换+波次轮回恢复——任务单 §3.2）
+function activateNestB(){
+  nestB.state="active";
+  enestPal="B";dirtyEnest=true;
+  genEnemyNest(mulberry32(derSeed(baseSeed,CONFIG.NESTB_SEED)));
+  dexSee("nestBQueen");achieve("nestBDown");
+  enemyNest={x:nestB.door.x,y:nestB.door.y,food:0,hatchT:0,dead:false};
+  enemyDoor={x:nestB.door.x,y:nestB.door.y};
+  waveTimer=DIFF.wave*STRAT.firstWaveMul; // Q7：首轮波次缓冲
+  toast("⚡ 暮紫巢激活——新的攻打轮回开始！");sfx("alarm");
+  pushAlert(enemyDoor.x,enemyDoor.y,L_OVER,"⚡","#b08ad0",6);
+}
+function nestBTick(dt){ // v5.92 预告倒计时（挂 update）
+  if(!nestB||nestB.state!=="waking")return;
+  nestB.wakeT-=dt;
+  if(nestB.wakeT<=0)activateNestB();
 }
 function onScreen(x,y,margin){ // v5.62 战神「蚂蚁一多控制不了」：视口剔除（屏幕外实体跳过绘制——大蚁群帧率与跟手性核心优化）
   const cm=cam(),px=x*CONFIG.TILE,py=y*CONFIG.TILE,hw=innerWidth/2/cm.z+margin,hh=innerHeight/2/cm.z+margin;
@@ -2281,7 +2320,23 @@ function startChallenge(){ // 接受挑战（首接=5 股；「重新集结」=�
   toast("⚔ 挑战开始——敌军正在集结，分批进犯！");
   sfx("alarm");
 }
-function startTransfer(){ // M7-3 挑战成功→传送新世界（Q4 尺寸变大；回植细则=任务单 v1.1 §1.4 修正③）
+function endgameSequence(){ // v5.92 世界封顶终局（Q8）：结算浮层+沙盒继续（双巢全灭=和平王国）
+  const old=document.getElementById("endPanel");if(old)old.remove();
+  const d=document.createElement("div");d.id="endPanel";
+  d.innerHTML="<div style='position:fixed;inset:0;background:rgba(6,4,10,.88);z-index:70;display:flex;align-items:center;justify-content:center' onclick='if(event.target===this)this.remove()'>"+
+    "<div style='width:min(560px,92vw);background:#1c1410;border:2px solid #b08ad0;border-radius:16px;padding:22px 26px;color:#e8d9b8;text-align:center'>"+
+    "<div style='font-size:24px;color:#ffd9a0;font-weight:700;letter-spacing:2px'>👑 蚁巢纪元 · 终局</div>"+
+    "<div style='margin:10px 0;color:#b9a082'>双巢尽灭——世界 2 已是您的王国</div>"+
+    "<div style='display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0'>"+
+    "<span class='badge'>用时 "+(simTime/60|0)+" 分钟</span><span class='badge'>歼敌 "+kills+"</span><span class='badge'>采集 "+Math.floor(collected+collectedS)+"</span><span class='badge'>成就 "+Object.keys(meta.ach).filter(k=>ACH_CN[k]).length+"/"+ACHS.length+"</span><span class='badge'>世界 2 昼夜 "+Math.floor(dayT/(CONFIG.DAY_LEN+CONFIG.NIGHT_LEN))+"</span></div>"+
+    "<button class='btn primary' style='min-width:220px;min-height:44px' id='endClose'>继续经营世界 2</button>"+
+    "</div></div>";
+  document.body.appendChild(d);
+  d.querySelector("#endClose").addEventListener("click",()=>d.remove()); // v5.92 引号嵌套规避：id+绑定
+  window.__worldEnd=1;achieve("worldEnd");dexSee("world2End");sfx("win");
+}
+function startTransfer(){ // M7-3 挑战成功→传送新世界
+  if(worldTier+1>=CONFIG.WORLD_MAX){endgameSequence();return;} // v5.92 世界封顶：世界 2 通关=终局结算（无世界 3）
   const carry={
     stock:Math.floor(stock), // v5.43 审查 P0-2：食物随迁徙走（原写死不带——灭后缴获 1000 在迁徙瞬间蒸发）
     ants:ants.map(a=>({c:a.caste,g:a.group})), // 满血回植（Q10 默认）+兵籍清空（homeTi 跨世界无效——防替补链断裂；M7-3 拍板细则维持）
@@ -3532,6 +3587,7 @@ function toolAt(wx,wy){ // 当前视图层的格坐标执行工具
       if(nearO>=0){markers.splice(nearO,1);toast(groups[curGroup].name+" 信号已取消");sfx("ui");return;}
       for(let i=markers.length-1;i>=0;i--)if(markers[i].group===curGroup)markers.splice(i,1);
     markers.push({x:tx+0.5,y:ty+0.5,layer:L_OVER,group:curGroup});sfx("mark");toast(groups[curGroup].name+" 采集标记（地表）");
+    if(nestB&&nestB.state==="dormant"&&dist2(tx+0.5,ty+0.5,nestB.door.x+0.5,nestB.door.y+0.5)<9&&!window.__nbToast){window.__nbToast=1;toast("紫色土丘的巢还在蛰伏——先解决赤岩巢，它们才会醒");} // v5.92 B 门一次性提示
     }else if(tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge"||tool==="bmedtower"){ // v5.79/80 防御建筑放置（校验六条在 placeBuilding）；v5.84 +治疗塔
       placeBuilding(tool.slice(1),tx,ty);
     }else if(tool==="demolish"){
@@ -4014,6 +4070,9 @@ let eNEST={x:EW>>1,y:EH-7};   // 敌方蚁后室中心（生成时微调）
 let eENT={x:EW>>1,y:3};       // 内部入口（顶部入口厅）
 let eZones=null;              // v5.87 敌巢分区记录（渲染装饰用——纯数据派生自 carve 参数，几何零改动；enest_decor_test 断言尺寸不变）
 let enemyDoor={x:0,y:0};      // 地表门口（土丘旁，genSurface 派生）
+let nestB=null;               // v5.92 世界 2 暮紫巢：{state:dormant|waking|active|dead,door,wakeT}（蛰伏复用式——激活前仅地表形态零开销；任务单 v1.1）
+const ENEST_PAL={A:{w:["#451a15","#3d1611","#4d1e18"],wr:"rgba(44,15,11,.75)",v:"#5e221a",vc:"rgba(110,40,32,.55)",vn:"#7e3226",air:"#0f0a07",pit:"#0b0705",moss:"rgba(138,106,46,.3)",wet:"rgba(200,90,70,.13)",rock:"#241417",rc:"rgba(160,160,180,.10)",vpul:"138,50,38",glow:"255,122,78"},B:{w:["#2a1030","#22102a","#301436"],wr:"rgba(30,10,40,.75)",v:"#4a2060",vc:"rgba(110,50,96,.55)",vn:"#5e2a72",air:"#0d0714",pit:"#0a0510",moss:"rgba(150,110,200,.3)",wet:"rgba(180,120,220,.13)",rock:"#1c1424",rc:"rgba(140,130,180,.10)",vpul:"94,42,114",glow:"176,138,208"}};
+let enestPal="A";             // 敌巢内视图色板（A=赤岩红肉 v5.87/B=暮紫 v5.92）
 let enemyQueen=null;          // 敌方蚁后实体（任务单 v1.1：灭巢=杀此体）
 let eBroods=[];               // 内部敌卵（孵化成近卫）
 let dirtyEnest=true;
@@ -5186,7 +5245,8 @@ function updateHUD(dt){
     `<span style="opacity:.5">${GAME_VERSION}</span> ｜ 用时 <b>${(simTime/60|0)}:${String(simTime%60|0).padStart(2,"0")}</b> ｜ ${worldTier?"🌏世界 "+(worldTier+1)+" ｜ ":""}${view===L_UNDER?"地下":view===L_ENEST?"🔍敌巢内":view===L_LAB?"🔬实验室":"地表"} ｜ 当前 ${groups[curGroup].name}·${({forage:"采集",combat:"战斗",both:"兼顾"})[groups[curGroup].rule]}`+
     `${queenCd>0?` ｜ <span class="warn">产卵冷却 ${queenCd.toFixed(0)}s</span>`:""}`+
     `${stock<=0.001?` ｜ <span class="warn">⚠ 断粮</span>`:""}${stock>=capNow()?` ｜ <span class="warn">满仓·建粮仓扩容</span>`:""}`+
-    `${titan&&titan.alive?` ｜ <span class="warn">🐸 巨兽在地表游荡${titan.eatT>0?"·进食窗口！":""}</span>`:""}`+ // v5.86 注明在地表（地下玩家抬头即知去哪找）
+    `${titan&&titan.alive?` ｜ <span class="warn">🐸 巨兽在地表游荡${titan.eatT>0?"·进食窗口！":""}</span>`:""}`+
+    `${nestB&&worldTier+1>=CONFIG.WORLD_MAX?` ｜ <span style="color:#d0b0ff">暮紫巢 ${nestB.state==="dormant"?"🌙蛰伏":nestB.state==="waking"?"⚡"+Math.ceil(nestB.wakeT)+"s 后激活":nestB.state==="active"?"⚡活跃"+(enemyQueen?"（蚁后 "+Math.ceil(enemyQueen.hp)+"）":""):"☠已灭"}</span>`:""}`+ // v5.86 注明在地表（地下玩家抬头即知去哪找）
     `${queen&&queen.hp<queen.maxhp*0.5?` ｜ <span class="warn">⚠ 蚁后受击 ${Math.ceil(queen.hp)}/${queen.maxhp}</span>`:""}`+
     `${challenge.phase==="active"||challenge.phase==="done"?` ｜ <span style="color:#ff9a7e">⚔ 挑战：残敌 ${Math.max(0,chalAliveLeft()+challenge.batchesLeft*(CONFIG.CHAL_SOLDIER+CONFIG.CHAL_WORKER+1))}</span>`:""}`; // v5.38 审查 P1-3：挑战残敌并入普通 HUD（原只在 devMode 的 devhud——玩家看不到挑战进度，违反 M7 §1.3）
   if(devMode){
@@ -5224,6 +5284,7 @@ function update(dt){
       for(const p2 of [...predators])if(p2.alive&&p2.layer===b.layer&&dist2(p2.x,p2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){p2.hp-=CONFIG.BOOM_DMG;if(p2.hp<=0)onDeath(p2,{});}
       if(b.layer===L_OVER)for(const bb of [...buildings])if(dist2(bb.x+0.5,bb.y+0.5,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R)damageBuilding(bb,CONFIG.BOOM_DMG); // v5.80 爆炸对建筑同伤（爆蚁炸墙一致性+爆桶链爆）；v5.84 跨层过滤（建筑恒地表——地下爆蚁延爆炸同坐标误伤地表建筑=审查修复）
     }}
+  nestBTick(dt); // v5.92 双巢：暮紫巢预告倒计时
   levelTick(dt); // M5 关卡逻辑（房间清出/掠卵波次/胜负）
   levelEggTick(dt); // M5 被抢卵的拾回
   // M3-3 王浆：存活每半个昼夜天 +1（v1.20 节奏改判：入夜/黎明各结算一次，首枚 4 分钟到账）
@@ -5789,7 +5850,7 @@ function saveGame(){
       kills,peakPop,waveNo,endlessScale,stratKey,queenHp:queen?Math.ceil(queen.hp):0,curGroup,
       queenCd, // v5.38 审查 P2-24：waveTimer 字段删除（v5.25 起读档按 ≥90s 缓冲统一恢复——写了不读的字段只会误导）
       lab:lab.phase!=="idle"?{el:lab.el,ti:lab.ti,t:Math.ceil(lab.t)}:null, // v5.48：进行中/已备好的实验入档（否则读档丢）
-      ms:labMutSeq||0,q:quest?{id:quest.id,prog:quest.prog}:null,qh:questHist,qd:questDay,dp:labDeep?1:0,dpo:labDeepOn?1:0, // v5.88/v5.89：突变序号+课题+深层入档（白名单显式加——v5.83 教训）
+      ms:labMutSeq||0,q:quest?{id:quest.id,prog:quest.prog}:null,qh:questHist,qd:questDay,dp:labDeep?1:0,dpo:labDeepOn?1:0,nb:nestB?{s:nestB.state,x:nestB.door.x,y:nestB.door.y}:null, // v5.88/v5.89/v5.92：突变序号+课题+深层+暮紫巢入档（白名单显式加）
       ants:ants.map(a=>({c:a.caste,g:a.group,hp:Math.round(a.hp),x:+a.x.toFixed(2),y:+a.y.toFixed(2),l:a.layer,ht:a.homeTi,gr:(a.garrison!==undefined&&a.garrison!==null)?a.garrison:-1})), // v5.5：ht=兵籍格（v5.34 被困字段随塌方机制删除）；v5.79 gr=哨塔驻兵格（-1=非驻兵）
       broods:broods.map(b=>({ti:b.ti,s:b.stage,t:+b.timer.toFixed(1),c:b.caste,g:b.group,f:!!b.fast})),
       nurseries:nurseries.map(n=>({ti:n.ti,b:n.bound||null,p:n.pending||0,pc:n.pendingCaste||null,e:n.element||null,ee:n.elElite||null,e2:n.el2||null,dd:n.deep||null})), // v5.5/v5.48/v5.88：兵籍/染色/突变入档；v5.89 P3/P6：副属性+深层入档（白名单显式加——v5.83 教训）
@@ -5918,7 +5979,9 @@ function resumeFrom(d){
   if(d.map){tile.set(rleDec(d.map,tile.length));tileFood.set(rleDec(d.foodU,tileFood.length));tileStone.set(rleDec(d.stoneU,tileStone.length));dirtyMap=true;} // v5.79 tileStone 随图恢复
   ensureLabShaft(); // v5.48：读档地形覆盖后重挖实验井道（initGame 里 carve 的会被 d.map 盖掉——幂等双调）
   if(d.lab&&d.lab.el)lab={phase:"armed",el:d.lab.el,ti:d.lab.ti,t:(d.lab.t!==undefined?d.lab.t:CONFIG.LAB_GRANT_T),ant:null}; // v5.48 实验状态恢复；v5.53 审查 P2：t||300 吞合法 0 改显式判定
-  labMutSeq=d.ms||0;quest=d.q?{id:d.q.id,prog:d.q.prog,_pc:false}:null;questHist.length=0;(d.qh||[]).forEach(x=>questHist.push(x));questDay=(d.qd!==undefined)?d.qd:-1;labDeep=!!d.dp;labDeepOn=!!d.dpo; // v5.88/v5.89：突变序号+课题+深层恢复（缺字段兜底=旧档天然兼容）
+  labMutSeq=d.ms||0;quest=d.q?{id:d.q.id,prog:d.q.prog,_pc:false}:null;questHist.length=0;(d.qh||[]).forEach(x=>questHist.push(x));questDay=(d.qd!==undefined)?d.qd:-1;labDeep=!!d.dp;labDeepOn=!!d.dpo; // v5.88/v5.89
+  nestB=d.nb?{state:d.nb.s,door:{x:d.nb.x,y:d.nb.y},wakeT:0}:null;enestPal=(nestB&&nestB.state!=="dormant")?"B":"A";dirtyEnest=true;
+  if(nestB&&nestB.state!=="dormant"){activateNestB();nestB.wakeT=0;} // v5.92 巢序恢复：B 已激活/预告态读档=以 B 种子重实体化覆盖（waking 简化为即刻激活）
   {const inLab=ants.find(a2=>a2.layer===L_LAB);if(inLab&&lab.phase==="armed"){lab.phase="running";lab.ant=inLab;}} // 井内执行蚁读档接续（引用入档不存——按 layer 重挂）
   if(d.exp&&d.sw===CONFIG.SGW){explored.set(rleDec(d.exp,explored.length));sTileFood.set(rleDec(d.foodS,sTileFood.length));sTileStone.set(rleDec(d.stoneS,sTileStone.length));dirtySur=true;} // v5.79 sTileStone 随图恢复
   if(d.stoneU!==undefined){ // v5.79 石头系统恢复
@@ -6079,6 +6142,7 @@ function gmSpawn(c){ // 执行管理台指令（v5.28 扩容：敌蚁=边缘进�
     }else if(c.kind==="transfer"){ // v5.28 GM 扩容：直接传送新世界（跳层；战役关/挑战进行中拒绝）
       if(LEVEL.id!=="free"){ackToast("📡 传送被拒——仅限自由局");return;}
       if(challenge.phase==="active"||challenge.phase==="offering"||challenge.phase==="waiting"){ackToast("📡 传送被拒——先处理眼前的挑战");return;}
+      if(worldTier+1>=CONFIG.WORLD_MAX){ackToast("📡 已是终局世界——传送封印");return;} // v5.92 世界封顶
       ackToast("📡 管理员发动传送——全族迁往新世界！");
       startTransfer();
     }else if(c.kind==="aphid"&&c.v===1){ // v5.68 GM 清除全部牧场（v=1 参数）——⚠ 必须排在投放分支前（else-if 链先命中 kind 即截胡，v=1 永远到不了后面）
@@ -6257,6 +6321,8 @@ const ACHS=[ // f=条件（checkAchs 每秒轮询）；p=进度 [当前,目标]�
  {id:"labFirst",  n:"点石成金",d:"完成首次实验室染色",     f:()=>Object.keys(meta.labEls).length>=1,p:()=>[Object.keys(meta.labEls).length,1]},
  {id:"labAll",    n:"五行俱全",d:"集齐全部 5 种属性染色",  f:()=>Object.keys(meta.labEls).length>=5,p:()=>[Object.keys(meta.labEls).length,5]},
  {id:"herd",      n:"牧人",   d:"护驾成功：在蚜虫牧场旁击杀来犯的天敌",f:()=>!!meta.ach.herd,p:()=>[meta.ach.herd?1:0,1]},
+ {id:"nestBDown", n:"终局霸主", d:"击杀暮紫巢蚁后（世界 2）", f:()=>!!(nestB&&nestB.state==="dead"), p:()=>[nestB&&nestB.state==="dead"?1:0,1]}, // v5.92
+ {id:"worldEnd",  n:"一统天下", d:"通关世界 2（双巢尽灭）",       f:()=>!!window.__worldEnd, p:()=>[window.__worldEnd?1:0,1]}, // v5.92
  {id:"labChain", n:"生生不息", d:"染出同链 3 格相生相连（A 生 B、B 生 C 相邻）", f:()=>{const dyed=nurseries.filter(n=>n.element);for(const a2 of dyed)for(const b2 of dyed){if(b2.ti===a2.ti||LAB_GEN[a2.element]!==b2.element||Math.abs(a2.ti%GW-b2.ti%GW)>1||Math.abs((a2.ti/GW|0)-(b2.ti/GW|0))>1)continue;for(const c2 of dyed){if(c2.ti===b2.ti||LAB_GEN[b2.element]!==c2.element)continue;if(Math.abs(b2.ti%GW-c2.ti%GW)<=1&&Math.abs((b2.ti/GW|0)-(c2.ti/GW|0))<=1)return true;}}return false;}, p:()=>[0,1]}, // v5.88 P1
  {id:"ch1win",    n:"筑巢师", d:"通关第一章「筑巢」",      f:()=>meta.ch1>=1,             p:()=>[Math.min(meta.ch1,1),1]},
  {id:"ch2win",    n:"滩头王", d:"通关第二章「滩头」",      f:()=>meta.ch2>=1,             p:()=>[Math.min(meta.ch2,1),1]},
@@ -6280,6 +6346,7 @@ const DEX_GRPS=[ // 图鉴册页（B4：未解锁=剪影 ？）
  {n:"巨兽与牧场",items:[["titan","巨兽"],["equeen","敌方蚁后"],["aphid","蚜虫群"]]},
  {n:"五行染色",items:[["el_metal","金"],["el_wood","木"],["el_water","水"],["el_fire","火"],["el_earth","土"]]},
  {n:"突变样本",items:[["mut_metal","✦真金"],["mut_wood","✦繁木"],["mut_water","✦湍水"],["mut_fire","✦烈火"],["mut_earth","✦磐土"]]}, // v5.88 P5
+ {n:"终局",items:[["nestBQueen","暮紫蚁后"],["world2End","世界 2 终局"]]}, // v5.92
  {n:"战役",items:[["ch1","第一章·筑巢"],["ch2","第二章·滩头"],["ch3","第三章·蚁冢"]]},
 ];
 function openDex(){ // v5.69 图鉴面板（innerHTML 重建模式——外审确认安全；z50，toast60 之上留 toast）
