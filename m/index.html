@@ -244,7 +244,7 @@
 <div id="menu" class="overlay">
   <div class="panel">
     <h1>蚁巢纪元</h1>
-    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.85（建筑完工满血修复——「刚造出来就是残血」真凶=ramp 公式括号错）｜ v5.86（巨兽来访全程可对账——预告/到场/离场全带序号）｜ v5.87（🩸 敌巢美化·活肉巢穴——阴森肉壁/静脉/卵囊/圣殿+巢死灯灭｜搬石视觉分流）｜ v5.88（🔬 实验室 v2——五行共鸣/实验课题/突变样本）｜ v5.89（🔬 实验室 v2 第二批——精染/染粮仓/深层样本区）｜ v5.90（🌾 食物/石堆回满 180 秒——解耦昼夜周期）｜ v5.91（审查落地——精染文案修正+旧文案监视清单）｜ v5.92（🌍 世界封顶两界+世界 2 暮紫巢——双巢蛰伏轮回/终局结算）</div>
+    <div class="sub2">M5 · 战役 ｜ 多兵种 × 王浆升级 × 敌群策略 × 巨兽战 × 前三章关卡 ｜ v5.85（建筑完工满血修复——「刚造出来就是残血」真凶=ramp 公式括号错）｜ v5.86（巨兽来访全程可对账——预告/到场/离场全带序号）｜ v5.87（🩸 敌巢美化·活肉巢穴——阴森肉壁/静脉/卵囊/圣殿+巢死灯灭｜搬石视觉分流）｜ v5.88（🔬 实验室 v2——五行共鸣/实验课题/突变样本）｜ v5.89（🔬 实验室 v2 第二批——精染/染粮仓/深层样本区）｜ v5.90（🌾 食物/石堆回满 180 秒——解耦昼夜周期）｜ v5.91（审查落地——精染文案修正+旧文案监视清单）｜ v5.92（🌍 世界封顶两界+世界 2 暮紫巢——双巢蛰伏轮回/终局结算）｜ v5.93（昆虫远距化+去吃蚜虫+实验室拉近+世界 2 丰富化）</div>
     <label>难度</label>
     <select id="sel-diff">
       <option value="easy">简单 · 敌群温和，适合熟悉操作</option>
@@ -313,8 +313,8 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.92"; // 世界封顶两界+世界 2 暮紫巢（双巢蛰伏复用式） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
-// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶）+爆桶引信 fuse 入档→v5.86 巨兽来访全程可对账（预告带序号+到场注明远角+HUD 注明地表+离场带序号——「第二次说第三次」=漏看到的到场也占号，探针实证计数无误）→v5.87 🩸敌巢美化·活肉巢穴（任务单 v2 拍板：墙体四层工艺/静脉网络/卵囊分龄/产卵圣殿六件套/三级脉动+四类粒子/光影 vignette/D3 巢死灯灭三段演出——**几何零改动**=eZones 护栏+enest_decor_test 结构断言；直绘 0.02ms/烘焙 0.8ms 远低于预算）+搬石视觉分流（carryStone=棱角石屑——「拿着的东西还是食物样子」战神反馈）→v5.88 🔬 实验室 v2 首批（任务单 Q1-①拍板：**P1 五行共鸣**（相生邻接+10%封顶2/单向/拆格迁移读档三触发重算/statOf 等六出口乘区/格角共鸣点+面板预览/成就生生不息）+**P4 实验课题**（每昼夜 1 课题/八条检测器全被动观察/🍯2 奖励/面板课题卡+历史）+**P5 突变**（8% 纯正面/独立种子流 9999+mutSeq 防S-L/✦格角+图鉴突变页）；存档白名单扩 ee/ms/q/qh/qd；labv2_test 15 断言实抓 questTick 空指针即修）→v5.89 🔬 实验室 v2 第二批（战神「剩下的所有都做」）：**P3 精染**（已染格+异属性=600s 附加副属性效果减半——labEff2 弱化出口（首版 def*0.5=负增强真 bug labv2_test 实抓即修）/双徽章/「单格 1 属性」拍板扩展已批）+**P2 染粮仓**（木仓容量+40/水仓回满日渗粮+20/染色标记+存读档传送随迁）+**P6 深层样本区**（染满 4 格解锁/面板深层开关/深层染色 +15%=resOf 统一接入/室内深层台视觉——deviation：保 24×18 不动 labFinal 美术，玩法等价已登记）；lab_test 语义适配（精染取代拒重染）+labv2_test 24 断言全过→v5.90 🌾 食物/石堆回满 180 秒（战神拍板「改成180秒」——回满间隔从昼夜周期解耦：FOOD_RESET_DAYS 天数制废止改 FOOD_RESET_SECS 秒制，阈值 foodResetNext 入档+传送随迁+老档 dayT 推导兜底+旧字段弃用；水仓渗粮随回满节奏；全文案 1 天→3 分钟；food_reset_test 重写 14 断言全过——间隔精确 180s 无漂移）→v5.91 审查落地（《实验室专项-v5.89.md》外部审查逐条核实）：①面板旧文案「已染格需先拆建换属性」→「已染格：选不同属性=精染加副属性·600s；已精染格需先拆」（审查问题 1 属实——v5.89 加精染漏改标题文案）；②**旧文案监视清单**入 syntax_test（审查建议 3 制度化——5 条在册：需先拆建换属性/回满日渗粮/1 天回满/3 天回满/每 1 天自动长回满，历史注释行过滤；**顺手修两枚 syntax_test 暗雷**：副标题同步正则首匹配抓错元素+FAIL 不进退出码=自 v5.77 起一直假绿）；③举一反三扫出同款漏网 ×3（染仓 toast ×2/注释 ×1——「回满日渗粮/1 天回满」旧口径）全部修正；④审查 6 组探针复跑全过零报错→v5.92 🌍 世界封顶两界+世界 2 暮紫巢（任务单 v1.1 战神拍板：地下沿用现公式 128×88/地表不动；双巢=巢 A 强化版照旧+巢 B 蛰伏复用式——A 灭→90s 预告→B 实体化（独立种子流 1212+整巢色相偏转紫板）/波次轮回恢复/灭 B 蚁后→挑战→通关结算浮层「👑 蚁巢纪元·终局」+沙盒继续；传送卫兵+GM 拒收+老高维档 clamp；成就终局霸主/一统天下+图鉴终局组）
+const GAME_VERSION="v5.93"; // 昆虫远距化+去吃蚜虫+实验室拉近+世界 2 丰富化 // 世界封顶两界+世界 2 暮紫巢（双巢蛰伏复用式） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+主菜单副标题+cp release+deploy_web.py 公网自动推）
+// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶）+爆桶引信 fuse 入档→v5.86 巨兽来访全程可对账（预告带序号+到场注明远角+HUD 注明地表+离场带序号——「第二次说第三次」=漏看到的到场也占号，探针实证计数无误）→v5.87 🩸敌巢美化·活肉巢穴（任务单 v2 拍板：墙体四层工艺/静脉网络/卵囊分龄/产卵圣殿六件套/三级脉动+四类粒子/光影 vignette/D3 巢死灯灭三段演出——**几何零改动**=eZones 护栏+enest_decor_test 结构断言；直绘 0.02ms/烘焙 0.8ms 远低于预算）+搬石视觉分流（carryStone=棱角石屑——「拿着的东西还是食物样子」战神反馈）→v5.88 🔬 实验室 v2 首批（任务单 Q1-①拍板：**P1 五行共鸣**（相生邻接+10%封顶2/单向/拆格迁移读档三触发重算/statOf 等六出口乘区/格角共鸣点+面板预览/成就生生不息）+**P4 实验课题**（每昼夜 1 课题/八条检测器全被动观察/🍯2 奖励/面板课题卡+历史）+**P5 突变**（8% 纯正面/独立种子流 9999+mutSeq 防S-L/✦格角+图鉴突变页）；存档白名单扩 ee/ms/q/qh/qd；labv2_test 15 断言实抓 questTick 空指针即修）→v5.89 🔬 实验室 v2 第二批（战神「剩下的所有都做」）：**P3 精染**（已染格+异属性=600s 附加副属性效果减半——labEff2 弱化出口（首版 def*0.5=负增强真 bug labv2_test 实抓即修）/双徽章/「单格 1 属性」拍板扩展已批）+**P2 染粮仓**（木仓容量+40/水仓回满日渗粮+20/染色标记+存读档传送随迁）+**P6 深层样本区**（染满 4 格解锁/面板深层开关/深层染色 +15%=resOf 统一接入/室内深层台视觉——deviation：保 24×18 不动 labFinal 美术，玩法等价已登记）；lab_test 语义适配（精染取代拒重染）+labv2_test 24 断言全过→v5.90 🌾 食物/石堆回满 180 秒（战神拍板「改成180秒」——回满间隔从昼夜周期解耦：FOOD_RESET_DAYS 天数制废止改 FOOD_RESET_SECS 秒制，阈值 foodResetNext 入档+传送随迁+老档 dayT 推导兜底+旧字段弃用；水仓渗粮随回满节奏；全文案 1 天→3 分钟；food_reset_test 重写 14 断言全过——间隔精确 180s 无漂移）→v5.91 审查落地（《实验室专项-v5.89.md》外部审查逐条核实）：①面板旧文案「已染格需先拆建换属性」→「已染格：选不同属性=精染加副属性·600s；已精染格需先拆」（审查问题 1 属实——v5.89 加精染漏改标题文案）；②**旧文案监视清单**入 syntax_test（审查建议 3 制度化——5 条在册：需先拆建换属性/回满日渗粮/1 天回满/3 天回满/每 1 天自动长回满，历史注释行过滤；**顺手修两枚 syntax_test 暗雷**：副标题同步正则首匹配抓错元素+FAIL 不进退出码=自 v5.77 起一直假绿）；③举一反三扫出同款漏网 ×3（染仓 toast ×2/注释 ×1——「回满日渗粮/1 天回满」旧口径）全部修正；④审查 6 组探针复跑全过零报错→v5.92 🌍 世界封顶两界+世界 2 暮紫巢（任务单 v1.1 战神拍板：地下沿用现公式 128×88/地表不动；双巢=巢 A 强化版照旧+巢 B 蛰伏复用式——A 灭→90s 预告→B 实体化（独立种子流 1212+整巢色相偏转紫板）/波次轮回恢复/灭 B 蚁后→挑战→通关结算浮层「👑 蚁巢纪元·终局」+沙盒继续；传送卫兵+GM 拒收+老高维档 clamp；成就终局霸主/一统天下+图鉴终局组）→v5.93 战神备忘录五修：①所有昆虫距入口 ≥80 格（farPick 远距出生+守远距食物源）②去掉吃蚜虫设定（predStep 删猎蚜段+教学文案同步）③实验室拉近蚁后 ±20 格 ④世界 2 额外 +4 浅 +4 深 +地表源×2 +石堆×2 ⑤蛰伏期不画紫土丘标记（防误认为出口）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -657,6 +657,10 @@ function genUnder(){
   const sk=tierSrcK(worldTier); // M7-3：源数量 ×(1+0.8·层)
   for(let i=0;i<Math.round(CONFIG.U_SHALLOW_N*sk);i++){const p=ring(6,14*(worldTier?1.2:1));if(p)sources.push({...p,r:CONFIG.SRC_R_SHALLOW,kind:"shallow"});} // v5.61 战神拍板「大部分食物堆尽量与蚁后巢穴近一点」：浅 8-16→6-14
   for(let i=0;i<Math.round(CONFIG.U_DEEP_N*sk);i++){const p=ring(13,28*(worldTier?1.2:1));if(p)sources.push({...p,r:CONFIG.SRC_R_DEEP,kind:"deep"});} // v5.61：深 24-45→13-28（靠近巢穴；量 4.5→5.5）
+  if(worldTier+1>=CONFIG.WORLD_MAX){ // v5.93 世界 2 额外食物堆（战神「要比世界一的多」）
+    for(let i=0;i<4;i++){const p=ring(5,12*(worldTier?1.2:1));if(p)sources.push({...p,r:CONFIG.SRC_R_SHALLOW,kind:"shallow"});}
+    for(let i=0;i<4;i++){const p=ring(15,30*(worldTier?1.2:1));if(p)sources.push({...p,r:CONFIG.SRC_R_DEEP,kind:"deep"});}
+  }
   for(let i=0;i<Math.round(CONFIG.U_JELLY_N*sk);i++){const p=ring(18,38*(worldTier?1.2:1));if(p)sources.push({...p,r:CONFIG.JELLY_NODE_R,kind:"jelly"});} // v1.25 地下王浆节点
   for(const s of sources)tileFood[gi(s.x,s.y)]=Math.round((s.kind==="jelly"?CONFIG.JELLY_NODE_CAP:CONFIG.SRC_CAP)*sk); // v5.29 储量 ×(1+0.8·层)——M7-3 源储量增幅此前漏挂地下，一并补上
   // 岩簇：避开巢（r≥20）+ 避开源（≥12，保证巢→源直线不被岩堵死）+ 不覆盖源格
@@ -702,9 +706,10 @@ function genSurface(){
         &&(!avoid||dist2(x,y,enemyNest.x,enemyNest.y)>400))return {x,y};
     } return null;};
   const sk=tierSrcK(worldTier), kr=worldTier?1.15:1; // M7-3：源数量/储量 ×(1+0.8·层)，分布半径稍放大（大图不挤在一角）
-  for(let i=0;i<Math.round(4*sk);i++){const p=pick(8,26*kr,false);if(p)sSources.push({...p,r:CONFIG.S_SEED_R,cap:CONFIG.S_SEED_CAP*sk,kind:"seed"});}
-  for(let i=0;i<Math.round(3*sk);i++){const p=pick(28,52*kr,false);if(p)sSources.push({...p,r:CONFIG.S_CORPSE_R,cap:CONFIG.S_CORPSE_CAP*sk,kind:"corpse"});}
-  for(let i=0;i<Math.round(2*sk);i++){const p=pick(45,62*kr,false);if(p)sSources.push({...p,r:CONFIG.S_HONEY_R,cap:CONFIG.S_HONEY_CAP*sk,kind:"honey"});}
+  const w2s=worldTier+1>=CONFIG.WORLD_MAX?2:1; // v5.93 世界 2 地表内容 ×2（战神「太空旷」）
+  for(let i=0;i<Math.round(4*sk*w2s);i++){const p=pick(8,26*kr,false);if(p)sSources.push({...p,r:CONFIG.S_SEED_R,cap:CONFIG.S_SEED_CAP*sk,kind:"seed"});}
+  for(let i=0;i<Math.round(3*sk*w2s);i++){const p=pick(28,52*kr,false);if(p)sSources.push({...p,r:CONFIG.S_CORPSE_R,cap:CONFIG.S_CORPSE_CAP*sk,kind:"corpse"});}
+  for(let i=0;i<Math.round(2*sk*w2s);i++){const p=pick(45,62*kr,false);if(p)sSources.push({...p,r:CONFIG.S_HONEY_R,cap:CONFIG.S_HONEY_CAP*sk,kind:"honey"});}
   for(let i=0;i<Math.round(CONFIG.S_JELLY_N*sk);i++){const p=pick(30,55*kr,true);if(p)sSources.push({...p,r:CONFIG.JELLY_NODE_R,cap:CONFIG.JELLY_NODE_CAP*sk,kind:"jelly"});} // v1.25 地表王浆节点
   for(const s of sSources)sTileFood[sgi(s.x,s.y)]=s.cap;
   // 入口实体：主竖井（地表 home → 地下竖井底），v1.22 战神反馈「蚁后离隧道远一点」：
@@ -765,7 +770,7 @@ function genSurface(){
         const bugs=[];
         for(let k=0;k<CONFIG.APHID_COUNT;k++)bugs.push({dx:+((arng()-0.5)*1.6*2.4).toFixed(2),dy:+((arng()-0.5)*1.2*2.4).toFixed(2),alive:true,t:+(arng()*CONFIG.APHID_T).toFixed(1),a:+((arng()-0.5)*2.6).toFixed(2)}); // v5.70 交付任务 2：散布 ×2.4 铺满 Ø88px 场地+朝向 a（索敌/渲染同源）
         ranches.push({x:gx+0.5,y:gy+0.5,dead:false,bugs,hurtT:-9999,breedLast:0,grazedOnce:false,seed:arng()*1e9|0}); // seed=绘制确定性随机源
-        if(ranches.length===1){dexSee("aphid");toast("🐛 地图上出现了蚜虫牧场——把采集标记放到附近开始放牧，小心蜘蛛和甲虫来吃蚜虫（放战斗标记护驾）！");} // v5.68 开局教学+v5.69 图鉴
+        if(ranches.length===1){dexSee("aphid");toast("🐛 地图上出现了蚜虫牧场——把采集标记放到附近开始放牧，蚜虫会定期产蜜露——把采集标记放到附近开始放牧！");} // v5.68 开局教学+v5.69 图鉴
         break;
       }
     }
@@ -776,7 +781,8 @@ function genStone(){ // v5.79 石头堆（独立种子流 derSeed(baseSeed,5555)
   if(LEVEL.id==="ch1")return; // 教学关无建筑系统
   const srng=mulberry32(derSeed(baseSeed,5555));
   const sk=tierSrcK(worldTier);
-  const bands=[[6,14],[6,14],[13,28],[13,28],[13,28]];
+  let bands=[[6,14],[6,14],[13,28],[13,28],[13,28]];if(worldTier+1>=CONFIG.WORLD_MAX)bands=bands.concat([[6,14],[13,28],[13,28]]); // v5.93 世界 2 石堆 ×2
+  const w2b=worldTier+1>=CONFIG.WORLD_MAX?3:0; // v5.93 世界 2 石堆额外带
   for(const [r0,r1] of bands){
     for(let tries=0;tries<60;tries++){
       const a=srng()*6.283, rr=(r0+srng()*(r1-r0))*(worldTier?1.2:1);
@@ -791,7 +797,8 @@ function genStone(){ // v5.79 石头堆（独立种子流 derSeed(baseSeed,5555)
     }
   }
   for(const s of stonePilesU)tileStone[gi(s.x,s.y)]=s.cap;
-  for(let i=0;i<CONFIG.S_STONE_N;i++){
+  const stoneN2=CONFIG.S_STONE_N*(worldTier+1>=CONFIG.WORLD_MAX?2:1); // v5.93 世界 2 石堆 ×2
+  for(let i=0;i<stoneN2;i++){
     for(let tries=0;tries<60;tries++){
       const h=holes[0];if(!h)break;
       const a=srng()*6.283, rr=8+srng()*18*(worldTier?1.15:1);
@@ -1829,7 +1836,7 @@ function genLabDoor(){ // 岩床带内种子派生固定井口（独立 rng 流 
   if(labCapsOff()){labDoor=null;return;}
   const lr=mulberry32(derSeed(baseSeed,7777));
   const by=Math.min(GH-3,Math.floor(GH*CONFIG.STRATA_HARD/64)+2+Math.floor(lr()*3));
-  labDoor={x:Math.min(GW-8,6+Math.floor(lr()*(GW-12))),y:by};
+  labDoor={x:Math.max(4,Math.min(GW-5,NEST.x-20+Math.floor(lr()*40))),y:by}; // v5.93 战神拍板：实验室拉近蚁后（±20 格而非全图随机）
 }
 function ensureLabShaft(){ // v5.50 战神反馈「通往实验井的路应该已经挖好」：L 形隧道从蚁后室直通井口（竖段-横段-竖段，全 2 格宽；同种子恒定；幂等——initGame/resumeFrom 地图恢复后双调）
   if(!labDoor)return;
@@ -2704,17 +2711,10 @@ function predStep(p,dt){
     return;
   }
   let tx,ty;
-  const prey=(!p.chal&&(p.kind==="spider"||p.kind==="beetle")&&p.layer===L_OVER&&ranches.length)?nearestBug(p):null; // v5.67 猎蚜目标（拍板 A2：蜘蛛/甲虫、APHID_HUNT_R 窗；chal 直奔巢口不受影响）
   if(t&&dist2(p.x,p.y,t.x,t.y)<64){tx=t.x;ty=t.y;
     if(p.kind==="mantis"&&dist2(t.x,t.y,p.guard.x,p.guard.y)>CONFIG.MANTIS_GUARD*CONFIG.MANTIS_GUARD*4){tx=p.guard.x;ty=p.guard.y;}
   }
-  else if(prey){ // v5.67 猎蚜：无蚂蚁可打时奔最近蚜虫，接触每 APHID_EAT_T 吃 1 只（低于打蚂蚁、高于游荡/守点）
-    tx=prey.x;ty=prey.y;
-    if(dist2(p.x,p.y,tx,ty)<0.72&&p.cd<=0){
-      prey.b.alive=false;prey.r.hurtT=simTime;p.cd=CONFIG.APHID_EAT_T;tx=p.x;ty=p.y; // hurtT=繁殖抑制窗起点（v5.68：被吃的牧场 3 天不繁殖）
-      if(!window.__aphidToast){window.__aphidToast=1;toast("⚠ 天敌正在吃你的蚜虫——把战斗标记放到牧场护驾！");}
-    }
-  }
+  // v5.93 战神拍板：去掉吃蚜虫设定（蜘蛛/甲虫不再猎蚜——牧场重设计任务单另行交付）
   else if(p.chal){ // M7-2 挑战天敌（v1.1 修正①）：直奔我方主巢口（不游荡不守点）
     let h0=holes[0];tx=h0.sx+0.5;ty=h0.sy+0.5;
     if(!p.warned&&dist2(p.x,p.y,tx,ty)<144){ // v5.27 战神拍板：抵达巢口 12 格前预警（每只一次，报虫名）
@@ -3588,7 +3588,7 @@ function toolAt(wx,wy){ // 当前视图层的格坐标执行工具
       if(nearO>=0){markers.splice(nearO,1);toast(groups[curGroup].name+" 信号已取消");sfx("ui");return;}
       for(let i=markers.length-1;i>=0;i--)if(markers[i].group===curGroup)markers.splice(i,1);
     markers.push({x:tx+0.5,y:ty+0.5,layer:L_OVER,group:curGroup});sfx("mark");toast(groups[curGroup].name+" 采集标记（地表）");
-    if(nestB&&nestB.state==="dormant"&&dist2(tx+0.5,ty+0.5,nestB.door.x+0.5,nestB.door.y+0.5)<9&&!window.__nbToast){window.__nbToast=1;toast("紫色土丘的巢还在蛰伏——先解决赤岩巢，它们才会醒");} // v5.92 B 门一次性提示
+
     }else if(tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge"||tool==="bmedtower"){ // v5.79/80 防御建筑放置（校验六条在 placeBuilding）；v5.84 +治疗塔
       placeBuilding(tool.slice(1),tx,ty);
     }else if(tool==="demolish"){
@@ -5477,17 +5477,20 @@ function initGame(seed,key,levelId,tier){ // M7-3：tier=世界层（缺省 0—
     for(let i=0;i<es;i++)addEnemy(enemyNest.x+(rng()*6-3),enemyNest.y+(rng()*6-3),"esoldier");
   }else{enemyNest.dead=true;enemyNest.food=0;waveTimer=1e9;}
   if(CAP.titan===false)titanTimer=-1;
-  // 天敌：蜘蛛守高价值点，甲虫游荡（数量随难度）
-  const guards=[...sSources].sort((a,b)=>b.cap-a.cap);
-  const pk=tierSrcK(worldTier); // M7-3：天敌数量 ×(1+0.8·层)（「更多昆虫」）
+  // 天敌：蜘蛛守远距高价值点，甲虫游荡（数量随难度）；v5.93 战神拍板：所有昆虫距入口 ≥80 格+在外圈徘徊
+  const home0=holes[0]||{sx:64,sy:70};
+  const farPick=()=>{for(let t2=0;t2<80;t2++){const fx=2+(rng()*(SGW-4)|0),fy=2+(rng()*(SGH-4)|0);if(sTile[sgi(fx,fy)]===S_GRASS&&dist2(fx,fy,home0.sx,home0.sy)>=6400)return{x:fx,y:fy};}return{x:SGW-10,y:10};};
+  const guardsFar=[...sSources].filter(g2=>dist2(g2.x,g2.y,home0.sx,home0.sy)>=3600).sort((a,b)=>dist2(b.x,b.y,home0.sx,home0.sy)-dist2(a.x,a.y,home0.sx,home0.sy));
+  const guards=guardsFar.length>=2?guardsFar:[...sSources].sort((a,b)=>dist2(b.x,b.y,home0.sx,home0.sy)-dist2(a.x,a.y,home0.sx,home0.sy));
+  const pk=tierSrcK(worldTier);
   const nSp=Math.round(2*DIFF.pred*pk),nBe=Math.round(2*DIFF.pred*pk);
-  if(CAP.preds!==false){ // M5：第一章无天敌
-    for(let i=0;i<nSp;i++){const g=guards[i%guards.length];addPred("spider",g.x+2,g.y+2);predators[predators.length-1].guard={x:g.x+2,y:g.y+2};}
-    for(let i=0;i<nBe;i++)addPred("beetle",40+rng()*(SGW-80),40+rng()*(SGH-80));
+  if(CAP.preds!==false){
+    for(let i=0;i<nSp;i++){const g=guards[i%guards.length];const fp=farPick();addPred("spider",fp.x,fp.y);predators[predators.length-1].guard={x:g.x,y:g.y};}
+    for(let i=0;i<nBe;i++){const fp=farPick();addPred("beetle",fp.x,fp.y);}
     if(DIFF.pred>=1){
-      const gM=guards[0];addPred("mantis",gM.x-4,gM.y-4);predators[predators.length-1].guard={x:gM.x-4,y:gM.y-4};
+      const gM=guards[0];const fpM=farPick();addPred("mantis",fpM.x,fpM.y);predators[predators.length-1].guard={x:gM.x,y:gM.y};
       const nSc=Math.round(2*DIFF.pred*pk);
-      for(let i=0;i<nSc;i++)addPred("scorpion",50+rng()*(SGW-100),50+rng()*(SGH-100));
+      for(let i=0;i<nSc;i++){const fp=farPick();addPred("scorpion",fp.x,fp.y);}
     }
   }
   // UI 复位
