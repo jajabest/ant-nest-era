@@ -178,7 +178,7 @@
   <button class="btn" id="tb-eggsw" data-tool="eggsw">🐜<small>群蚁卵 5</small></button>
   <button class="btn" data-tool="hole">🕳<small>新入口 30</small></button>
   <button class="btn" data-tool="demolish">❌<small>拆除</small></button>
-  <button class="btn" id="btn-ranch">🐛<small id="ranch-lbl">牧场 开辟 20</small></button>
+  <button class="btn" id="btn-ranch">🐛<small id="ranch-lbl">牧场</small></button>
   <button class="btn" id="btn-squad">📋<small>列队</small></button>
   <button class="btn" id="btn-jelly">🍯<small>升级</small></button>
   <button class="btn" id="btn-view">⇄<small>去地表</small></button>
@@ -240,6 +240,14 @@
       <button class="btn sclose" id="btn-jelly-close" style="margin-left:auto;min-width:44px;min-height:36px">✕</button></div>
     <div style="font-size:12px;opacity:.75;line-height:1.7">王浆来自昼夜交替各 +1 ｜ 灭敌巢 +10 ｜ 击杀巨兽 +2 ｜ 猎杀天敌 +1。每兵种两条分支<b>二选一锁死</b>（选定后另一条永久关闭）——升级对全体同类蚂蚁立即生效（基因层面）。解锁的花销均为<b>本局王浆</b>（新局重置为工/兵）。</div>
     <div id="jelly-list" style="overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"></div>
+  </div>
+</div>
+<div id="ranchpanel" style="position:fixed;inset:0;background:rgba(8,5,2,.74);z-index:40;display:none;align-items:center;justify-content:center;touch-action:none">
+  <div style="background:rgba(24,17,10,.97);border:1px solid rgba(232,217,184,.25);border-radius:16px;padding:14px;width:min(94vw,560px);max-height:84vh;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 40px rgba(0,0,0,.55)">
+    <div style="display:flex;align-items:center;gap:10px"><b style="color:#ffd9a0;font-size:16px;letter-spacing:1px">🐛 蚜虫牧场</b>
+      <span style="font-size:12px;opacity:.6">蚜虫每分钟产粮 · 每 5 分钟生宝宝 · 每只活 10 分钟</span>
+      <button class="btn sclose" id="btn-ranch-close" style="margin-left:auto;min-width:44px;min-height:36px">✕</button></div>
+    <div id="ranch-rows" style="overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:8px;min-height:0"></div>
   </div>
 </div>
 <div id="menu" class="overlay">
@@ -310,7 +318,7 @@
       <b style="color:#ffd9a0">经营与扩张</b><br>
       · 🏗 粮仓 +100 食物上限；🪨 石堆（每堆 100、5 分钟回满）是防御建筑建材<br>
       · 🏰 建筑（地表「🏰建筑」类）：土垒挡路/陷坑困敌/哨塔驻兵自动打/爆桶诱敌自爆/荆棘减速磨血/治疗塔奶蚁修墙——敌人会啃墙，<b>留好自己的门</b>；拆除返 30%<br>
-      · 🐛 蚜虫牧场：点「牧场」按钮→在地下点选 2×2 空地开辟圈舍（20 食含第 1 只；绿色=可放，红色=放不下并给原因）——每只每分钟产 5 食<b>直接入库</b>；但每过完一个白天/一个夜晚会少 1 只，记得补购（投入换回报的经营）<br>
+      · 🐛 蚜虫牧场：点「牧场」开面板——「📍开新牧场」在地下点选 2×2 空地（20 食含 1 只；绿=可放/红=放不下带原因），「＋1只」买蚜虫（20 食）；每只每分钟 +5 食入库，<b>每 5 分钟自己生宝宝</b>，每只活 10 分钟会老死——记得买新的<br>
       · 🔬 实验室：给育婴格染色得五行加成（金攻/木血/水速/火灼/土坦），后期解锁共鸣/课题/深层样本<br><br>
       <b style="color:#ffd9a0">敌人与目标</b><br>
       · 敌群按波进攻（夜间停发），敌巢在地图远角；<b>灭敌巢=里程碑</b>+大量缴获，之后可接受挑战或传送到更大的世界（共两界）<br>
@@ -339,8 +347,8 @@
    ============================================================ */
 
 /* ---------------- CONFIG（§5 数值预算表镜像） ---------------- */
-const GAME_VERSION="v5.96"; // 食物/石堆回满 180s→300s（战神「3 分钟太快改 5 分钟」） // 主菜单只留标题（版本流水删）+操作说明改弹窗面板（✕/点空白关）+新手向重写 // 蚜虫牧场重设计（按钮开辟地下圈舍+产粮 5 食/分/只+半昼夜折损 1 只） // 昆虫远距化+去吃蚜虫+实验室拉近+世界 2 丰富化 // 世界封顶两界+世界 2 暮紫巢（双巢蛰伏复用式） // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+cp release+deploy_web.py 公网自动推；v5.95 起无主菜单副标题）
-// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶）+爆桶引信 fuse 入档→v5.86 巨兽来访全程可对账（预告带序号+到场注明远角+HUD 注明地表+离场带序号——「第二次说第三次」=漏看到的到场也占号，探针实证计数无误）→v5.87 🩸敌巢美化·活肉巢穴（任务单 v2 拍板：墙体四层工艺/静脉网络/卵囊分龄/产卵圣殿六件套/三级脉动+四类粒子/光影 vignette/D3 巢死灯灭三段演出——**几何零改动**=eZones 护栏+enest_decor_test 结构断言；直绘 0.02ms/烘焙 0.8ms 远低于预算）+搬石视觉分流（carryStone=棱角石屑——「拿着的东西还是食物样子」战神反馈）→v5.88 🔬 实验室 v2 首批（任务单 Q1-①拍板：**P1 五行共鸣**（相生邻接+10%封顶2/单向/拆格迁移读档三触发重算/statOf 等六出口乘区/格角共鸣点+面板预览/成就生生不息）+**P4 实验课题**（每昼夜 1 课题/八条检测器全被动观察/🍯2 奖励/面板课题卡+历史）+**P5 突变**（8% 纯正面/独立种子流 9999+mutSeq 防S-L/✦格角+图鉴突变页）；存档白名单扩 ee/ms/q/qh/qd；labv2_test 15 断言实抓 questTick 空指针即修）→v5.89 🔬 实验室 v2 第二批（战神「剩下的所有都做」）：**P3 精染**（已染格+异属性=600s 附加副属性效果减半——labEff2 弱化出口（首版 def*0.5=负增强真 bug labv2_test 实抓即修）/双徽章/「单格 1 属性」拍板扩展已批）+**P2 染粮仓**（木仓容量+40/水仓回满日渗粮+20/染色标记+存读档传送随迁）+**P6 深层样本区**（染满 4 格解锁/面板深层开关/深层染色 +15%=resOf 统一接入/室内深层台视觉——deviation：保 24×18 不动 labFinal 美术，玩法等价已登记）；lab_test 语义适配（精染取代拒重染）+labv2_test 24 断言全过→v5.90 🌾 食物/石堆回满 180 秒（战神拍板「改成180秒」——回满间隔从昼夜周期解耦：FOOD_RESET_DAYS 天数制废止改 FOOD_RESET_SECS 秒制，阈值 foodResetNext 入档+传送随迁+老档 dayT 推导兜底+旧字段弃用；水仓渗粮随回满节奏；全文案 1 天→3 分钟；food_reset_test 重写 14 断言全过——间隔精确 180s 无漂移）→v5.91 审查落地（《实验室专项-v5.89.md》外部审查逐条核实）：①面板旧文案「已染格需先拆建换属性」→「已染格：选不同属性=精染加副属性·600s；已精染格需先拆」（审查问题 1 属实——v5.89 加精染漏改标题文案）；②**旧文案监视清单**入 syntax_test（审查建议 3 制度化——5 条在册：需先拆建换属性/回满日渗粮/1 天回满/3 天回满/每 1 天自动长回满，历史注释行过滤；**顺手修两枚 syntax_test 暗雷**：副标题同步正则首匹配抓错元素+FAIL 不进退出码=自 v5.77 起一直假绿）；③举一反三扫出同款漏网 ×3（染仓 toast ×2/注释 ×1——「回满日渗粮/1 天回满」旧口径）全部修正；④审查 6 组探针复跑全过零报错→v5.92 🌍 世界封顶两界+世界 2 暮紫巢（任务单 v1.1 战神拍板：地下沿用现公式 128×88/地表不动；双巢=巢 A 强化版照旧+巢 B 蛰伏复用式——A 灭→90s 预告→B 实体化（独立种子流 1212+整巢色相偏转紫板）/波次轮回恢复/灭 B 蚁后→挑战→通关结算浮层「👑 蚁巢纪元·终局」+沙盒继续；传送卫兵+GM 拒收+老高维档 clamp；成就终局霸主/一统天下+图鉴终局组）→v5.93 战神备忘录五修：①所有昆虫距入口 ≥80 格（farPick 远距出生+守远距食物源）②去掉吃蚜虫设定（predStep 删猎蚜段+教学文案同步）③实验室拉近蚁后 ±20 格 ④世界 2 额外 +4 浅 +4 深 +地表源×2 +石堆×2 ⑤蛰伏期不画紫土丘标记（防误认为出口）→v5.96 食物/石堆回满 180s→300s（「5 分钟」）→v5.95 主菜单只留标题（版本流水行删）+操作说明从菜单内嵌展开改独立弹窗（✕/点空白关闭）+内容新手向重写（气味指挥官/开局三件事/双层世界/经营扩张/敌人与目标）→v5.94 蚜虫牧场重设计（旧放牧全删：信息素标记+蜜露滴+天敌吃蚜+繁殖+抚恤；新=🐛按钮两段式开辟地下圈舍 20 食/只·每只每分钟产 5 食入库·每过完白天/夜晚每牧场折损 1 只·上限 2 处×8 只·成就牧人/牧场主改新定义）
+const GAME_VERSION="v5.97"; // 🐛牧场 v3 简化重设计（面板补购解锁+每5分钟生宝宝+寿命10分钟替代半昼夜折损+产粮飘字） // 食物/石堆回满 300s（5 分钟） // 主菜单只留标题+操作说明弹窗面板+新手向重写 // 蚜虫牧场寿命制骨架 // 昆虫远距化+去吃蚜虫+实验室拉近+世界 2 丰富化 // 世界封顶两界+世界 2 暮紫巢 // 单一真源：HUD 角标+自动更新检查共用（发版改这一处+cp release+deploy_web.py 公网自动推；v5.95 起无主菜单副标题）
+// 变更链（累积式——审查 P2 修复，勿覆盖）：v5.77 复查修复（卡死根治+labFinal+指引）→v5.78 工具条双分类+防御设计案→v5.79 石头+防御三件套→v5.80 爆桶/荆棘/拖连铺+回满 1 天+小屏紧凑+石堆视觉→v5.81 石头 1 个/哨塔不占人口/巡逻 5 格/涨价/石堆 100/天敌统一被挡啃墙/GM 清除常驻→v5.82 堆美化 F2/S6→v5.83 审查修复（建筑存档 x/y+文案 1 天+版本链）+地表堆 F2/S6+堆缩身+石堆去发光+建造条改蓝→v5.84 🏥治疗塔上线+延爆跨层误伤修复+单击余量角标刷新→v5.85 建筑完工满血修复（ramp 公式括号错——战神实抓「刚造出来就是残血」真凶）+爆桶引信 fuse 入档→v5.86 巨兽来访全程可对账（预告带序号+到场注明远角+HUD 注明地表+离场带序号——「第二次说第三次」=漏看到的到场也占号，探针实证计数无误）→v5.87 🩸敌巢美化·活肉巢穴（任务单 v2 拍板：墙体四层工艺/静脉网络/卵囊分龄/产卵圣殿六件套/三级脉动+四类粒子/光影 vignette/D3 巢死灯灭三段演出——**几何零改动**=eZones 护栏+enest_decor_test 结构断言；直绘 0.02ms/烘焙 0.8ms 远低于预算）+搬石视觉分流（carryStone=棱角石屑——「拿着的东西还是食物样子」战神反馈）→v5.88 🔬 实验室 v2 首批（任务单 Q1-①拍板：**P1 五行共鸣**（相生邻接+10%封顶2/单向/拆格迁移读档三触发重算/statOf 等六出口乘区/格角共鸣点+面板预览/成就生生不息）+**P4 实验课题**（每昼夜 1 课题/八条检测器全被动观察/🍯2 奖励/面板课题卡+历史）+**P5 突变**（8% 纯正面/独立种子流 9999+mutSeq 防S-L/✦格角+图鉴突变页）；存档白名单扩 ee/ms/q/qh/qd；labv2_test 15 断言实抓 questTick 空指针即修）→v5.89 🔬 实验室 v2 第二批（战神「剩下的所有都做」）：**P3 精染**（已染格+异属性=600s 附加副属性效果减半——labEff2 弱化出口（首版 def*0.5=负增强真 bug labv2_test 实抓即修）/双徽章/「单格 1 属性」拍板扩展已批）+**P2 染粮仓**（木仓容量+40/水仓回满日渗粮+20/染色标记+存读档传送随迁）+**P6 深层样本区**（染满 4 格解锁/面板深层开关/深层染色 +15%=resOf 统一接入/室内深层台视觉——deviation：保 24×18 不动 labFinal 美术，玩法等价已登记）；lab_test 语义适配（精染取代拒重染）+labv2_test 24 断言全过→v5.90 🌾 食物/石堆回满 180 秒（战神拍板「改成180秒」——回满间隔从昼夜周期解耦：FOOD_RESET_DAYS 天数制废止改 FOOD_RESET_SECS 秒制，阈值 foodResetNext 入档+传送随迁+老档 dayT 推导兜底+旧字段弃用；水仓渗粮随回满节奏；全文案 1 天→3 分钟；food_reset_test 重写 14 断言全过——间隔精确 180s 无漂移）→v5.91 审查落地（《实验室专项-v5.89.md》外部审查逐条核实）：①面板旧文案「已染格需先拆建换属性」→「已染格：选不同属性=精染加副属性·600s；已精染格需先拆」（审查问题 1 属实——v5.89 加精染漏改标题文案）；②**旧文案监视清单**入 syntax_test（审查建议 3 制度化——5 条在册：需先拆建换属性/回满日渗粮/1 天回满/3 天回满/每 1 天自动长回满，历史注释行过滤；**顺手修两枚 syntax_test 暗雷**：副标题同步正则首匹配抓错元素+FAIL 不进退出码=自 v5.77 起一直假绿）；③举一反三扫出同款漏网 ×3（染仓 toast ×2/注释 ×1——「回满日渗粮/1 天回满」旧口径）全部修正；④审查 6 组探针复跑全过零报错→v5.92 🌍 世界封顶两界+世界 2 暮紫巢（任务单 v1.1 战神拍板：地下沿用现公式 128×88/地表不动；双巢=巢 A 强化版照旧+巢 B 蛰伏复用式——A 灭→90s 预告→B 实体化（独立种子流 1212+整巢色相偏转紫板）/波次轮回恢复/灭 B 蚁后→挑战→通关结算浮层「👑 蚁巢纪元·终局」+沙盒继续；传送卫兵+GM 拒收+老高维档 clamp；成就终局霸主/一统天下+图鉴终局组）→v5.93 战神备忘录五修：①所有昆虫距入口 ≥80 格（farPick 远距出生+守远距食物源）②去掉吃蚜虫设定（predStep 删猎蚜段+教学文案同步）③实验室拉近蚁后 ±20 格 ④世界 2 额外 +4 浅 +4 深 +地表源×2 +石堆×2 ⑤蛰伏期不画紫土丘标记（防误认为出口）→v5.97 🐛牧场 v3 简化重设计（任务单 v3 儿童友好版：🐛按钮=小面板（每场 [＋1只]+[📍开新牧场]——补购不再锁死）；每 5 分钟未满员自动生宝宝；每只寿命 10 分钟替代半昼夜强制折损（J4 改判）；产粮圈上飘字；牧场主成就=2×8 即达成；半昼夜折损/满群计时/rh 字段退役）→v5.96 食物/石堆回满 180s→300s（「5 分钟」）→v5.95 主菜单只留标题（版本流水行删）+操作说明从菜单内嵌展开改独立弹窗（✕/点空白关闭）+内容新手向重写（气味指挥官/开局三件事/双层世界/经营扩张/敌人与目标）→v5.94 蚜虫牧场重设计（旧放牧全删：信息素标记+蜜露滴+天敌吃蚜+繁殖+抚恤；新=🐛按钮两段式开辟地下圈舍 20 食/只·每只每分钟产 5 食入库·每过完白天/夜晚每牧场折损 1 只·上限 2 处×8 只·成就牧人/牧场主改新定义）
 const CONFIG = {
   // 地图
   SEED: 777,                    // 运行时由主菜单覆盖
@@ -493,7 +501,8 @@ const CONFIG = {
   RANCH_PROD: 5,                // 战神定版：每只蚜虫每分钟产 5 食（直接入库，受库存上限约束）——R5 旧「30s 产 3」作废
   RANCH_CAP: 8,                 // 每牧场蚜虫上限（R5）
   RANCH_N_MAX: 2,               // 牧场上限处数（R1）
-  RANCH_HALF_LOSS: 1,           // 战神定版 12-20：每过完一个白天或一个夜晚，每牧场折损 1 只（=供养成本，20 食补购）
+  RANCH_LIFE: 600,              // v5.97 J4（战神拍板改判）：每只蚜虫寿命 600s=10 分钟——老了圈里小动画消失（替代「每半昼夜死 1 只」，孩子看得懂「它老了」）[PH]
+  RANCH_BREED_T: 300,           // v5.97 J3：每 300s 未满员自动 +1 只宝宝（免费——「蚜虫会生宝宝」）[PH]
   RANCH_GAP: 4,                 // 两牧场最小间距（格；2×2 圈舍配 4——初始巢腔双牧场的实测下限）
   TERMITE_KNEAD: 10,            // v5.73 白蚁啃毁耗时 s（外审：原 5s 配合修正坐标=威胁过猛）[PH]
   TERMITE_DIG: 2,               // v5.73 白蚁掘进工时/s（玩家 DIG_WORK=9 工蚁秒/格→白蚁单蚁 4.5s/格=挖地专家；挖出的地道玩家蚁共享）[PH]
@@ -1151,8 +1160,9 @@ let granaries=[]; // v3.3 粮仓：每座 +GRANARY_CAP 上限
 function capNow(){return CONFIG.STOCK_CAP+granaries.length*CONFIG.GRANARY_CAP+granaries.filter(g3=>g3.el==="wood").length*CONFIG.GRANARY_DYE_CAP;} // v5.89 P2：木仓容量+40
 let stockShown=0; // v1.28 食物显示层：每帧 +1 追赶真值（入库从 +5 跳变改为一个点一个点累加）
 let starvingNow=false, dayT=0, kills=0, peakPop=0, waveNo=0, simTime=0, foodResetNext=CONFIG.FOOD_RESET_SECS; // v5.90：下次回满的 dayT 阈值（300s 间隔——v5.96；入档+传送随迁）
-let ranches=[],ranchHalf=0; // v5.94 蚜虫牧场重设计：牧场{ ti,x,y,aphids,prodT,fullSince,seed }（地下圈舍；入档；传送不随迁=新世界重开）+ ranchHalf=半昼夜折损边界追踪（floor(dayT/DAY_LEN)）
-let ranchPlacing=false,ranchGhost=null; // v5.96 战神指令：点🐛按钮进入选点放置模式（像建筑一样地下选点）——ranchGhost={tx,ty,ok,reason} 悬停 ghost（pointermove 实时算，渲染层读）
+let ranches=[],ranchFloats=[]; // v5.97 任务单 v3 简化重设计：牧场{ ti,x,y,bugs:[{born}],prodT,seed }（bugs=出生时刻数组——寿命/繁殖全从 born 推；入档；传送不随迁）+ ranchFloats=圈舍飘字/粒子
+let ranchNews={b:0,d:0},ranchNewsT=0; // v5.97 播报合并缓冲（生宝宝/老死每 60s 最多一条）
+let ranchPlacing=false,ranchGhost=null,ranchPanelOpen=false; // v5.96 选点放置模式+ghost；v5.97 面板开关
 let stone=0, stonePilesU=[], stonePilesS=[], buildings=[], bldAt=new Map(); // v5.79 石头资源+防御建筑（战神拍板 A1-A11+石头四拍板）：stone 无上限；stonePiles 石堆清单；buildings 地表建筑{ti,kind,hp,maxhp,t,uses}（入档；传送不随迁=新世界新防线 A6）；bldAt sgi→building O(1) 阻挡查询
 let aDeaths=0; // v5.69 局内我方阵亡计数（ch1zero 零伤亡成就——initGame 重置）
 let waveTimer=0, fogTimer=0;
@@ -1940,26 +1950,47 @@ function labHudSync(){ // 常驻状态条（战神硬要求：开局第一秒即
     lab.phase==="armed"?(LAB_EL_CN[lab.el]||"")+" 已备好（点击派出）":
     labPaused()?"<span style='color:#ff6a4e'>⚠ 停工·今日未维护</span>":"空闲")+"<small> ｜ 点击操作</small>";
 }
-function ranchTick(dt){ // v5.94 牧场重设计（战神 12-20 寿命制）：①产粮——每只活蚜每 RANCH_PROD_T 秒 +RANCH_PROD 直接入库（受库存上限约束；不计 collected/collectTotal=被动收入非采集）；②折损——每跨一个半昼夜边界（floor(dayT/DAY_LEN) 变化，白天结束/夜晚结束各一次）每牧场 -1 只；归零=牧场废弃（数组移除，可重开 R6）。旧 aphidTick（产蜜滴/放牧/繁殖/抚恤）全替换
+function ranchTick(dt){ // v5.97 任务单 v3 简化重设计（儿童友好）：①产粮入库（每只每分钟 +5，只补空位）+圈舍飘字；②繁殖——每 RANCH_BREED_T 未满员自动 +1（免费）；③寿命——born+RANCH_LIFE 到点寿终（小粒子）；④播报合并（生宝宝/老死每 60s 最多一条）。旧「半昼夜强制折损/满群计时」退役（J4 战神 12-26 改判拍板）
   if(LEVEL.caps&&LEVEL.caps.aphid===false)return;
-  const hi=Math.floor(dayT/CONFIG.DAY_LEN); // 半昼夜边界（DAY_LEN=NIGHT_LEN=240 → 每 240s 一次；DAY_LEN≠NIGHT_LEN 时近似，[PH]）
-  if(hi!==ranchHalf){
-    ranchHalf=hi;
-    for(let i=ranches.length-1;i>=0;i--){
-      const r7=ranches[i];
-      r7.aphids=Math.max(0,r7.aphids-CONFIG.RANCH_HALF_LOSS);
-      if(r7.aphids<CONFIG.RANCH_CAP)r7.fullSince=null; // 满群计时中断（牧场主成就口径）
-      if(r7.aphids<=0){ranches.splice(i,1);toast("🐛 蚜虫耗尽——牧场废弃了（再点「牧场」可重开）");syncRanchBtn();continue;}
-      toast("🐛 昼夜更替——牧场折损 1 只（剩 "+r7.aphids+"，记得补购）");
-    }
-  }
   for(const r7 of ranches){
+    // ① 产粮
     r7.prodT+=dt;
     while(r7.prodT>=CONFIG.RANCH_PROD_T){
       r7.prodT-=CONFIG.RANCH_PROD_T;
-      if(r7.aphids>0)stock+=Math.min(CONFIG.RANCH_PROD*r7.aphids,Math.max(0,capNow()-stock)); // 5 食/分/只（战神定版）——只补空位不压存量（GM 注资等库存>上限场景不亏粮）
+      const n=r7.bugs.length;
+      if(n>0&&stock<capNow()){
+        const add=Math.min(CONFIG.RANCH_PROD*n,Math.max(0,capNow()-stock));
+        stock+=add;
+        ranchFloats.push({x:r7.x,y:r7.y-1.1,txt:"+"+Math.round(add)+"🍯",t:0,life:1.6,col:"#ffd9a0"});
+      }
     }
-    if(r7.aphids>=CONFIG.RANCH_CAP&&r7.fullSince==null)r7.fullSince=simTime; // 满群起算（牧场主=2 处×8 只维持一整个昼夜）
+    // ② 繁殖（每 RANCH_BREED_T 未满员 +1 免费；满员时计时保持，一有空位立即生）
+    r7.breedT=(r7.breedT||0)+dt;
+    if(r7.breedT>=CONFIG.RANCH_BREED_T&&r7.bugs.length<CONFIG.RANCH_CAP){
+      r7.breedT=0;
+      r7.bugs.push({born:simTime});
+      ranchNews.b++;
+      ranchFloats.push({x:r7.x,y:r7.y,txt:"🐛+1",t:0,life:1.6,col:"#a9dd78"});
+    }
+    // ③ 寿命（到点寿终+小粒子）
+    for(let j=r7.bugs.length-1;j>=0;j--){
+      if(simTime-r7.bugs[j].born>=CONFIG.RANCH_LIFE){
+        r7.bugs.splice(j,1);ranchNews.d++;
+        for(let k=0;k<3;k++)dust.push({x:r7.x+(rng()-0.5)*0.8,y:r7.y+(rng()-0.5)*0.5,vx:(rng()-0.5)*2,vy:-2-rng()*2,life:0.9,layer:L_UNDER});
+      }
+    }
+  }
+  // 飘字生命周期
+  for(let i=ranchFloats.length-1;i>=0;i--){ranchFloats[i].t+=dt;if(ranchFloats[i].t>=ranchFloats[i].life)ranchFloats.splice(i,1);}
+  // ④ 播报合并（每 60s 最多一条）
+  ranchNewsT+=dt;
+  if(ranchNewsT>=60){
+    ranchNewsT=0;
+    if(ranchNews.b&&ranchNews.d)toast("🐛 牧场日常：生宝宝 ×"+ranchNews.b+" ｜ 老死 ×"+ranchNews.d);
+    else if(ranchNews.b)toast(ranchNews.b===1?"🐛 牧场生了宝宝！":"🐛 牧场生了宝宝 ×"+ranchNews.b+"！");
+    else if(ranchNews.d)toast("🍂 蚜虫老了 ×"+ranchNews.d+"（想补充就点「牧场」买新的）");
+    ranchNews={b:0,d:0};
+    if(ranchPanelOpen)renderRanchPanel();
   }
 }
 function fpTick(dt){ // v5.59 属性脚印：老印计时销毁+属性蚁按位移间隔落印（左右足交替/方向随行进；仅带属性蚁——普通蚁不留，交付方案性能预算）
@@ -3456,7 +3487,7 @@ function toolAt(wx,wy){ // 当前视图层的格坐标执行工具
     if(why){toast("❌ 这里放不下牧场："+why+"（牧场占 2×2 格）");sfx("ui");return;} // 放不下提示（战神要求）
     if(stock<CONFIG.RANCH_COST){toast("食物不足（开辟牧场需 "+CONFIG.RANCH_COST+"）");ranchPlacing=false;ranchGhost=null;syncRanchBtn();return;}
     stock-=CONFIG.RANCH_COST;
-    ranches.push({ti:gi(tx,ty),x:tx+1,y:ty+1,aphids:1,prodT:0,fullSince:null,seed:rng()*1e9|0});
+    ranches.push({ti:gi(tx,ty),x:tx+1,y:ty+1,bugs:[{born:simTime}],prodT:0,seed:rng()*1e9|0}); // v5.97 bugs:[{born}]
     dexSee("aphid");sfx("dig");
     if(ranches.length>=CONFIG.RANCH_N_MAX){
       ranchPlacing=false;ranchGhost=null;
@@ -3856,33 +3887,58 @@ function ranchSpot(){ // 地下圈舍自动选位（GM 投放用）：距蚁后�
   }
   return null;
 }
-function openRanchOrBuy(){ // 🐛 按钮动作（v5.96 战神指令改选点放置）：未满 2 处→切地下进入放置模式（ghost 显示 2×2 尺寸+可否+原因，点选落地）；已满 2 处→+1 只补购（少者优先）；满员只提示
+function openRanchPanel(){ // v5.97 J1：点🐛=牧场小面板（大按钮：每场 [＋1只] + [📍开新牧场]——补购不再锁死，开 1 处即可买）
+  ranchPanelOpen=true;ranchPanelEl.style.display="flex";renderRanchPanel();setPanelPause(true);
+}
+function closeRanchPanel(){ranchPanelOpen=false;ranchPanelEl.style.display="none";setPanelPause(false);}
+function renderRanchPanel(){
+  const list=document.getElementById("ranch-rows");if(!list)return;
+  const CN=["①","②"];
+  let h="";
+  ranches.forEach((r,i)=>{
+    const full=r.bugs.length>=CONFIG.RANCH_CAP,poor=stock<CONFIG.RANCH_COST;
+    const dis=(full||poor)?"opacity:.45;pointer-events:none":"";
+    h+="<div style='display:flex;align-items:center;gap:10px;background:rgba(255,180,94,.07);border:1px solid rgba(232,217,184,.18);border-radius:10px;padding:9px 12px'>"+
+       "<b style='min-width:46px'>场"+CN[i]+"</b>"+
+       "<span style='flex:1'>🐛×"+r.bugs.length+" / "+CONFIG.RANCH_CAP+(full?"（满员）":"")+"</span>"+
+       "<button class='btn' data-rb='"+i+"' style='"+dis+"min-width:118px;min-height:38px'>＋1只 "+CONFIG.RANCH_COST+"食</button></div>";
+  });
+  if(!ranches.length)h="<div style='opacity:.75;padding:8px 4px;line-height:1.8'>还没有牧场——点「📍 开新牧场」在地下选块 2×2 空地开始养蚜虫！<br>蚜虫每分钟产粮，每 5 分钟自己生宝宝，每只活 10 分钟。</div>";
+  const opened=ranches.length>=CONFIG.RANCH_N_MAX;
+  h+="<button class='btn primary' id='ranch-open-new' style='"+(opened?"opacity:.45;pointer-events:none;":"")+"min-height:42px'>📍 开新牧场（占 2×2 · "+CONFIG.RANCH_COST+" 食）"+(opened?"（已开满 "+CONFIG.RANCH_N_MAX+" 处）":"")+"</button>";
+  list.innerHTML=h;
+  list.querySelectorAll("[data-rb]").forEach(b=>b.addEventListener("click",()=>buyAphid(ranches[+b.dataset.rb])));
+  const on=document.getElementById("ranch-open-new");
+  if(on)on.addEventListener("click",()=>{closeRanchPanel();startRanchPlacement();});
+}
+function buyAphid(r){ // v5.97 补购（J0/J1：不再锁死——面板内每场独立 [＋1只]，开 1 处即可买）
   if(!inGame)return;
-  if(LEVEL.caps&&LEVEL.caps.aphid===false)return;
-  if(ranches.length<CONFIG.RANCH_N_MAX){
-    ranchPlacing=!ranchPlacing;ranchGhost=null;
-    if(ranchPlacing){
-      if(view!==L_UNDER){view=L_UNDER;syncViewBtn();} // 地表点按钮=先切地下再放
-      toast("📌 在地下点选牧场位置（占 2×2 格 · "+CONFIG.RANCH_COST+" 食）——绿色=可放/红色=放不下（带原因）；再点本按钮取消");
-    }else toast("已取消牧场放置");
-  }else{
-    const t=ranches.filter(r=>r.aphids<CONFIG.RANCH_CAP).sort((a,b)=>a.aphids-b.aphids)[0];
-    if(!t){toast("🐛 牧场已满员（"+CONFIG.RANCH_N_MAX+" 处 ×"+CONFIG.RANCH_CAP+" 只）");return;}
-    if(stock<CONFIG.RANCH_COST){toast("食物不足（补购蚜虫需 "+CONFIG.RANCH_COST+"）");return;}
-    stock-=CONFIG.RANCH_COST;t.aphids++;sfx("dig");
-    toast("🐛 补购蚜虫 +1（该牧场现 "+t.aphids+"/"+CONFIG.RANCH_CAP+" 只）");
-  }
+  if(!r||r.bugs.length>=CONFIG.RANCH_CAP){toast("这个牧场已满员（"+CONFIG.RANCH_CAP+" 只）");return;}
+  if(stock<CONFIG.RANCH_COST){toast("食物不足（买蚜虫需 "+CONFIG.RANCH_COST+"）");return;}
+  stock-=CONFIG.RANCH_COST;r.bugs.push({born:simTime});sfx("dig");
+  dexSee("aphid");
+  toast("🐛 买了一只蚜虫（本场 "+r.bugs.length+"/"+CONFIG.RANCH_CAP+"）");
+  renderRanchPanel();syncRanchBtn();
+}
+function startRanchPlacement(){ // 📍开新牧场（面板入口——选点放置流程与 v5.96 相同：ghost 2×2+红绿+原因）
+  if(ranches.length>=CONFIG.RANCH_N_MAX){toast("牧场已开满 "+CONFIG.RANCH_N_MAX+" 处");return;}
+  if(stock<CONFIG.RANCH_COST){toast("食物不足（开辟牧场需 "+CONFIG.RANCH_COST+"）");return;}
+  ranchPlacing=true;ranchGhost=null;
+  if(view!==L_UNDER){view=L_UNDER;syncViewBtn();}
+  toast("📌 在地下点选牧场位置（占 2×2 格 · "+CONFIG.RANCH_COST+" 食）——绿色=可放/红色=放不下（带原因）；Esc/右键/再点按钮取消");
   syncRanchBtn();
 }
-function syncRanchBtn(){ // 按钮角标四态：放置中 / 开辟 N 食 / +1 N 食 / 已满
+function syncRanchBtn(){ // v5.97 按钮角标：面板开=高亮+「牧场」；否则「牧场 🐛×N」
   const el=document.getElementById("ranch-lbl");if(!el)return;
   const btn=document.getElementById("btn-ranch");
-  if(btn)btn.classList.toggle("active",ranchPlacing);
-  if(ranchPlacing)el.textContent="牧场 点选位置/再点取消";
-  else if(ranches.length<CONFIG.RANCH_N_MAX)el.textContent="牧场 开辟 "+CONFIG.RANCH_COST;
-  else{const n=ranches.reduce((s,r)=>s+r.aphids,0);el.textContent=(n>=CONFIG.RANCH_N_MAX*CONFIG.RANCH_CAP)?"牧场 已满":"牧场 +1 "+CONFIG.RANCH_COST;}
+  if(btn)btn.classList.toggle("active",ranchPanelOpen||ranchPlacing);
+  const n=ranches.reduce((s2,r)=>s2+r.bugs.length,0);
+  el.textContent=ranchPlacing?"牧场 点选位置/取消":"牧场 🐛×"+n;
 }
-document.getElementById("btn-ranch").addEventListener("click",openRanchOrBuy);
+const ranchPanelEl=document.getElementById("ranchpanel");
+document.getElementById("btn-ranch").addEventListener("click",()=>{if(!inGame)return;ranchPanelOpen?closeRanchPanel():openRanchPanel();});
+document.getElementById("btn-ranch-close").addEventListener("click",closeRanchPanel);
+ranchPanelEl.addEventListener("pointerdown",e=>{if(e.target===ranchPanelEl)closeRanchPanel();});
 document.getElementById("btn-squad").addEventListener("click",()=>{
   if(!inGame)return;
   squadOpen?closeSquad():openSquad();
@@ -4717,18 +4773,24 @@ function renderUnder(c){
     c.fillStyle="rgba(255,201,94,.92)";c.beginPath();c.ellipse(bx+24.5,by+23.8,2.1,1.2,0,0,7);c.fill();
     c.fillStyle="rgba(255,255,255,.5)";c.beginPath();c.ellipse(bx+23.8,by+23.3,0.7,0.4,0,0,7);c.fill();
     // 蚜虫（槽位栅格+慢速游走+朝向摆动；满群挂蜜珠）
-    for(let i=0;i<r.aphids;i++){
+    for(let i=0;i<r.bugs.length;i++){
       const ph=(r.seed%97)+i*2.3;
       const ox=Math.sin(simTime*0.6+ph)*2.6,oy=Math.cos(simTime*0.5+ph*1.3)*1.7;
       const sx=bx+5.5+(i%4)*6.6+ox,sy=by+8.5+((i/4)|0)*12.5+oy;
-      drawAphid(c,sx,sy,Math.sin(simTime*1.1+ph)*0.45+(ox>=0?0.25:-0.25),{big:0.68,honeyDot:r.aphids>=CONFIG.RANCH_CAP});
+      drawAphid(c,sx,sy,Math.sin(simTime*1.1+ph)*0.45+(ox>=0?0.25:-0.25),{big:0.68,honeyDot:r.bugs.length>=CONFIG.RANCH_CAP});
     }
     // 计数角标 pill（深底+描边；满仓橙色+仓满!）
-    const lab="🐛"+r.aphids+"/"+CONFIG.RANCH_CAP+(ranchFull?" 仓满!":"");
+    const lab="🐛"+r.bugs.length+"/"+CONFIG.RANCH_CAP+(ranchFull?" 仓满!":"");
     c.font="bold 10px sans-serif";const tw=c.measureText(lab).width;
     c.fillStyle="rgba(18,13,8,.78)";c.fillRect(bx+16-tw/2-3.5,by-10,tw+7,12);
     c.strokeStyle="rgba(232,217,184,.35)";c.lineWidth=1;c.strokeRect(bx+16-tw/2-3,by-9.5,tw+6,11);
     c.fillStyle=ranchFull?"#ffb45e":"#e8d9b8";c.textAlign="center";c.fillText(lab,bx+16,by-0.8);
+  }
+  // v5.97 牧场飘字（产粮 +N🍯 / 生宝宝 🐛+1——ranchTick 推送，此处上浮淡出）
+  for(const rf of ranchFloats){
+    const k=rf.t/rf.life,px3=rf.x*CONFIG.TILE,py3=(rf.y-k*0.9)*CONFIG.TILE;
+    c.globalAlpha=1-k;c.fillStyle=rf.col;c.font="bold 11px sans-serif";c.textAlign="center";
+    c.fillText(rf.txt,px3,py3);c.globalAlpha=1;
   }
   // v5.96 选点放置 ghost（牧场按钮激活+地下视图+悬停位——绿=可放/红=放不下；显示 2×2 尺寸+原因文案=战神「要告诉我有多大+放不下要有提示」）
   if(ranchPlacing&&view===L_UNDER&&window.__ptrScr){
@@ -5366,7 +5428,7 @@ function initGame(seed,key,levelId,tier){ // M7-3：tier=世界层（缺省 0—
   stock=CONFIG.START_FOOD;stockShown=CONFIG.START_FOOD;queenCd=0;collected=0;collectedS=0;dugCount=0;rescues=0;aDeaths=0; // v5.69 局内阵亡计数归零
   starvingNow=false;dayT=0;kills=0;peakPop=CONFIG.START_WORKERS;waveNo=0;simTime=0;foodResetNext=CONFIG.FOOD_RESET_SECS;stone=0;buildings=[];bldAt=new Map();nestB=null;enestPal="A"; // v5.94 P2 initGame 重置暮紫巢 // v5.90 新局重置回满阈值（首次回满=180s 后）；v5.79 石头/建筑清零
   waveTimer=DIFF.wave;fogTimer=0;hiveTick=0;nightSeen=false;endlessScale=1.0;sfxWave=0;
-  ants=[];broods=[];nurseries=[];markers=[];enemies=[];predators=[];corpses=[];dust=[];projectiles=[];granaries=[];delayedBooms=[];ranches=[];ranchHalf=0; // v5.31 延爆残留清零+；v5.94 牧场/折损边界清零（传送不随迁=新世界重开 R6/R7）
+  ants=[];broods=[];nurseries=[];markers=[];enemies=[];predators=[];corpses=[];dust=[];projectiles=[];granaries=[];delayedBooms=[];ranches=[];ranchFloats=[];ranchNews={b:0,d:0};ranchNewsT=0; // v5.31 延爆残留清零+；v5.97 牧场/飘字/播报清零（传送不随迁=新世界重开 R6/R7）
   jelly=0;jellyEarned=0;meta.jellySnap=0;halfMark=0; // v5.63 战神拍板「不要让王浆结转到下一局」：新局王浆清零（推翻 v5.43「下局能花」——每局从 0 开始；meta.jellyBank 字段废除不再读写）
   jellyLevels={worker:1,soldier:1,ranged:1,tank:1,medic:1,jawjumper:1,boomer:1,swarmling:1}; // v5.53 整检 P1-1：本行原被上一行行末 // 吞进注释=兵种等级从未跨局重置（历史暗雷）——拆独立行恢复「新局等级归 1」
   jellyUpgrades={worker:null,soldier:null,ranged:null,tank:null,medic:null,jawjumper:null,boomer:null,swarmling:null};
@@ -5798,8 +5860,7 @@ function saveGame(){
     meta.jellyTotal+=jellyEarned-(meta.jellySnap||0);meta.jellySnap=jellyEarned; // 累计获得仅作统计（菜单战绩显示）
     localStorage.setItem(saveKey(),JSON.stringify({v:1,seed:baseSeed,tier:worldTier,diffKey,level:LEVEL.id, // M7-3：baseSeed+tier 入档（读档按 tier 重放派生地图）
       stock:Math.floor(stock),jelly,jellyEarned,jellyUpgrades,jellyLevels,simTime:Math.floor(simTime),dayT,halfMark,foodResetNext, // v5.90 回满阈值入档（防读档重触发白送）
-      ranches:ranches.map(ra=>({ti:ra.ti,x:+ra.x.toFixed(2),y:+ra.y.toFixed(2),aphids:ra.aphids,prodT:+ra.prodT.toFixed(1),fs:ra.fullSince!=null?Math.round(ra.fullSince):null,seed:ra.seed||0})), // v5.94 牧场入档（地下圈舍新形状；旧放牧 bugs 形状不再读写）
-      rh:ranchHalf, // v5.94 半昼夜折损边界入档（老档缺字段按 dayT 推导，防读档瞬间误折损）
+      ranches:ranches.map(ra=>({ti:ra.ti,x:+ra.x.toFixed(2),y:+ra.y.toFixed(2),bugs:ra.bugs.map(bg=>({b:+bg.born.toFixed(1)})),prodT:+ra.prodT.toFixed(1),seed:ra.seed||0})), // v5.97 牧场入档（bugs 出生时刻数组；v5.96 aphids/fs 与 rh 字段废弃不再写）
       kills,peakPop,waveNo,endlessScale,stratKey,queenHp:queen?Math.ceil(queen.hp):0,curGroup,
       queenCd, // v5.38 审查 P2-24：waveTimer 字段删除（v5.25 起读档按 ≥90s 缓冲统一恢复——写了不读的字段只会误导）
       lab:lab.phase!=="idle"?{el:lab.el,ti:lab.ti,t:Math.ceil(lab.t)}:null, // v5.48：进行中/已备好的实验入档（否则读档丢）
@@ -5890,8 +5951,13 @@ function resumeFrom(d){
   jellyLevels=Object.assign({worker:1,soldier:1,ranged:1,tank:1},d.jellyLevels);
   simTime=d.simTime;dayT=d.dayT;halfMark=d.halfMark;kills=d.kills;
   foodResetNext=(d.foodResetNext!==undefined)?d.foodResetNext:(Math.ceil((d.dayT||0)/CONFIG.FOOD_RESET_SECS)*CONFIG.FOOD_RESET_SECS||CONFIG.FOOD_RESET_SECS); // v5.90：老档缺字段按 dayT 推导下一边界（不白送）；旧 foodResetDay 字段自然弃用
-  ranches=(d.ranches||[]).filter(ra=>ra&&ra.aphids!==undefined).map(ra=>({ti:ra.ti,x:ra.x,y:ra.y,aphids:ra.aphids,prodT:ra.prodT||0,fullSince:(ra.fs!==undefined&&ra.fs!==null)?ra.fs:null,seed:ra.seed||((ra.x*97+(ra.y||0))|0)})); // v5.94 牧场恢复（新形状）；旧放牧档（bugs 形状）直接弃用=玩家重新开辟（完全替换 R7）
-  ranchHalf=(d.rh!==undefined)?d.rh:Math.floor((d.dayT||0)/CONFIG.DAY_LEN); // v5.94：老档缺 rh 按 dayT 推导当前边界——不白送一次折损
+  ranches=(d.ranches||[]).filter(ra=>ra&&(ra.aphids!==undefined||Array.isArray(ra.bugs))).map(ra=>{
+    const seed0=ra.seed||((ra.x*97+(ra.y||0))|0);
+    if(Array.isArray(ra.bugs))return {ti:ra.ti,x:ra.x,y:ra.y,prodT:ra.prodT||0,seed:seed0,bugs:ra.bugs.map(bg=>({born:(typeof bg.b==="number")?bg.b:simTime}))}; // v5.97 新形状
+    const n=ra.aphids||0,bugs=[]; // v5.96 老档：count→bugs（出生时间按 ti+i 哈希错开=同 seed 回放稳定）
+    for(let k=0;k<n;k++)bugs.push({born:simTime-(((ra.ti||0)+k*137)%(CONFIG.RANCH_LIFE*0.7|0))});
+    return {ti:ra.ti,x:ra.x,y:ra.y,prodT:ra.prodT||0,seed:seed0,bugs};
+  }); // v5.97 牧场恢复（bugs 出生时刻）；v5.96 aphids 老档映射；更旧放牧档（dx/dy 形状）弃用=重新开辟
   peakPop=Math.max(peakPop,d.peakPop);waveNo=d.waveNo;endlessScale=d.endlessScale;
   stratKey=d.stratKey||"balanced";STRAT=CONFIG.STRATS[stratKey];
   waveTimer=Math.max(DIFF.wave*STRAT.waveMul,90); // v5.16：读档首波至少 90s 缓冲（中期档 BPM 满速——「一进去」就挨满速波不公平）
@@ -6105,7 +6171,8 @@ function gmSpawn(c){ // 执行管理台指令（v5.28 扩容：敌蚁=边缘进�
       if(ranches.length>=CONFIG.RANCH_N_MAX){ackToast("📡 牧场已开满 "+CONFIG.RANCH_N_MAX+" 处——先用「清除全部牧场」");return;}
       const sp8=ranchSpot();
       if(!sp8){ackToast("📡 投放失败——没有合适空腔");return;}
-      ranches.push({ti:sp8.ti,x:(sp8.ti%GW)+1.5,y:((sp8.ti/GW)|0)+1,aphids:CONFIG.RANCH_CAP,prodT:0,fullSince:simTime,seed:rng()*1e9|0});
+      const bugs8=[];for(let k=0;k<CONFIG.RANCH_CAP;k++)bugs8.push({born:simTime-rng()*CONFIG.RANCH_LIFE*0.5}); // 满群+年龄错开
+      ranches.push({ti:sp8.ti,x:sp8.cx,y:sp8.cy,bugs:bugs8,prodT:0,seed:rng()*1e9|0});
       dexSee("aphid");syncRanchBtn();
       ackToast("📡 管理员投放了满群蚜虫牧场（"+CONFIG.RANCH_CAP+" 只）");
     }else if(c.kind==="day"){ // v5.49：远程拨时钟（v=0 白天起点/v=1 夜晚起点——复用 resetDay 语义同步 halfMark）
@@ -6274,7 +6341,7 @@ const ACHS=[ // f=条件（checkAchs 每秒轮询）；p=进度 [当前,目标]�
  {id:"titan3",    n:"屠龙者", d:"累计击倒 3 只巨兽",       f:()=>meta.titanTotal>=3,      p:()=>[meta.titanTotal,3]},
  {id:"labFirst",  n:"点石成金",d:"完成首次实验室染色",     f:()=>Object.keys(meta.labEls).length>=1,p:()=>[Object.keys(meta.labEls).length,1]},
  {id:"labAll",    n:"五行俱全",d:"集齐全部 5 种属性染色",  f:()=>Object.keys(meta.labEls).length>=5,p:()=>[Object.keys(meta.labEls).length,5]},
- {id:"herd",      n:"牧人",   d:"单处蚜虫牧场养满 8 只（v5.94 新定义——旧「护驾」随吃蚜设定废止）",f:()=>ranches.some(r=>r.aphids>=CONFIG.RANCH_CAP),p:()=>[Math.max(0,...ranches.map(r=>r.aphids),0),CONFIG.RANCH_CAP]},
+ {id:"herd",      n:"牧人",   d:"单处蚜虫牧场养满 8 只",f:()=>ranches.some(r=>(r.bugs||[]).length>=CONFIG.RANCH_CAP),p:()=>[Math.max(0,...ranches.map(r=>(r.bugs||[]).length),0),CONFIG.RANCH_CAP]}, // v5.97 (r.bugs||[]) 防御读
  {id:"nestBDown", n:"终局霸主", d:"击杀暮紫巢蚁后（世界 2）", f:()=>!!(nestB&&nestB.state==="dead"), p:()=>[nestB&&nestB.state==="dead"?1:0,1]}, // v5.92
  {id:"worldEnd",  n:"一统天下", d:"通关世界 2（双巢尽灭）",       f:()=>!!window.__worldEnd, p:()=>[window.__worldEnd?1:0,1]}, // v5.92
  {id:"labChain", n:"生生不息", d:"染出同链 3 格相生相连（A 生 B、B 生 C 相邻）", f:()=>{const dyed=nurseries.filter(n=>n.element);for(const a2 of dyed)for(const b2 of dyed){if(b2.ti===a2.ti||LAB_GEN[a2.element]!==b2.element||Math.abs(a2.ti%GW-b2.ti%GW)>1||Math.abs((a2.ti/GW|0)-(b2.ti/GW|0))>1)continue;for(const c2 of dyed){if(c2.ti===b2.ti||LAB_GEN[b2.element]!==c2.element)continue;if(Math.abs(b2.ti%GW-c2.ti%GW)<=1&&Math.abs((b2.ti/GW|0)-(c2.ti/GW|0))<=1)return true;}}return false;}, p:()=>[0,1]}, // v5.88 P1
@@ -6283,7 +6350,7 @@ const ACHS=[ // f=条件（checkAchs 每秒轮询）；p=进度 [当前,目标]�
  {id:"ch3win",    n:"蚁冢克星",d:"通关第三章「蚁冢」",      f:()=>meta.ch3>=1,             p:()=>[Math.min(meta.ch3,1),1]},
  {id:"ch1zero",   n:"零伤亡", d:"一章通关且全程无一蚁阵亡",f:()=>!!meta.ach.ch1zero,      p:()=>[meta.ach.ch1zero?1:0,1]},
  {id:"fp2k",      n:"足迹千里",d:"累计留下 2000 枚属性脚印",f:()=>meta.fpTotal>=2000,     p:()=>[meta.fpTotal,2000]},
- {id:"breed8",    n:"牧场主", d:"同时维持 2 处牧场 ×8 只满群一整个昼夜（补购续命的终极考验——R9）",f:()=>{const fs=ranches.filter(r=>r.fullSince!=null).map(r=>r.fullSince);return fs.length>=2&&simTime-Math.max(...fs)>=CONFIG.DAY_LEN+CONFIG.NIGHT_LEN;},p:()=>{const fs=ranches.filter(r=>r.fullSince!=null).map(r=>r.fullSince);return [fs.length>=2?Math.max(0,simTime-Math.max(...fs)):0,CONFIG.DAY_LEN+CONFIG.NIGHT_LEN];}}, // v5.94 新定义（R9）
+ {id:"breed8",    n:"牧场主", d:"同时拥有 2 处满员牧场（16 只蚜虫）",f:()=>ranches.length>=CONFIG.RANCH_N_MAX&&ranches.every(r=>(r.bugs||[]).length>=CONFIG.RANCH_CAP),p:()=>[Math.min(CONFIG.RANCH_N_MAX*CONFIG.RANCH_CAP,ranches.reduce((s2,r)=>s2+(r.bugs||[]).length,0)),CONFIG.RANCH_N_MAX*CONFIG.RANCH_CAP]}, // v5.97 J6 简化+防御读
 ];
 const ACH_CN={};for(const a of ACHS)ACH_CN[a.id]=a.n;
 function achieve(id){ // 达成去重+toast+落盘（metaSave 单一出口——陷阱 35）
