@@ -1311,7 +1311,7 @@ function enemyQueenStep(dt){ // 敌方蚁后：驻守蚁后室+近身反击（�
   if(!q||!q.alive||enemyNest.dead)return;
   if(q.stunT>0){q.stunT-=dt;return;} // v5.43 次级观察：坦克眩晕对敌后消费（原写 stunT 不消费——眩晕分支在最终战白费）
   q.phase+=dt*8;q.cd=Math.max(0,q.cd-dt);
-  if(q.burnT>0){q.burnT-=dt;q.hp-=(q.burnDps||CONFIG.LAB_EL_BURN_DPS)*dt;if(q.hp<=0){onDeath(q,{});return;}} // v5.50 M2 敌后同样可燃（走 onDeath→killQueen 正规灭后链）
+  if(q.burnT>0){q.burnT-=dt;q.hp-=(q.burnDps||CONFIG.LAB_EL_BURN_DPS)*dt;if(q.hp<=0){onDeath(q,{burn:1});return;}} // v5.50 M2 敌后同样可燃（走 onDeath→killQueen 正规灭后链）；v5.98 带灼烧死因
   const cand=ants.filter(a=>a.layer===L_ENEST&&a.state!=="carried");
   const t=nearestOf(cand,q.x,q.y,2.2);
   if(t&&q.cd<=0){q.cd=q.cdMax;damageAnt(t,q.atk);pushAlert(q.x,q.y,L_ENEST,"!","#ff5a4e",1);}
@@ -1440,8 +1440,8 @@ function levelEggTick(dt){ // 被击杀的掠蚁掉蛋 → 我方工蚁路过拾
 /* ---------------- 敌群 AI（M2-5） ---------------- */
 function enemyStep(e,dt){
   e.phase+=dt*10;e.atkCd=Math.max(0,e.atkCd-dt);
-  if(e.burnT>0){e.burnT-=dt;e.hp-=(e.burnDps||CONFIG.LAB_EL_BURN_DPS)*dt;if(e.hp<=0){onDeath(e,{});return;}} // v5.50 M2 火灼烧 DoT tick（致死走正规 onDeath——chal/掉落结算不漏）
-  if(e.layer===L_OVER){const hb=bldAt.get(sgi(clamp(e.x|0,0,SGW-1),clamp(e.y|0,0,SGH-1)));if(hb&&hb.kind==="hedge"){e.hp-=CONFIG.HEDGE_DPS*dt;if(e.hp<=0){onDeath(e,{});return;}}} // v5.80 荆棘磨血（敌方 only——我方免疫拍板）
+  if(e.burnT>0){e.burnT-=dt;e.hp-=(e.burnDps||CONFIG.LAB_EL_BURN_DPS)*dt;if(e.hp<=0){onDeath(e,{burn:1});return;}} // v5.50 M2 火灼烧 DoT tick（致死走正规 onDeath——chal/掉落结算不漏）；v5.98 带灼烧死因（burnKill 课题归因）
+  if(e.layer===L_OVER){const hb=bldAt.get(sgi(clamp(e.x|0,0,SGW-1),clamp(e.y|0,0,SGH-1)));if(hb&&hb.kind==="hedge"){e.hp-=CONFIG.HEDGE_DPS*dt;if(e.hp<=0){onDeath(e,{});return;}}} // v5.80 荆棘磨血（敌方 only——我方免疫拍板）※v5.98 修复：burnKill 编辑曾误吞本行——build_test c19_dot 当场抓回
   if(e.stunT>0){e.stunT-=dt; // M3-2 眩晕打断：眩晕中停摆（不移动不攻击）
     if((e.trapT||0)>0){e.trapT-=dt;e.hp-=CONFIG.PIT_DPS*dt;if(e.hp<=0){onDeath(e,{});return;}} // v5.79 陷坑 DoT（困在坑里每秒磨血）
     return;}
@@ -1551,7 +1551,7 @@ function termiteMove(e,dt,tx,ty){ // v5.73 真正的白蚁掘进：直线穿土�
 }
 function termiteStep(e,dt){ // v5.71 ch3 白蚁：挖地道专家→最近粮仓/育婴格啃 TERMITE_KNEAD s 拆除；被咬还手；无建筑回冢
   e.phase+=dt*10;e.atkCd=Math.max(0,e.atkCd-dt);
-  if(e.burnT>0){e.burnT-=dt;e.hp-=(e.burnDps||CONFIG.LAB_EL_BURN_DPS)*dt;if(e.hp<=0){onDeath(e,{});return;}}
+  if(e.burnT>0){e.burnT-=dt;e.hp-=(e.burnDps||CONFIG.LAB_EL_BURN_DPS)*dt;if(e.hp<=0){onDeath(e,{burn:1});return;}} // v5.98 带灼烧死因（burnKill 课题归因）
   if(e.stunT>0){e.stunT-=dt;return;}
   const cand=ants.filter(a2=>a2.layer===e.layer&&a2.state!=="carried"&&a2.state!=="recover");
   const a3=nearestOf(cand,e.x,e.y,3);
@@ -1639,6 +1639,7 @@ function damageAnt(a,dmg){
 function onDeath(u,killer){
   if(u===enemyQueen){killQueen(killer);return;} // M7：敌方蚁后 → 灭后链（全灭+1000 食物）
   if(killer&&killer.homeTi!==undefined&&killer.homeTi!==null&&elByTi.get(killer.homeTi)==="metal"&&((u.caste&&String(u.caste).indexOf("e")===0)||u.kind))questProg("metalKill"); // v5.88 P4 金位击杀归因（敌蚁 caste e* /天敌 kind；爆桶爆炸等 killer={} 不计）
+  if(killer&&killer.burn&&((u.caste&&String(u.caste).indexOf("e")===0)||u.kind))questProg("burnKill"); // v5.98：灼烧致死归因（原课题 burnKill 全文零调用点=死检测器，抽到当天永远 0/5——三处火 DoT 致死点带 {burn:1} 死因，口径与 metalKill 同族=敌蚁+天敌；直击/爆炸击杀不冒领）
   if(u.homeTi!==undefined&&u.homeTi!==null)questDeadTi.add(u.homeTi); // v5.88 P4 阵亡绑格记录（替补继承检测源）
   if(u.caste==="eraider"&&u.egg){ // M5：携卵的掠蚁被击杀 → 原地掉蛋（工蚁可拾回，不计损失）
     levelState.eggDrops.push({x:u.x,y:u.y,caste:u.egg.caste});
