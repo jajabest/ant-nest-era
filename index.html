@@ -304,7 +304,7 @@
       ② <b>🧭 采集标记</b>：点「采集标记」，在挖开的食物堆旁边点一下——工蚁自动排队搬粮回家<br>
       ③ <b>🥚 孵蚁</b>：点「工蚁卵」，再点空的育婴格——食物变蚂蚁（人口=育婴格数，想扩编先造格）<br><br>
       <b style="color:#ffd9a0">界面与操作</b><br>
-      · 拖动=移动视角 ｜ 滚轮/双指=缩放 ｜ Tab 或 ⇄=地下/地表切换 ｜ 空格=暂停<br>
+      · 拖动=移动视角 ｜ 滚轮/双指=缩放 ｜ Tab 或 ⇄=地下/地表切换 ｜ 空格=暂停 ｜ D=信息素/调试面板<br>
       · 底部工具条：建造/卵/标记全在这；「列队」看 4 队构成+拖拽调兵；「🍯升级」花王浆强化兵种<br>
       · HUD 左上角显示食物/石头/人口/王浆；左上角小字=版本号<br><br>
       <b style="color:#ffd9a0">地下与地表（两层世界）</b><br>
@@ -1257,6 +1257,7 @@ function addEnemy(x,y,caste,layer){
   if(caste==="termite"){ne2.hp=CONFIG.TERMITE_HP;ne2.maxhp=CONFIG.TERMITE_HP;ne2.atk=CONFIG.TERMITE_ATK;ne2.cdMax=1.2;} // 白蚁工兵（陷阱 28：cdMax 必带）
   if(caste==="tsoldier"){ne2.hp=CONFIG.TSOLDIER_HP;ne2.maxhp=CONFIG.TSOLDIER_HP;ne2.atk=CONFIG.TSOLDIER_ATK;ne2.cdMax=1.4;} // 白蚁卫兵
   if(caste==="mound"){ne2.hp=CONFIG.TMOUND_HP;ne2.maxhp=CONFIG.TMOUND_HP;ne2.atk=0;ne2.spd=0;ne2.cdMax=99;ne2.state="idle";} // 白蚁冢：静止靶
+  if(caste==="earmy"){const ek=Math.round(CASTE_STATS.earmy.hp*tierEneK(worldTier));ne2.hp=ek;ne2.maxhp=ek;ne2.atk=CASTE_STATS.earmy.atk;ne2.cdMax=CASTE_STATS.earmy.cd;} // v5.98：行军蚁数值接线（原三链只认 eraider 系——earmy 落 EWORKER 兜底血 15/攻 2，设计值 hp12/atk4/cd0.8 从未被读=困难档纵队威胁减半）
   return enemies[enemies.length-1]; // M5：掠蚁生成需要拿到实体引用（此前无返回值→undefined 崩）
 }
 // M3-2 嘲讽吸火：嘲讽型坦克在光环半径内时敌人强制攻击它（原作嘲讽语义：转火+坦克自回血）
@@ -1688,7 +1689,7 @@ function onDeath(u,killer){
       pushAlert(u.x,u.y,u.layer,"💥","#ff9a4e",1.2);
       for(const e2 of [...enemies])if(e2.layer===u.layer&&dist2(e2.x,e2.y,u.x,u.y)<R*R){e2.hp-=DMG;if(e2.hp<=0)onDeath(e2,u);} // v5.31 审查修复③：副本遍历（onDeath splice 直遍历会跳下一个=「杀一个跳一个」）
       for(const a2 of [...ants])if(a2!==u&&a2.layer===u.layer&&dist2(a2.x,a2.y,u.x,u.y)<R*R){a2.hp-=DMG;a2.lastHitT=simTime;if(a2.hp<=0)onDeath(a2,u);}
-      for(const p2 of [...predators])if(p2.alive&&p2.layer===u.layer&&dist2(p2.x,p2.y,u.x,u.y)<R*R){p2.hp-=DMG;if(p2.hp<=0)onDeath(p2,u);}
+      for(const p2 of [...predators])if(p2.alive&&p2.layer===u.layer&&dist2(p2.x,p2.y,u.x,u.y)<R*R){if(p2.kind==="titan")damageTitan(p2,DMG);else{p2.hp-=DMG;if(p2.hp<=0)onDeath(p2,u);}} // v5.98：巨兽走 damageTitan（onDeath 不结算 titan=打空血变僵尸）
     }
     // v1.24 兵籍替补：绑定蚁阵亡 → 其格自动扣 60% 费走 15s 快速替补（钱不够挂起，补款自动开孵）
     if(u.homeTi!==undefined){
@@ -2053,7 +2054,7 @@ function renderLabPanel(){ // 机器界面（M1：金+目标格选单+已染表+
   }
   h+="</div><div style='margin:10px 0;display:flex;gap:8px;flex-wrap:wrap'><button class='btn primary' id='lb-go' style='min-width:180px;min-height:44px'>🔬 派出实验蚁</button> <button class='btn' id='lb-pick' style='min-height:44px'>"+(labSelAnt?"✅ 已指定："+CASTE_CN[labSelAnt.caste]+"（重选）":"🗺 从地图指定执行蚁")+"</button>"+(labDeep?"<button class='btn"+(labDeepOn?" primary":"")+"' id='lb-deep' style='min-height:44px'>🪨 深层染色："+(labDeepOn?"开 +15%":"关")+"</button>":"")+"</div>"; // v5.89 P6 深层开关
   const dyed=nurseries.filter(n=>n.element);
-  h+="<div style='color:#a8977a;font-size:12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap'>已染岗位："+(dyed.length?dyed.map(n=>{const rs=resOf(n.ti);const dots=rs>0?"<small style='color:#a9dd78'>"+"·".repeat(Math.round(rs/CONFIG.RESON_BONUS))+"</small>":"";return "<span class='badge'>"+(n.elElite?"✦":"")+"格("+(n.ti%GW)+","+(n.ti/GW|0)+")<span class='elb elb-"+n.element+"'></span>"+(n.el2?"<span class='elb elb-"+n.el2+"' style='opacity:.65'></span>":"")+dots+"</span>";}).join(" "):"<span class='badge dim'>无</span>")+"</div>"; // v5.58 徽章④+v5.74 徽章化；v5.88 P1/P5：共鸣点+突变✦
+  h+="<div style='color:#a8977a;font-size:12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap'>已染岗位："+(dyed.length?dyed.map(n=>{const rb=labReson.get(n.ti)||0;const dots=rb>0?"<small style='color:#a9dd78'>"+"·".repeat(Math.round(rb/CONFIG.RESON_BONUS))+"</small>":"";const deep9=labDeepSet.has(n.ti)?"<span style='opacity:.8'>🪨</span>":"";return "<span class='badge'>"+(n.elElite?"✦":"")+"格("+(n.ti%GW)+","+(n.ti/GW|0)+")<span class='elb elb-"+n.element+"'></span>"+(n.el2?"<span class='elb elb-"+n.el2+"' style='opacity:.65'></span>":"")+dots+deep9+"</span>";}).join(" "):"<span class='badge dim'>无</span>")+"</div>"; // v5.58 徽章④+v5.74 徽章化；v5.88 P1/P5：共鸣点+突变✦
   if(labPick.el&&labPick.ti>=0){ // v5.88 P1 共鸣预览（选属性+选格后——Q3）
     let src=0;const nx=labPick.ti%GW,ny=(labPick.ti/GW)|0;
     for(const n2 of nurseries){if(!n2.element||n2.ti===labPick.ti||LAB_GEN[n2.element]!==labPick.el)continue;if(Math.abs(n2.ti%GW-nx)<=1&&Math.abs((n2.ti/GW|0)-ny)<=1)src++;}
@@ -2365,6 +2366,7 @@ function endgameSequence(){ // v5.92 世界封顶终局（Q8）：结算浮层+�
   window.__worldEnd=1;achieve("worldEnd");dexSee("world2End");sfx("win");
 }
 function startTransfer(){ // M7-3 挑战成功→传送新世界
+  challenge.phase="idle";challenge.doneT=undefined; // v5.98：进传送即终结挑战链（世界 2 endgameSequence 不经 initGame——done 态残留会让 challengeTick 1.5s 后二次触发=终局面板双响重建）
   if(worldTier+1>=CONFIG.WORLD_MAX){endgameSequence();return;} // v5.92 世界封顶：世界 2 通关=终局结算（无世界 3）
   const carry={
     stock:Math.floor(stock),stone:Math.floor(stone), // v5.43 食物+v5.94 P1 石头随迁：食物随迁徙走（原写死不带——灭后缴获 1000 在迁徙瞬间蒸发）
@@ -2384,6 +2386,7 @@ function startTransfer(){ // M7-3 挑战成功→传送新世界
     granaryOff:granaries.map(g4=>{const nx=g4.ti%GW,ny=(g4.ti/GW)|0;return[nx-NEST.x,ny-NEST.y];}), // v5.66 粮仓旧布局
     jelly,jellyEarned,jellyLevels:JSON.parse(JSON.stringify(jellyLevels)),jellyUpgrades:JSON.parse(JSON.stringify(jellyUpgrades)),
     qc:quest?{id:quest.id,prog:quest.prog}:null,qdy:questDay,qhd:JSON.parse(JSON.stringify(questHist)),ms:labMutSeq, // v5.96 深查补：实验课题/突变序号随传送走（v5.94 P1 只写了回植端 qc/qdy/qhd 消费、carry 生产端漏字段=传送后课题静默丢失——补齐）
+    ldo:labDeepOn?1:0,cl:Math.floor(collected),cs:Math.floor(collectedS), // v5.98：深层染色开关+采集统计随迁（回植端 L2405 消费端 v5.94 就写了、carry 生产端漏字段=传送后深层开关静默归关+采集统计清零——v5.96 qc 同款漏网收尾）
     jellySnap:meta.jellySnap,kills,peakPop,stratKey,endlessScale,dayT,halfMark,simTime,foodResetNext, // v5.65/v5.90 回满阈值随传送走（跨层 dayT 连续，防传送瞬间重复触发）
     diffKey, // v5.38 审查 P1-2：难度随传送走（原写死 normal——困难档打通迁徙后静默降级）
     waveNo, // v5.38：波次进度随层保持（巨兽调度/行军蚁节奏不重置）
@@ -2499,7 +2502,7 @@ function challengeTick(dt){ // update 挂钩：邀请倒计时/放股/全歼判�
       document.getElementById("chalBtn").style.display="none";
       toast("🏆 挑战成功——来袭敌军全歼！");
       sfx("hatch");
-      setTimeout(()=>startTransfer(),1200); // M7-3：全歼→传送新世界（演出从简：1.2s 后迁徙）
+      setTimeout(()=>{if(!inGame)return;startTransfer();},1200); // M7-3：全歼→传送新世界（演出从简：1.2s 后迁徙） // v5.98：守卫切局（原无守卫——1.2s 窗口内保存退出，定时器把玩家从主菜单硬拽进新世界+开局即存覆盖刚保存的档）
     }else{
       document.getElementById("chalBtn").style.display="block"; // 留场未清：角落按钮=「重新集结」补足
     }
@@ -2524,15 +2527,17 @@ function enemyHiveTick(dt){
   // 进攻波——v5.23 清场冷却（战神拍板「等上一次的敌方蚂蚁全死掉了，然后再过30秒再来新的」）+ v5.32 夜间停发（战神拍板「夜晚不会再来敌人」）：
   // 交战中冻结（绝不来新波）；夜间停发（计时冻结不动，黎明从冻结值接续——不累积不连发）；全灭后从 WAVE_COOLDOWN 倒数 → 新波。
   // 「第二天一大堆」不可能：波规模=bpmNow 上限补差（不叠加）+ 夜间不递减计时（黎明还要等冷却走完）+ 派兵只补差到上限（敌巢夜间囤兵不放大白天波）
-  if(enemies.some(e=>e.state==="attack")){ /* 交战中：冻结 */ }
-  else if(isNight()){ /* 夜间：停发——计时原值冻结，黎明接续 */ }
+  if(enemies.some(e=>e.state==="attack")){ /* 交战中：冻结 */ window.__waveAttacking=true; }
   else{
-    waveTimer-=dt;
-    if(waveTimer<=0){
-      waveNo++;
-      waveTimer=CONFIG.WAVE_COOLDOWN; // 本波触发即预置 30s 冷却——全灭后开始倒数
-      triggerWave();
-      scheduleTitan();
+    if(window.__waveAttacking){window.__waveAttacking=false;if(waveNo>0)wavesRepelled++;} // v5.98：交战态→全场再无进攻蚁=击退 1 波（GM 清场同口径）——wavesRepelled 是声明后从未启用的预留计数，巨兽门槛改「击退」口径的正主
+    if(!isNight()){ /* 夜间：停发——计时原值冻结，黎明接续 */
+      waveTimer-=dt;
+      if(waveTimer<=0){
+        waveNo++;
+        waveTimer=CONFIG.WAVE_COOLDOWN; // 本波触发即预置 30s 冷却——全灭后开始倒数
+        triggerWave();
+        scheduleTitan();
+      }
     }
   }
 }
@@ -2544,7 +2549,7 @@ function triggerWave(){
   sfx("alarm");
   if(diffKey==="hard"&&waveNo>=6&&waveNo%6===0&&LEVEL.id==="free"){ // 行军蚁：BPM 60s 间隔下每 6 分钟一波纵队（原 waveNo%3 在 330s 间隔=16 分钟首现；[PH] 频率换算）
     const base=enemyNest;
-    for(let i=0;i<40;i++)addEnemy(base.x+(i%6)-3,base.y-(i/6|0)*1.2,"earmy",L_OVER).state="attack";
+    for(let i=0;i<40&&enemies.length<CONFIG.WAVE_CAP_MAX;i++)addEnemy(base.x+(i%6)-3,base.y-(i/6|0)*1.2,"earmy",L_OVER).state="attack"; // v5.98：同守 WAVE_CAP_MAX（原纵队无上限——场上已 ~150 时再加 40 只=平板卡顿源）
     for(const o of holes)pushAlert(o.sx+0.5,o.sy-0.5,L_OVER,"⚠","#ff5a4e",5);
     toast("🐜🐜 行军蚁大军压境——40 只纵队进犯！（范围伤害是解法）");
     return;
@@ -2555,19 +2560,19 @@ function triggerWave(){
   let sent=0;
   for(const e of enemies){if(e.caste==="esoldier"&&e.state==="attack")sent++;} // 场上已进攻的先计入
   for(const e of enemies){if(e.caste==="esoldier"&&e.state!=="attack"&&sent<need){e.state="attack";sent++;}} // 敌巢存量补差
-  for(let i=sent;i<need;i++){const e=addEnemy(enemyNest.x+(rng()*6-3),enemyNest.y+(rng()*6-3),"esoldier",L_OVER);e.state="attack";sent++;} // 还差再增援
+  for(let i=sent;i<need&&enemies.length<CONFIG.WAVE_CAP_MAX;i++){const e=addEnemy(enemyNest.x+(rng()*6-3),enemyNest.y+(rng()*6-3),"esoldier",L_OVER);e.state="attack";sent++;} // 还差再增援（v5.98：同守 WAVE_CAP_MAX——原上限只管敌巢孵化，增援绕过）
   const wNeed=Math.round(sent*0.5); // 伴工蚁 50%
   let w=0;
   for(const e of enemies){if(e.caste==="eworker"&&e.state==="attack")w++;} // 工蚁同样按在场计
   for(const e of enemies){if(e.caste==="eworker"&&e.state!=="attack"&&w<wNeed){e.state="attack";w++;}}
-  for(let i=w;i<wNeed;i++){const e=addEnemy(enemyNest.x+(rng()*6-3),enemyNest.y+(rng()*6-3),"eworker",L_OVER);e.state="attack";}
+  for(let i=w;i<wNeed&&enemies.length<CONFIG.WAVE_CAP_MAX;i++){const e=addEnemy(enemyNest.x+(rng()*6-3),enemyNest.y+(rng()*6-3),"eworker",L_OVER);e.state="attack";} // v5.98：同守 WAVE_CAP_MAX
   toast("⚠ 敌群进攻！"+(sent+wNeed)+" 只敌蚁来袭（"+sent+" 兵蚁）");
   sfxWave=1.2;
 }
 // M3-5 巨兽登场调度：波数达标且未登场过 → 预告 90s 后从远角进场（一局一次）
 let titanLastWave=-99,titanCount=0; // v5.14：多频巨兽状态
 function scheduleTitan(){
-  if(titanAnnounced||waveNo<CONFIG.TITAN_WAVE_MIN)return;
+  if(titanAnnounced||wavesRepelled<CONFIG.TITAN_WAVE_MIN)return; // v5.98：门槛改「击退」口径（原 waveNo 在发波瞬间 ++——第 2 波刚出动只击退过 1 波就预告，与拍板文案「打退 2 波敌群后开始来袭」不符；wavesRepelled 此前声明后从未使用，本就是预留）
   if(waveNo-titanLastWave<CONFIG.TITAN_REWAVE)return; // v5.14：退场后隔 TITAN_REWAVE 波再临（战神「一局可以多出现几次」）
   titanAnnounced=true;titanTimer=CONFIG.TITAN_DELAY;
   toast("📢 远处传来低鸣……第 "+(titanCount+1)+" 只巨兽正在逼近（"+CONFIG.TITAN_DELAY+"s 后抵达地表）"); // v5.86 预告带序号（战神反馈「第二次出现说第三次」=曾有到场被漏看——编号提前到预告即可全程对账）
@@ -2689,7 +2694,7 @@ function moleStep(p,dt){ // M5 鼹蟋蟀：朝蚁后方向反挖土逼近——�
 }
 function predStep(p,dt){
   if(p.kind==="molecricket"){moleStep(p,dt);return;} // M5 鼹蟋蟀专属行为
-  if(p.layer===L_OVER){const hb=bldAt.get(sgi(clamp(p.x|0,0,SGW-1),clamp(p.y|0,0,SGH-1)));if(hb&&hb.kind==="hedge"){p.hp-=CONFIG.HEDGE_DPS*dt;if(p.hp<=0){onDeath(p,{});return;}}} // v5.80 荆棘磨血对天敌｜v5.81 战神改拍板：chal 不再豁免
+  if(p.layer===L_OVER){const hb=bldAt.get(sgi(clamp(p.x|0,0,SGW-1),clamp(p.y|0,0,SGH-1)));if(hb&&hb.kind==="hedge"){if(p.kind==="titan"){damageTitan(p,CONFIG.HEDGE_DPS*dt);if(!p.alive)return;}else{p.hp-=CONFIG.HEDGE_DPS*dt;if(p.hp<=0){onDeath(p,{});return;}}}} // v5.80 荆棘磨血对天敌｜v5.81 战神改拍板：chal 不再豁免｜v5.98 巨兽走 damageTitan
   if(!p.alerted){ // v2.2 天敌首次逼近巢区：感叹号提示（每只一次）
     const hx=(p.layer===L_OVER)?64:NEST.x, hy=(p.layer===L_OVER)?70:NEST.y;
     if(dist2(p.x,p.y,hx,hy)<260){p.alerted=true;pushAlert(p.x,p.y,p.layer,"!","#ff9a4e",2.5);sfx("alarm");}
@@ -2702,7 +2707,7 @@ function predStep(p,dt){
   }
   p.phase=(p.phase||0)+dt*8;p.cd=Math.max(0,p.cd-dt);
   if(p.stunT>0){p.stunT-=dt; // M3-2 眩晕对天敌同样生效（巨兽免疫——防单坦克永动控）
-    if((p.trapT||0)>0){p.trapT-=dt;p.hp-=CONFIG.PIT_DPS*dt;if(p.hp<=0){onDeath(p,{});return;}} // v5.79 陷坑 DoT 对天敌（同困杀窗口）
+    if((p.trapT||0)>0){p.trapT-=dt;if(p.kind==="titan"){damageTitan(p,CONFIG.PIT_DPS*dt);if(!p.alive)return;}else{p.hp-=CONFIG.PIT_DPS*dt;if(p.hp<=0){onDeath(p,{});return;}}} // v5.79 陷坑 DoT 对天敌（同困杀窗口）｜v5.98 巨兽走 damageTitan
     return;}
   const buff=isNight()?CONFIG.NIGHT_BUFF:1;
   const atk=p.atk*buff, spd=p.speed*buff;
@@ -2979,7 +2984,8 @@ function fightStep(a,e,dt){
         projectiles.push({x:a.x,y:a.y,tgt:e,dmg:statOf(a,"atk"),spd:CONFIG.PROJ_SPEED,mine:true,life:2,src:a,layer:a.layer}); // M7：layer 随射手（防跨视图幽灵）
         projFired++;
       }else{
-        e.hp-=statOf(a,"atk");
+        if(e.kind==="titan"){damageTitan(e,statOf(a,"atk"));if(e.lastHitT!==undefined)e.lastHitT=simTime;} // v5.98：巨兽近战改走 damageTitan 结算链（原直接扣 hp 走 onDeath——onDeath 对 titan 整段跳过=打空血变僵尸 Boss 继续巡逻拍打+吃蚁回血，击杀奖励链只在远程弹道一条路上）
+        else e.hp-=statOf(a,"atk");
         if(a.caste==="tank"&&jellyUpgrades.tank==="stun"&&e.kind!=="titan"){ // M3-2/3 眩晕打断（巨兽免疫，3 级概率强化）
           if(e.stunT===undefined)e.stunT=0;
           if(rng()<stunChance()){e.stunT=CONFIG.STUN_T;stunSeen++;}
@@ -3003,7 +3009,8 @@ function medicStep(a,dt){ // M6 疗伤蚁 → v5.14 两级医疗（战神拍板�
     const spd=CONFIG.ANT_SPEED*statOf(a,"spd")*(jellyUpgrades.medic==="jiji"?1.5:CONFIG.MEDIC_CARRY_SPEED);
     const hgt=(a.layer===L_OVER)?(function(){let h=null,bd=1e9;for(const o of holes){const d=dist2(a.x,a.y,o.sx+0.5,o.sy+0.5);if(d<bd){bd=d;h=o;}}return h;}):null;
     const tx2=hgt?hgt.sx+0.5:NEST.x, ty2=hgt?hgt.sy+0.5:NEST.y;
-    steerAntRaw(a,dt,tx2,ty2,spd);
+    if(a.layer===L_OVER)steerAntRaw(a,dt,tx2,ty2,spd);
+    else{a.slowK=(jellyUpgrades.medic==="jiji")?1.5:CONFIG.MEDIC_CARRY_SPEED;steerAnt(a,dt,tx2,ty2,0,true);a.slowK=1;} // v5.98：地下抬人改走标准寻路（steerAntRaw 直线位移遇未挖土墙既不绕行也不计卡死=伤员+抬人蚁顶墙罚站到永远；slowK 保持抬运减速 0.8/急行军 1.5 语义）
     const hx=(a.layer===L_OVER)?(function(){let h=null,bd=1e9;for(const o of holes){const d=dist2(a.x,a.y,o.sx+0.5,o.sy+0.5);if(d<bd){bd=d;h=o;}}return h;})():NEST;
     if(hx&&dist2(a.x,a.y,hx.sx!==undefined?hx.sx+0.5:hx.x,hx.sy!==undefined?hx.sy+0.5:hx.y)<2.5){
       c.state="recover";c.timer=CONFIG.MEDIC_RECOVER;c.carriedBy=null;
@@ -3134,7 +3141,7 @@ function antStepUnder(a,dt){
     if(dist2(a.x,a.y,NEST.x,NEST.y)<2.2){
       if(a.carryJelly){jelly+=a.carry;jellyEarned+=a.carry;} // v1.25 王浆入账（不占食物仓）
       else if(a.carryStone){stone+=a.carry;sfx("food");} // v5.79 石头入账（无上限——战神拍板；不进食物统计）
-      else{stock=Math.min(capNow(),stock+a.carry);sfx("food");if(a.carryFrom!==L_OVER)collected+=a.carry;meta.collectTotal+=a.carry;if(elByTi.get(a.homeTi)==="water")questProg("waterCarry",a.carry);} // v5.88 P4 水位入库（地下段） // 地表产量已计入 collectedS 不双计；勤恳/粮山累计（v5.69）
+      else{stock=Math.min(capNow(),stock+a.carry);sfx("food");if(a.carryFrom!==L_OVER){collected+=a.carry;meta.collectTotal+=a.carry;}if(elByTi.get(a.homeTi)==="water")questProg("waterCarry",a.carry);} // v5.88 P4 水位入库（地下段） // 地表产量已计入 collectedS 不双计；v5.98：collectTotal 同口径守卫（原地表粮进洞+入库各计一次=勤恳/粮山成就 2 倍速达成）
       a.carry=0;a.carryJelly=false;a.carryStone=false;a.state="forage";a.timer=0;
       if(!markers.some(m=>m.layer===L_UNDER)||stock>=capNow())a.state="idle";
     }
@@ -3491,7 +3498,7 @@ function toolAt(wx,wy){ // 当前视图层的格坐标执行工具
     dexSee("aphid");sfx("dig");
     if(ranches.length>=CONFIG.RANCH_N_MAX){
       ranchPlacing=false;ranchGhost=null;
-      toast("🐛 牧场开工（"+ranches.length+"/"+CONFIG.RANCH_N_MAX+" 处）——每只每分钟产 5 食入库；每过完白天/夜晚折损 1 只（20 食补购）。之后点按钮=补购蚜虫");
+      toast("🐛 牧场开工（"+ranches.length+"/"+CONFIG.RANCH_N_MAX+" 处）——蚜虫每只产 5 食/分钟、寿命 10 分钟；未满员每 5 分钟自动生宝宝。点按钮开面板补购（20 食/只）"); // v5.98：文案对齐 v5.97 牧场 v3（原文案还是 v5.94「半昼夜折损/点按钮=补购」已废口径——孩子会照着等夜晚）
     }else toast("🐛 第 "+ranches.length+" 处牧场开工——还可再开 1 处，继续点选位置（再点按钮取消）");
     syncRanchBtn();
     return;
@@ -3524,7 +3531,7 @@ function toolAt(wx,wy){ // 当前视图层的格坐标执行工具
       else if(tile[ti]===T_SOIL)digReq[ti]=1;
       else if(tile[ti]===T_ROCK)toast("基岩无法挖掘");
       else if(tile[ti]===T_SHAFT)toast("竖井无需挖掘");
-    }else if(tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge"){ // v5.79/80 防御建筑（地表限定——A5/A9；防落到下方 else 误删标记）
+    }else if(tool==="bwall"||tool==="bpit"||tool==="btower"||tool==="bbarrel"||tool==="bhedge"||tool==="bmedtower"){ // v5.79/80 防御建筑（地表限定——A5/A9；防落到下方 else 误删标记）；v5.98 +治疗塔（v5.84 漏改=地下点击静默无响应）
       toast("建筑只能建在地表（⇄ 切到地表再点）");
     }else if(tool==="nursery"){
       if(!isDug(tx,ty)||isShaft(tx,ty)){toast("需在挖空的地面上建造");return;}
@@ -3936,7 +3943,8 @@ function syncRanchBtn(){ // v5.97 按钮角标：面板开=高亮+「牧场」�
   el.textContent=ranchPlacing?"牧场 点选位置/取消":"牧场 🐛×"+n;
 }
 const ranchPanelEl=document.getElementById("ranchpanel");
-document.getElementById("btn-ranch").addEventListener("click",()=>{if(!inGame)return;ranchPanelOpen?closeRanchPanel():openRanchPanel();});
+document.getElementById("btn-ranch").addEventListener("click",()=>{if(!inGame)return;if(ranchPlacing){ranchPlacing=false;ranchGhost=null;syncRanchBtn();toast("已取消牧场放置");return;} // v5.98：放置中点按钮=取消（按钮文案与 Esc 提示都承诺「再点按钮取消」——原直接开面板=承诺失灵且 ghost 还在）
+  ranchPanelOpen?closeRanchPanel():openRanchPanel();});
 document.getElementById("btn-ranch-close").addEventListener("click",closeRanchPanel);
 ranchPanelEl.addEventListener("pointerdown",e=>{if(e.target===ranchPanelEl)closeRanchPanel();});
 document.getElementById("btn-squad").addEventListener("click",()=>{
@@ -3972,7 +3980,7 @@ function syncSpeedUI(){document.querySelectorAll("[data-speed]").forEach(x=>x.cl
 let hiddenPause=false,preHiddenSpeed=1;
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden&&!userPaused&&inGame){hiddenPause=true;preHiddenSpeed=speed||1;speed=0;}
-  else if(!document.hidden&&hiddenPause){hiddenPause=false;speed=userPaused?0:preHiddenSpeed;syncSpeedUI();}
+  else if(!document.hidden&&hiddenPause){hiddenPause=false;speed=(userPaused||panelPauseN>0)?0:preHiddenSpeed;syncSpeedUI();} // v5.98：恢复尊重面板暂停（原只查 userPaused——开着升级/牧场/实验室面板切后台再回来，游戏在面板底下照跑=「面板开=暂停」总纲被日常操作击穿）
 });
 
 /* ---------------- M4-3 音效（WebAudio 程序化合成：零素材零依赖；首次触摸激活；可静音） ---------------- */
@@ -5292,7 +5300,7 @@ function update(dt){
       pushAlert(b.x,b.y,b.layer,"💥","#ff9a4e",1.2);
       for(const e2 of [...enemies])if(e2.layer===b.layer&&dist2(e2.x,e2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){e2.hp-=CONFIG.BOOM_DMG;if(e2.hp<=0)onDeath(e2,{});} // v5.31 审查修复③：副本遍历防 splice 跳人
       for(const a2 of [...ants])if(a2.layer===b.layer&&dist2(a2.x,a2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){a2.hp-=CONFIG.BOOM_DMG;a2.lastHitT=simTime;if(a2.hp<=0)onDeath(a2,{});}
-      for(const p2 of [...predators])if(p2.alive&&p2.layer===b.layer&&dist2(p2.x,p2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){p2.hp-=CONFIG.BOOM_DMG;if(p2.hp<=0)onDeath(p2,{});}
+      for(const p2 of [...predators])if(p2.alive&&p2.layer===b.layer&&dist2(p2.x,p2.y,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R){if(p2.kind==="titan")damageTitan(p2,CONFIG.BOOM_DMG);else{p2.hp-=CONFIG.BOOM_DMG;if(p2.hp<=0)onDeath(p2,{});}} // v5.98：巨兽走 damageTitan（同上）
       if(b.layer===L_OVER)for(const bb of [...buildings])if(dist2(bb.x+0.5,bb.y+0.5,b.x,b.y)<CONFIG.BOOM_R*CONFIG.BOOM_R)damageBuilding(bb,CONFIG.BOOM_DMG); // v5.80 爆炸对建筑同伤（爆蚁炸墙一致性+爆桶链爆）；v5.84 跨层过滤（建筑恒地表——地下爆蚁延爆炸同坐标误伤地表建筑=审查修复）
     }}
   nestBTick(dt); // v5.92 双巢：暮紫巢预告倒计时
@@ -5398,12 +5406,12 @@ function loop(ts){
   const rdt=Math.min(0.1,(ts-lastT)/1000||0.016);
   lastT=ts;perf=ts;
   fpsN++;fpsT+=rdt;if(fpsT>=0.5){fps=Math.round(fpsN/fpsT);fpsN=0;fpsT=0;}
+  if(toastT>0){toastT-=rdt;if(toastT<=0)toastEl.style.display="none";} // v5.98：衰减移出运行分支（原锁在 inGame&&speed>0 里——保存退出后的「💾 已保存」toast 在主菜单永久钉屏【z60>menu z50】，局内暂停/开面板瞬间的 toast 同样冻住）
   if(inGame&&speed>0){
     acc+=rdt*speed;
     let n=0;
     while(acc>=CONFIG.STEP&&n<12){update(CONFIG.STEP);acc-=CONFIG.STEP;n++;}
     if(n>=12)acc=0;
-    if(toastT>0){toastT-=rdt;if(toastT<=0)toastEl.style.display="none";}
   }
   render();
   updateHUD(rdt);
@@ -5433,7 +5441,7 @@ function initGame(seed,key,levelId,tier){ // M7-3：tier=世界层（缺省 0—
   jellyLevels={worker:1,soldier:1,ranged:1,tank:1,medic:1,jawjumper:1,boomer:1,swarmling:1}; // v5.53 整检 P1-1：本行原被上一行行末 // 吞进注释=兵种等级从未跨局重置（历史暗雷）——拆独立行恢复「新局等级归 1」
   jellyUpgrades={worker:null,soldier:null,ranged:null,tank:null,medic:null,jawjumper:null,boomer:null,swarmling:null};
   projFired=0;stunSeen=0;titanEatSeen=0;
-  titan=null;titanTimer=-1;titanAnnounced=false;titanCount=0;titanLastWave=-99;
+  titan=null;titanTimer=-1;titanAnnounced=false;titanCount=0;titanLastWave=-99;wavesRepelled=0;window.__waveAttacking=false; // v5.98：击退波数+交战沿标志随新局归零（否则同页会话第二局带着上一局击退数——巨兽门槛形同虚设）
   // M3-4 敌群策略：开局按种子 roll（可复现），toast+HUD 可辨识
   const stratKeys=["economy","aggressive","balanced"];
   stratKey=stratKeys[rng()*3|0];STRAT=CONFIG.STRATS[stratKey];
@@ -5451,6 +5459,10 @@ function initGame(seed,key,levelId,tier){ // M7-3：tier=世界层（缺省 0—
   challenge={phase:"idle",offerT:0,batchesLeft:0,batchT:0,total:0,killed:0};
   const cm=document.getElementById("chalModal"),cb=document.getElementById("chalBtn");
   if(cm)cm.style.display="none";if(cb)cb.style.display="none";
+  // v5.98：旧局面板/放置态清理（原 initGame 不碰 jelly/lab/ranch/squad/campaign 弹层也不归零 panelPauseN——上一局开着的面板带着旧 DOM 和 N≥1 带进新局=暂停语义错乱、旧按钮操作新局数据；牧场放置三态同理，ghost 带进新局第一下点地图=直接扣 20 食开牧场）
+  for(const pid of ["jellypanel","labpanel","ranchpanel","squad","campaign"])document.getElementById(pid).style.display="none";
+  {const ep=document.getElementById("endPanel");if(ep)ep.remove();}
+  panelPauseN=0;panelPrev=null;squadOpen=false;ranchPlacing=false;ranchGhost=null;ranchPanelOpen=false;syncRanchBtn();
   if(CAP.enemyNestView!==false)genEnemyNest(); // M7：free 局生成敌巢内部+门口（战役关不开——任务单范围合同）
   phU=makeField(GW,GH);phS=makeField(SGW,SGH);
   // 我方初始（关卡可覆写起始蚁数/育婴格/食物）
@@ -5518,6 +5530,7 @@ function initGame(seed,key,levelId,tier){ // M7-3：tier=世界层（缺省 0—
 }
 function endGame(win){
   if(win){jelly+=CONFIG.JELLY_NEST;jellyEarned+=CONFIG.JELLY_NEST;} // M3-3 灭巢里程碑王浆（v5.46 审查 P0-1：移到 inGame=false 前——否则下方余额收敛收不到这笔）
+  meta.jellyTotal+=jellyEarned-(meta.jellySnap||0);meta.jellySnap=jellyEarned; // v5.98：终局收敛补口（原收敛只在 saveGame——终局前最后 ≤20s 的获得+奖励/灭巢王浆读不到档就漏计；levelWin 手动入账同批删除防双计）
   meta.jellyBank=Math.max(0,Math.floor(jelly)); // v5.63：jellyBank 字段已废（王浆清零拍板）——保留赋值仅为旧档字段形状兼容，不再被任何逻辑读取
   inGame=false;
   if(!win)clearSave(); // 蚁后陨落=终局清档（灭巢继续沙盒不清，快照自动续写）
@@ -5811,8 +5824,8 @@ function spawnRaiders(w){ // 第二章：掠蚁从地表远角掠蚁巢出发 �
 function levelWin(reason){ // 关卡通关：奖励入 meta + 战报
   if(!inGame)return;
   const r=LEVEL.reward||{jelly:0};
-  jelly+=r.jelly;jellyEarned+=r.jelly;
-  meta.jellyTotal=(meta.jellyTotal|0)+r.jelly;meta[LEVEL.id]=1;
+  jelly+=r.jelly;jellyEarned+=r.jelly; // v5.98：奖励只进 jellyEarned，jellyTotal 统一由 endGame 收敛（原此处手动 +r.jelly 且不进账基线=与 saveGame 收敛式双计口径打架）
+  meta[LEVEL.id]=1;
   if(LEVEL.id==="ch1"&&aDeaths===0)achieve("ch1zero"); // v5.69 零伤亡
   dexSee(LEVEL.id);metaSave(); // v5.69 战役图鉴（v5.71 泛化到 ch3）
   levelState.reason=reason;
@@ -5861,7 +5874,7 @@ function saveGame(){
     localStorage.setItem(saveKey(),JSON.stringify({v:1,seed:baseSeed,tier:worldTier,diffKey,level:LEVEL.id, // M7-3：baseSeed+tier 入档（读档按 tier 重放派生地图）
       stock:Math.floor(stock),jelly,jellyEarned,jellyUpgrades,jellyLevels,simTime:Math.floor(simTime),dayT,halfMark,foodResetNext, // v5.90 回满阈值入档（防读档重触发白送）
       ranches:ranches.map(ra=>({ti:ra.ti,x:+ra.x.toFixed(2),y:+ra.y.toFixed(2),bugs:ra.bugs.map(bg=>({b:+bg.born.toFixed(1)})),prodT:+ra.prodT.toFixed(1),seed:ra.seed||0})), // v5.97 牧场入档（bugs 出生时刻数组；v5.96 aphids/fs 与 rh 字段废弃不再写）
-      kills,peakPop,waveNo,endlessScale,stratKey,queenHp:queen?Math.ceil(queen.hp):0,curGroup,
+      kills,peakPop,waveNo,wr:wavesRepelled,endlessScale,stratKey,queenHp:queen?Math.ceil(queen.hp):0,curGroup, // v5.98：+wr 击退波数（巨兽来袭门槛改击退口径）
       queenCd, // v5.38 审查 P2-24：waveTimer 字段删除（v5.25 起读档按 ≥90s 缓冲统一恢复——写了不读的字段只会误导）
       lab:lab.phase!=="idle"?{el:lab.el,ti:lab.ti,t:Math.ceil(lab.t)}:null, // v5.48：进行中/已备好的实验入档（否则读档丢）
       ms:labMutSeq||0,q:quest?{id:quest.id,prog:quest.prog}:null,qh:questHist,qd:questDay,dp:labDeep?1:0,dpo:labDeepOn?1:0,nb:nestB?{s:nestB.state,x:nestB.door.x,y:nestB.door.y}:null,qc:quest?{id:quest.id,prog:quest.prog}:null,qhd:questHist.slice(0,5),qdy:questDay,ldo:labDeepOn?1:0,cl:Math.floor(collected),cs:Math.floor(collectedS), // v5.94 课题/深层/采集量随迁 // v5.88/v5.89/v5.92：突变序号+课题+深层+暮紫巢入档（白名单显式加）
@@ -5884,13 +5897,14 @@ function saveGame(){
       stoneU:rleEnc(Array.from(tileStone,v=>Math.round(v))),stoneS:rleEnc(Array.from(sTileStone,v=>Math.round(v))),stone:Math.floor(stone), // v5.79 石头系统入档
       stonePilesU,stonePilesS,
       buildings:buildings.map(b=>({ti:b.ti,x:b.x,y:b.y,kind:b.kind,hp:Math.round(b.hp),maxhp:b.maxhp,t:b.t,uses:b.uses!==undefined?b.uses:-1,fuse:b.fuse})), // v5.83 P1 补 x/y（爆桶诱敌/爆炸同伤依赖坐标）；v5.85 补 fuse（爆桶引信读档不再重置回 20s——存档保真）
-      dugCount,collected:Math.floor(collected),collectedS:Math.floor(collectedS),rescues,
+      dugCount,collected:Math.floor(collected),collectedS:Math.floor(collectedS),rescues,ad:aDeaths,qdt:[...questDeadTi].slice(0,40), // v5.98：阵亡计数+阵亡绑格入档（ch1 零伤亡成就原可「死过→存读档归零」白拿；inherit 课题替补继承检测源原不入档=存读档丢进度）
       titan:titan?{hp:Math.ceil(titan.hp),maxhp:titan.maxhp,x:+titan.x.toFixed(2),y:+titan.y.toFixed(2),lifeT:Math.ceil(titan.lifeT)}:null, // v5.38 审查 P2-16：maxhp 入档
       titanAnnounced,titanTimer:Math.ceil(titanTimer),titanCount,titanLastWave, // v5.14：多频巨兽状态
       unl:meta.unlocks, // v5.18 单局制：局内解锁状态入档
       t:Date.now(),sw:CONFIG.SGW, // v5.3 地图尺寸入档（变更后旧档地图不恢复）
       groups:groups.map(g2=>g2.rule), // v4.7 队规则入档（玩家设的「战斗」读档不再回退采集）
       levelState:{roomsDone:levelState.roomsDone,raids:levelState.raids,eggsLost:levelState.eggsLost,
+        tt:(levelState.termiteT!==undefined)?+levelState.termiteT.toFixed(1):CONFIG.TERMITE_T,ttst:levelState.termiteToast||0, // v5.98：白蚁孵化倒计时+警告旗标入档（原读档必立刻多刷一只白蚁+警告重播）
         eggDrops:levelState.eggDrops,raidPlan:levelState.raidPlan||null,rp:levelState.raidPending||0, // v5.21：击退中间态
         rooms:(levelState.rooms||[]).map(r2=>({o:!!r2.opened,d:!!r2.done}))}})); // v4.7 战役进行状态入档（房间开箱/掠卵波次/被抢卵）
     metaSave(); // v5.46 审查 P0-1：存档同时持久化 META_KEY（余额/战绩不再滞留内存——本局赚的钱刷新不丢）
@@ -5909,14 +5923,14 @@ function allSaveSlots(){ // v5.6：扫全部存档槽（free_<种子> 多槽 + c
       const tail=k.slice(SAVE_KEY_BASE.length+1);
       let seed=null;
       if(tail.startsWith("free_")){const n=parseInt(tail.slice(5),10);if(Number.isFinite(n))seed=n;else continue;}
-      else if(tail!=="ch1"&&tail!=="ch2")continue;
+      else if(tail!=="ch1"&&tail!=="ch2"&&tail!=="ch3")continue; // v5.98：ch3 补进白名单（v5.73 上线第三章漏改扫描——ch3 档写得进读不出=「继续/删档」不可见+重开无提示覆盖旧档）
       try{const d=JSON.parse(localStorage.getItem(k));if(d&&d.v===1)out.push({key:tail,seed,d});}catch(e){}
     }
   }catch(e){}
   out.sort((a,b)=>(b.d.t||b.d.simTime||0)-(a.d.t||a.d.simTime||0));
   return out;
 }
-function slotLabel(key){return key.startsWith("free_")?("自由局 · 种子 "+key.slice(5)):({ch1:"第一章 · 筑巢",ch2:"第二章 · 滩头"})[key];}
+function slotLabel(key){return key.startsWith("free_")?("自由局 · 种子 "+key.slice(5)):({ch1:"第一章 · 筑巢",ch2:"第二章 · 滩头",ch3:"第三章 · 蚁冢"})[key];} // v5.98：+ch3（否则扫描修好后显示「继续：undefined」）
 function showContinueBtn(){ // v4.9 智能继续 → v5.6 全槽扫描：自由局按种子多槽 + 战役两章，取最新
   const slots=allSaveSlots();
   const best=slots[0]||null;
@@ -5947,9 +5961,10 @@ function resumeFrom(d){
   stock=d.stock;jelly=d.jelly;jellyEarned=d.jellyEarned;
   meta.jellySnap=d.jellyEarned; // v5.6 审查修复：读档即同步入账基线（原 initGame 归零后首次保存把该局累计王浆全量重复入账——读档→保存循环可无限刷🍯）
   meta.jellyBank=Math.max(0,Math.floor(d.jelly)); // v5.63：jellyBank 已废——保留赋值仅为旧档 meta 字段形状兼容（不再被读取）
-  jellyUpgrades=Object.assign({worker:null,soldier:null,ranged:null,tank:null},d.jellyUpgrades);
-  jellyLevels=Object.assign({worker:1,soldier:1,ranged:1,tank:1},d.jellyLevels);
-  simTime=d.simTime;dayT=d.dayT;halfMark=d.halfMark;kills=d.kills;
+  jellyUpgrades=Object.assign({worker:null,soldier:null,ranged:null,tank:null,medic:null,jawjumper:null,boomer:null,swarmling:null},d.jellyUpgrades); // v5.98：兜底补满 8 兵种（原只列前 4——medic 之前年代真老档缺后 4 键，升级按钮读 jellyLevels[cs]=undefined→LV_COST[NaN]=「王浆不足（需 undefined）」该兵种永久无法升级）
+  jellyLevels=Object.assign({worker:1,soldier:1,ranged:1,tank:1,medic:1,jawjumper:1,boomer:1,swarmling:1},d.jellyLevels);
+  simTime=d.simTime;dayT=d.dayT;halfMark=d.halfMark;kills=d.kills;aDeaths=(d.ad!==undefined)?d.ad:0; // v5.98：阵亡计数恢复（老档缺字段=0 兼容）
+  wavesRepelled=(d.wr!==undefined)?d.wr:Math.max(0,(d.waveNo||0)-1); // v5.98：击退波数恢复（老档按「发波数-1」推导——波次发波在交战冻结下严格串行，发 N 波≈已退 N-1 波）
   foodResetNext=(d.foodResetNext!==undefined)?d.foodResetNext:(Math.ceil((d.dayT||0)/CONFIG.FOOD_RESET_SECS)*CONFIG.FOOD_RESET_SECS||CONFIG.FOOD_RESET_SECS); // v5.90：老档缺字段按 dayT 推导下一边界（不白送）；旧 foodResetDay 字段自然弃用
   ranches=(d.ranches||[]).filter(ra=>ra&&(ra.aphids!==undefined||Array.isArray(ra.bugs))).map(ra=>{
     const seed0=ra.seed||((ra.x*97+(ra.y||0))|0);
@@ -5998,9 +6013,15 @@ function resumeFrom(d){
   if(d.map){tile.set(rleDec(d.map,tile.length));tileFood.set(rleDec(d.foodU,tileFood.length));tileStone.set(rleDec(d.stoneU,tileStone.length));dirtyMap=true;} // v5.79 tileStone 随图恢复
   ensureLabShaft(); // v5.48：读档地形覆盖后重挖实验井道（initGame 里 carve 的会被 d.map 盖掉——幂等双调）
   if(d.lab&&d.lab.el)lab={phase:"armed",el:d.lab.el,ti:d.lab.ti,t:(d.lab.t!==undefined?d.lab.t:CONFIG.LAB_GRANT_T),ant:null}; // v5.48 实验状态恢复；v5.53 审查 P2：t||300 吞合法 0 改显式判定
-  labMutSeq=d.ms||0;quest=d.q?{id:d.q.id,prog:d.q.prog,_pc:false}:null;questHist.length=0;(d.qh||[]).forEach(x=>questHist.push(x));questDay=(d.qd!==undefined)?d.qd:-1;labDeep=!!d.dp;labDeepOn=!!d.dpo; // v5.88/v5.89
+  labMutSeq=d.ms||0;quest=d.q?{id:d.q.id,prog:d.q.prog,_pc:false}:null;questHist.length=0;(d.qh||[]).forEach(x=>questHist.push(x));questDay=(d.qd!==undefined)?d.qd:-1;questDeadTi.clear();(d.qdt||[]).forEach(x=>questDeadTi.add(x));labDeep=!!d.dp;labDeepOn=!!d.dpo; // v5.88/v5.89 // v5.98：阵亡绑格恢复（inherit 课题替补继承检测源）
   nestB=d.nb?{state:d.nb.s,door:{x:d.nb.x,y:d.nb.y},wakeT:0}:null;enestPal=(nestB&&nestB.state!=="dormant")?"B":"A";dirtyEnest=true;
-  if(nestB&&(nestB.state==="waking"||nestB.state==="active")){activateNestB();nestB.wakeT=0;} // v5.94 P1：排除 dead（防无限刷🍯） // v5.92 巢序恢复：B 已激活/预告态读档=以 B 种子重实体化覆盖（waking 简化为即刻激活）
+  if(nestB&&nestB.state==="active"){ // v5.98：active 态读档=静默重实体化（原 activateNestB 会满血重建敌后+清空敌卵+敌巢 food 归零+波次冷却重置=B 巢交战中读档战斗进度全面回退；激活 toast 也不该在读档时重播）
+    genEnemyNest(mulberry32(derSeed(baseSeed,CONFIG.NESTB_SEED)));
+    enemyNest={x:nestB.door.x,y:nestB.door.y,food:0,hatchT:0,dead:false};enemyDoor={x:nestB.door.x,y:nestB.door.y};
+    if(d.eq&&enemyQueen){enemyQueen.hp=d.eq.hp;enemyQueen.alive=!!d.eq.al;enemyQueen.x=d.eq.x;enemyQueen.y=d.eq.y;} // 重实体化会覆盖→重套存档态
+    if(d.eb)eBroods=d.eb.map(b=>({x:b.x,y:b.y,timer:b.t}));
+    enemyNest.hp=d.nest.hp;enemyNest.food=d.nest.food;enemyNest.dead=d.nest.dead;if(d.nest.g!==undefined)eguardT=d.nest.g;
+  }else if(nestB&&nestB.state==="waking"){activateNestB();nestB.wakeT=0;} // v5.94 P1：排除 dead（防无限刷🍯） // v5.92 巢序恢复：waking 简化为即刻激活
   {const inLab=ants.find(a2=>a2.layer===L_LAB);if(inLab&&lab.phase==="armed"){lab.phase="running";lab.ant=inLab;}} // 井内执行蚁读档接续（引用入档不存——按 layer 重挂）
   if(d.exp&&d.sw===CONFIG.SGW){explored.set(rleDec(d.exp,explored.length));sTileFood.set(rleDec(d.foodS,sTileFood.length));sTileStone.set(rleDec(d.stoneS,sTileStone.length));dirtySur=true;} // v5.79 sTileStone 随图恢复
   if(d.stoneU!==undefined){ // v5.79 石头系统恢复
@@ -6016,6 +6037,7 @@ function resumeFrom(d){
   if(d.levelState&&LEVEL.id!=="free"){ // v4.7 战役进行状态恢复（房间开箱标记/掠卵波次/被抢卵——接着上次玩而不是重来）
     const ls=d.levelState;
     levelState.roomsDone=ls.roomsDone||0;levelState.raids=ls.raids||0;levelState.eggsLost=ls.eggsLost||0;
+    levelState.termiteT=(ls.tt!==undefined)?ls.tt:CONFIG.TERMITE_T;levelState.termiteToast=ls.ttst||0; // v5.98：白蚁倒计时恢复（老档缺字段=等满一个间隔，不白送瞬刷）
     levelState.eggDrops=ls.eggDrops||[];if(ls.raidPlan)levelState.raidPlan=ls.raidPlan;
     levelState.raidPending=ls.rp||0; // v5.21：击退判定中间态恢复
     if(LEVEL.id==="ch1"&&ls.rooms&&levelState.rooms.length===ls.rooms.length){
@@ -6095,14 +6117,14 @@ function gmHb(){ // 心跳：对局中每 6s 上报（seed/tier/波次/蚁群/�
   try{fetch("/api/heartbeat",{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({sid:window.__gmSid,label:window.__gmLabel+"·"+window.__gmSid.slice(0,4),
       seed:baseSeed,tier:worldTier,diff:diffKey,wave:waveNo,ants:ants.length,stock:Math.floor(stock),playing:!paused&&speed>0,
-      ack:window.__gmAck||null,ver:GAME_VERSION})}).catch(()=>{});}catch(e){} // v5.49 回执；v5.51 +ver 版本上报（GM 台检测游戏页过旧——移动端切后台自动更新被冻结的兜底提示）
+      ack:(window.__gmAckT&&Date.now()-window.__gmAckT<30000)?(window.__gmAck||null):null,ver:GAME_VERSION})}).catch(()=>{});}catch(e){} // v5.49 回执；v5.51 +ver 版本上报（GM 台检测游戏页过旧——移动端切后台自动更新被冻结的兜底提示） // v5.98：回执 30s 过期（原 __gmAck 有写无读=一条旧回执在 GM 台永远挂着）
 }
 function ackToast(msg){toast(msg);window.__gmAck=msg;window.__gmAckT=Date.now();} // v5.49 指令回执：📡 类 toast 同步上报心跳→GM 台显示最近执行结果（治「显示已送达实际被拒」断层）
 function gmSpawn(c){ // 执行管理台指令（v5.28 扩容：敌蚁=边缘进犯 / 昆虫=直奔巢口 / 清除进攻敌蚁 / 食物=巢口附近投放 / 召波=冷却清零 / 传送=跳下一层；v5.49：+拨时钟/敌后秒杀/补源/解锁全部/清全部敌蚁/召巨兽+heal 含蚁后+clearpred 含巨兽+回执上报）
   try{
     // v5.51 终极修复：游戏页切后台（玩家去看 GM 台）触发自动暂停 hiddenPause——指令虽执行但画面冻结=「全部用不了」的体感根源。
     // GM 出手=世界运转：任何指令到达即解除后台自动暂停（仅 GM 明确发 speed v=0 暂停时保留）。
-    if(hiddenPause&&!(c.kind==="speed"&&c.v===0)){hiddenPause=false;speed=Math.max(1,speed||preHiddenSpeed||1);syncSpeedUI();}
+    if(hiddenPause&&!(c.kind==="speed"&&c.v===0)){hiddenPause=false;speed=(userPaused||panelPauseN>0)?0:Math.max(1,speed||preHiddenSpeed||1);syncSpeedUI();} // v5.98：GM 出手解除的只是「后台自动暂停」——用户⏸/面板暂停不被顶掉
     if(c.kind==="enemy"){
       const n=Math.max(1,Math.min(50,c.count||1));
       const CN={esoldier:"敌兵蚁",eworker:"敌工蚁",eraider:"掠蚁",eraiderGuard:"掠蚁兵",earmy:"行军蚁"};
@@ -6139,7 +6161,7 @@ function gmSpawn(c){ // 执行管理台指令（v5.28 扩容：敌蚁=边缘进�
       ackToast("📡 管理员清除了全部敌蚁 ×"+n+(challenge.phase==="active"?"（含挑战敌）":""));
     }else if(c.kind==="food"){ // v5.28 GM 扩容：投放食物源（巢口附近地表，种子源同款结构——标记后可采；巨兽残骸先例）
       const n=Math.max(1,Math.min(10,c.count||1));
-      if(LEVEL.id!=="free"&&!(LEVEL.caps&&LEVEL.caps.surface)){toast("📡 投放失败——本关没有地表");return;}
+      if(LEVEL.id!=="free"&&!(LEVEL.caps&&LEVEL.caps.surface)){ackToast("📡 投放失败——本关没有地表");return;} // v5.98：拒绝也走回执（原 toast 不上报=GM 台「已送达实际被拒」断层）
       const h=holes[0];let placed=0;
       for(let t=0;t<60&&placed<n;t++){
         const a=rng()*6.283,r=4+rng()*14;
@@ -6171,7 +6193,7 @@ function gmSpawn(c){ // 执行管理台指令（v5.28 扩容：敌蚁=边缘进�
       ackToast("📡 管理员发动传送——全族迁往新世界！");
       startTransfer();
     }else if(c.kind==="aphid"&&c.v===1){ // GM 清除全部牧场（v=1 参数）——⚠ 必须排在投放分支前（else-if 链先命中 kind 即截胡，v=1 永远到不了后面）
-      const n8=ranches.length;ranches=[];syncRanchBtn();
+      const n8=ranches.length;ranches=[];syncRanchBtn();if(ranchPanelOpen)renderRanchPanel(); // v5.98：面板开着同步重渲染（原残留旧行——点「＋1只」买到 undefined 报错误提示）
       ackToast(n8?("📡 已清除 "+n8+" 处蚜虫牧场"):"📡 没有牧场可清");
     }else if(c.kind==="aphid"){ // v5.94 GM 投放牧场（重设计）：自动选位免费开辟满群（8 只——演示/测试用；玩家正常途径=按钮 20 食/只）
       if(ranches.length>=CONFIG.RANCH_N_MAX){ackToast("📡 牧场已开满 "+CONFIG.RANCH_N_MAX+" 处——先用「清除全部牧场」");return;}
@@ -6220,7 +6242,7 @@ function gmSpawn(c){ // 执行管理台指令（v5.28 扩容：敌蚁=边缘进�
       const cs=CN[c.caste]?c.caste:"soldier";
       for(let i=0;i<n;i++){const aa=addAnt(NEST.x+(rng()*4-2),NEST.y+(rng()*2-1),cs,(rng()*4|0),L_UNDER);aa.free=1;} // v5.42 空投不占人口；v5.69 4 队
       pushAlert(NEST.x,NEST.y,L_UNDER,"🐜","#8fc255",4);sfx("hatch");
-      toast("📡 管理员空投增援："+CN[cs]+" ×"+n+"（已在蚁后室）");
+      ackToast("📡 管理员空投增援："+CN[cs]+" ×"+n+"（已在蚁后室）"); // v5.98：执行结果走回执上报
     }else if(c.kind==="nestb"){ // v5.92 强制激活暮紫巢（调试+演出——任务单建议 2）
       if(worldTier+1<CONFIG.WORLD_MAX||!nestB){ackToast("📡 强制激活被拒——仅限世界 2 自由局");return;}
       if(nestB.state!=="dormant"){ackToast("📡 暮紫巢已"+(nestB.state==="active"?"激活":"进入终局"));return;}
@@ -6442,7 +6464,7 @@ function metaLine(){
       saveInfo="✓ "+parts.join(" ｜ ")+"——点上方绿色「继续」接着最新进度";
     }
   }catch(e){}
-  el.innerHTML=meta.games?("战绩：已开 "+meta.games+" 巢 ｜ 灭巢 "+meta.wins+" 次 ｜ 最长存活 "+meta.bestMin+" 分钟 ｜ 战役 "+(meta.ch1?1:0)+"/2 ｜ 累计王浆 "+(meta.jellyTotal|0)+"<br><span style='color:#a8d97a'>"+saveInfo+"</span>")
+  el.innerHTML=meta.games?("战绩：已开 "+meta.games+" 巢 ｜ 灭巢 "+meta.wins+" 次 ｜ 最长存活 "+meta.bestMin+" 分钟 ｜ 战役 "+((meta.ch1?1:0)+(meta.ch2?1:0)+(meta.ch3?1:0))+"/3 ｜ 累计王浆 "+(meta.jellyTotal|0)+"<br><span style='color:#a8d97a'>"+saveInfo+"</span>")
     :"<span style='color:#a8d97a'>"+saveInfo+"</span>";
 }
 const TUT=[
@@ -6452,12 +6474,13 @@ const TUT=[
   {t:"④ 地表：点 ⇄ 去地表——远源更肥，但白天小心蜘蛛",done:()=>view===L_OVER||simTime>240},
   {t:"⑤ 防御：进攻波来了兵蚁会回防洞口；把队规则切到「战斗」更稳",done:()=>waveNo>=1||simTime>330},
 ];
-let tut=meta.tut?TUT.length:0,tutT=0;
+let tut=Math.min(meta.tut|0,TUT.length),tutT=0; // v5.98：引导进度按步数持久化（原每完成一步就 meta.tut=1=「整体完成」——新玩家第一步挖满 3 格后退出重进，②-⑤ 永久跳过；旧档 tut=1 语义=至少完成①，从②续讲）
 function tutTick(dt){
   if(tut>=TUT.length)return;
+  if(LEVEL&&LEVEL.id!=="free"){const h9=document.getElementById("hint-tut");if(h9&&h9.textContent)h9.textContent="";return;} // v5.98：引导只属自由局（战役章有自己的目标播报——ch1 纯地下第④步「点 ⇄ 去地表」是死条件，按钮都隐藏，只能干等 240s 超时）
   tutT-=dt;if(tutT>0)return;tutT=0.6;
-  if(TUT[tut].done()){tut++;meta.tut=1;metaSave();tutT=1.5;
-    if(tut>=TUT.length)toast("🎓 引导完成——祝武运昌隆！");return;}
+  if(TUT[tut].done()){tut++;meta.tut=tut;metaSave();tutT=1.5;
+    if(tut>=TUT.length){toast("🎓 引导完成——祝武运昌隆！");const h9=document.getElementById("hint-tut");if(h9)h9.textContent="";}return;}
   if(inGame){document.getElementById("hint-tut").textContent="🎓 "+TUT[Math.min(tut,TUT.length-1)].t; // v5.43 审查 P2-5：只写教学子节点（键位提示保留）
     const hv=document.getElementById("hint-view");if(hv)hv.style.display=(LEVEL&&LEVEL.caps&&LEVEL.caps.surface===false)?"none":""; // v5.38 审查 P1-7：纯地下关不提 Tab 切地表
   }
